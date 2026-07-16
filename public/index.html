@@ -1,16 +1,381 @@
 <!DOCTYPE html>
 <html lang="ja">
-  <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="google-site-verification" content="0005BMfhmzlae7NWcdlWqz-K0ZY6C0MCSaZ" />
-      <title>Iwate Club Crawlers</title>
-    <meta name="description" content="A Japanese website about club and nightlife culture in Iwate prefecture">
-  </head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="0005BMfhmzlae7NWcdlWqz-K0ZY6C0MCSaZ" />
+  <title>Iwate Club Crawlers｜岩手県のナイトカルチャーガイド</title>
+  <meta name="description" content="岩手県のクラブ・バー・ナイトライフをめぐるガイドサイト。盛岡から沿岸まで、地元の夜遊びカルチャーを紹介します。">
+  <meta property="og:title" content="Iwate Club Crawlers">
+  <meta property="og:description" content="岩手県のクラブ／ナイトカルチャーをめぐるガイドサイト。">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --night: #14101c;
+      --night-2: #100c17;
+      --surface: #201a2c;
+      --surface-2: #2a2238;
+      --ink: #efeaf5;
+      --muted: #9b91ab;
+      --amber: #f0a63a;
+      --magenta: #e0489a;
+      --line: rgba(255, 255, 255, 0.08);
+      --jp: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic",
+        "Noto Sans JP", "Meiryo", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--night);
+      color: var(--ink);
+      font-family: var(--jp);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .wrap { width: min(1080px, 92vw); margin-inline: auto; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 0 4rem;
+      isolation: isolate;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(60% 55% at 18% 12%, rgba(224, 72, 154, 0.32), transparent 60%),
+        radial-gradient(55% 50% at 88% 82%, rgba(240, 166, 58, 0.28), transparent 62%),
+        radial-gradient(70% 60% at 50% 120%, rgba(120, 74, 210, 0.24), transparent 70%),
+        var(--night-2);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 30%, transparent 78%);
+      mask-image: radial-gradient(circle at 50% 40%, #000 30%, transparent 78%);
+      opacity: 0.7;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin: 0 0 1.8rem;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 42px;
+      height: 1px;
+      background: var(--amber);
+    }
+
+    .wordmark {
+      font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 800;
+      font-stretch: condensed;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 0.92;
+      margin: 0;
+      font-size: clamp(3rem, 12vw, 8.4rem);
+      text-wrap: balance;
+    }
+    .wordmark span { display: block; }
+    .wordmark .glow {
+      color: transparent;
+      background: linear-gradient(96deg, var(--magenta), var(--amber));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .lede {
+      max-width: 34ch;
+      margin: 2.2rem 0 0;
+      font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+      color: var(--ink);
+    }
+    .lede .sub {
+      display: block;
+      margin-top: 0.6rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2.8rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 2rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+    .btn-primary {
+      background: linear-gradient(96deg, var(--magenta), var(--amber));
+      color: #1a1220;
+      box-shadow: 0 12px 34px -14px rgba(224, 72, 154, 0.7);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -14px rgba(240, 166, 58, 0.75); }
+    .btn-ghost {
+      color: var(--ink);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .btn-ghost:hover { transform: translateY(-2px); border-color: var(--amber); }
+
+    /* ---------- Sections ---------- */
+    section.block { padding: 5.5rem 0; border-top: 1px solid var(--line); }
+
+    .kicker {
+      font-size: 0.7rem;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      color: var(--magenta);
+      margin: 0 0 1.1rem;
+    }
+    h2.title {
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      line-height: 1.25;
+      margin: 0 0 1.2rem;
+      letter-spacing: 0.01em;
+      text-wrap: balance;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .about p { color: var(--muted); margin: 0 0 1.1rem; }
+    .about p strong { color: var(--ink); font-weight: 600; }
+
+    .facts { display: grid; gap: 1rem; }
+    .fact {
+      background: linear-gradient(180deg, var(--surface), var(--night));
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.3rem 1.4rem;
+    }
+    .fact .n {
+      font-family: "Arial Narrow", Arial, sans-serif;
+      font-weight: 800;
+      font-size: 2rem;
+      color: var(--amber);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .fact .l { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
+
+    /* ---------- Area grid ---------- */
+    .area-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 2.4rem;
+    }
+    .area {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.6rem;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .area::after {
+      content: "";
+      position: absolute;
+      right: -30px; top: -30px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240, 166, 58, 0.28), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .area:hover { transform: translateY(-4px); border-color: rgba(240, 166, 58, 0.5); }
+    .area:hover::after { opacity: 1; }
+    .area .romaji {
+      font-family: "Arial Narrow", Arial, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 0.68rem;
+      color: var(--magenta);
+    }
+    .area .name { font-size: 1.5rem; font-weight: 700; margin: 0.35rem 0 0.5rem; }
+    .area .desc { font-size: 0.85rem; color: var(--muted); margin: 0; }
+
+    /* ---------- Footer ---------- */
+    footer {
+      padding: 3.5rem 0 4rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.2rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer .mark {
+      font-family: "Arial Narrow", Arial, sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+
+    @media (max-width: 720px) {
+      .about { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
 <body>
-    <h1>Iwate Club Crawlers Website</h1>
-  <p>A Japanese website about club and nightlife culture in Iwate prefecture</p>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">岩手 &nbsp;/&nbsp; ナイトカルチャー</p>
+      <h1 class="wordmark">
+        <span>Iwate</span>
+        <span class="glow">Club Crawlers</span>
+      </h1>
+      <p class="lede">
+        岩手の夜を、もっと面白く。
+        <span class="sub">盛岡から沿岸まで。県内のクラブ／バー／ナイトシーンをめぐり、
+        地元の夜遊びカルチャーを記録するガイドサイト。</span>
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#areas">エリアを見る →</a>
+        <a class="btn btn-ghost" href="#about">このサイトについて</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="block" id="about">
+      <div class="wrap about">
+        <div>
+          <p class="kicker">About</p>
+          <h2 class="title">夜のカルチャーを、県内の視点で。</h2>
+          <p>
+            <strong>Iwate Club Crawlers</strong> は、岩手県のクラブ・ラウンジ・バーを
+            はじめとするナイトライフを紹介するファンメイドのガイドです。
+          </p>
+          <p>
+            大都市のシーンとは違う、地方ならではの夜の楽しみ方があります。
+            ローカルなハコ、週末のイベント、はしご（crawl）のルートまで、
+            実際に足を運んだ視点でまとめていきます。
+          </p>
+          <p>
+            掲載・修正のリクエストや情報提供も歓迎です。
+          </p>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="n">6</div><div class="l">カバーする主要エリア</div></div>
+          <div class="fact"><div class="n">21+</div><div class="l">対象は成人のナイトシーンのみ</div></div>
+          <div class="fact"><div class="n">JP</div><div class="l">日本語・岩手ローカル発信</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="areas">
+      <div class="wrap">
+        <p class="kicker">Areas</p>
+        <h2 class="title">めぐるエリア</h2>
+        <div class="area-grid">
+          <div class="area">
+            <div class="romaji">Morioka</div>
+            <p class="name">盛岡</p>
+            <p class="desc">県都の中心市街地。大通・菜園エリアを軸にした夜の中心地。</p>
+          </div>
+          <div class="area">
+            <div class="romaji">Ichinoseki</div>
+            <p class="name">一関</p>
+            <p class="desc">県南の玄関口。落ち着いたバーとローカルな夜の顔。</p>
+          </div>
+          <div class="area">
+            <div class="romaji">Kitakami</div>
+            <p class="name">北上</p>
+            <p class="desc">工業と交通の要衝。仕事終わりに賑わう飲み屋街。</p>
+          </div>
+          <div class="area">
+            <div class="romaji">Hanamaki</div>
+            <p class="name">花巻</p>
+            <p class="desc">温泉と空の玄関口。旅と地元が交わる夜。</p>
+          </div>
+          <div class="area">
+            <div class="romaji">Miyako</div>
+            <p class="name">宮古</p>
+            <p class="desc">三陸沿岸の港町。海辺の街の素朴なナイトシーン。</p>
+          </div>
+          <div class="area">
+            <div class="romaji">Oshu</div>
+            <p class="name">奥州</p>
+            <p class="desc">水沢を中心とした県南の街。地元密着の夜の楽しみ。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap about">
+        <div>
+          <p class="kicker">Coming soon</p>
+          <h2 class="title">エリア別ガイド、順次公開予定。</h2>
+          <p>
+            各エリアの詳細ページ、週末イベントカレンダー、はしごルートの提案を準備中です。
+            まずは最新版サイトの公開からスタートします。
+          </p>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="n">01</div><div class="l">サイト公開（本ページ）</div></div>
+          <div class="fact"><div class="n">02</div><div class="l">エリア別ガイドの追加</div></div>
+          <div class="fact"><div class="n">03</div><div class="l">イベント／ルート情報</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span class="mark">Iwate Club Crawlers</span>
+    <span>&copy; 2026 Iwate Club Crawlers &nbsp;·&nbsp; 岩手県のナイトカルチャーガイド</span>
+  </footer>
 </body>
-</html>html></p></h1>
-</body></title>
-  </head>
+</html>
