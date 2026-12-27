@@ -65,16 +65,16 @@ const V_MOVE = /* glsl */`
 	else if ( uDir < -.5 ) { transformed.y += uH * .7 * ybq * ybq; vF = 1. - ybq; }
 	if ( vF <= 0. ) transformed = vec3( 0., -60., 0. );
 	vWp = transformed;`;
-const F_DEF = /* glsl */`uniform float uVar, uWave, uSeg; varying float vF; varying vec3 vWp; varying float vUc;
+const F_DEF = /* glsl */`uniform float uVar, uWave, uSeg, uTn; uniform vec3 uT[4]; varying float vF; varying vec3 vWp; varying float vUc;
 float yh( vec2 p ) { p = fract( p * vec2( 123.34, 456.21 ) ); p += dot( p, p + 45.32 ); return fract( p.x * p.y ); }
 float yn( vec2 p ) { vec2 i = floor( p ), f = fract( p ); f = f * f * ( 3. - 2. * f ); return mix( mix( yh( i ), yh( i + vec2( 1, 0 ) ), f.x ), mix( yh( i + vec2( 0, 1 ) ), yh( i + 1. ), f.x ), f.y ); }`;
 const F_FADE = 'if ( vF < .999 && fract( 52.9829189 * fract( dot( floor( gl_FragCoord.xy ), vec2( .06711056, .00583715 ) ) ) ) > vF ) discard;';
-function dress(m, U, wave = 0, seg = 0, vary = null) {
+function dress(m, U, wave = 0, seg = 0, vary = null, tones = null) {
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, U, { uWave: { value: wave }, uSeg: { value: seg } }); if (vary !== null) s.uniforms.uVar = { value: vary };
+    Object.assign(s.uniforms, U, { uWave: { value: wave }, uSeg: { value: seg }, uTn: { value: tones ? tones.length : 0 }, uT: { value: [0, 1, 2, 3].map(i => tones && tones.length ? tones[i % tones.length] : new THREE.Color()) } }); if (vary !== null) s.uniforms.uVar = { value: vary };
     s.vertexShader = V_DEF + '\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>' + V_MOVE);
     s.fragmentShader = F_DEF + '\n' + s.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + F_FADE)
-      .replace('#include <map_fragment>', '#include <map_fragment>\n float ybv = yn( vWp.xz * .55 + 3. ) * .6 + yn( vWp.xz * 2.1 + vWp.y ) * .4; diffuseColor.rgb *= 1. + ( ybv - .5 ) * uVar; if ( uSeg > 0. ) { float ybn = yh( vec2( floor( vUc / uSeg ), 7. ) ); diffuseColor.rgb *= 1. + ( ybn - .5 ) * .22; diffuseColor.rgb *= 1. + ( yn( vWp.xz * 9. + vWp.y * 7. ) - .5 ) * .16 + ( yn( vWp.xz * 46. + vWp.y * 31. ) - .5 ) * .10; }')
+      .replace('#include <map_fragment>', '#include <map_fragment>\n float ybv = yn( vWp.xz * .55 + 3. ) * .6 + yn( vWp.xz * 2.1 + vWp.y ) * .4; diffuseColor.rgb *= 1. + ( ybv - .5 ) * uVar; if ( uSeg > 0. ) { float ybn = yh( vec2( floor( vUc / uSeg ), 7. ) ); if ( uTn > 0. ) { float ybt = floor( yh( vec2( floor( vUc / uSeg ), 3. ) ) * uTn ); vec3 tc = ybt < .5 ? uT[0] : ybt < 1.5 ? uT[1] : ybt < 2.5 ? uT[2] : uT[3]; diffuseColor.rgb = mix( diffuseColor.rgb, tc, .78 ); } diffuseColor.rgb *= 1. + ( ybn - .5 ) * .22; diffuseColor.rgb *= 1. + ( yn( vWp.xz * 9. + vWp.y * 7. ) - .5 ) * .16 + ( yn( vWp.xz * 46. + vWp.y * 31. ) - .5 ) * .10; }')
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor *= 1. + ( ybv - .5 ) * .35 * step( .001, uWave );')
       // 鋼板のわずかなたわみ：写り込みがゆらぐ
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n if ( uWave > 0. ) { vec2 q = vWp.xz * 2.6 + vWp.y; float e = .12; vec2 dn = vec2( yn( q + vec2( e, 0. ) ) - yn( q - vec2( e, 0. ) ), yn( q + vec2( 0., e ) ) - yn( q - vec2( 0., e ) ) ); normal = normalize( normal + ( viewMatrix * vec4( dn.x, 0., dn.y, 0. ) ).xyz * uWave ); }');
@@ -90,17 +90,17 @@ async function makeRoof(id, color) {
   const [G, T] = await Promise.all([getGeo(id), getTex(id, color)]);
   const U = { uP: { value: 1 }, uDir: { value: 0 }, uH: { value: .5 }, uVar: { value: b.vary ?? .1 } };
   const rough = typeof b.mat.roughness === 'function' ? b.mat.roughness(color) : b.mat.roughness, metal = b.mat.metalness, wave = METAL.has(id) ? (b.wave ?? .05) : 0;
-  const mats = [], own = []; const mat = (col, o, w = 0, sg = 0, vr = null) => { const m = dress(stdMat(col, o), U, w, sg, vr); m.color.multiplyScalar(ALB); mats.push(m); return m; };
+  const mats = [], own = []; const mat = (col, o, w = 0, sg = 0, vr = null, tn = null) => { const m = dress(stdMat(col, o), U, w, sg, vr, tn); m.color.multiplyScalar(ALB); mats.push(m); return m; };
   const g = new THREE.Group(); g.name = 'roof'; const dm = depthMat(U); mats.push(dm);
   const add = (k, m, cast = true) => { if (!G[k]) return; const me = new THREE.Mesh(G[k], m); me.name = k; me.castShadow = cast; me.receiveShadow = true; me.customDepthMaterial = dm; me.frustumCulled = false; g.add(me); };
   const env = b.mat.env ?? .9;
   add('top', mat(T.map ? 0xffffff : color.hex, { map: T.map || null, bumpMap: T.bump || null, bumpScale: T.bumpScale, roughness: rough, metalness: metal, envMapIntensity: env }, wave));
   add('side', mat(C(color.hex).multiplyScalar(.6), { roughness: Math.min(1, rough + .1), metalness: metal, side: THREE.DoubleSide }));
   const self = b.cap === 'shingle' || b.cap === 'stone';
-  const cap = mat(self && T.map ? 0xeeeeee : C(color.cap || color.hex), { roughness: rough, metalness: metal, side: THREE.DoubleSide, envMapIntensity: env }, 0, b.cap === 'round' ? b.capSeg : 0);
+  const cap = mat(self && T.map ? 0xeeeeee : C(color.cap || color.hex), { roughness: rough, metalness: metal, side: THREE.DoubleSide, envMapIntensity: env }, 0, b.cap === 'round' ? b.capSeg : 0, null, b.cap === 'round' && color.tones && color.tones.length ? color.tones.map(t => C(t).multiplyScalar(ALB)) : null); // 丸い冠瓦は、1本ごとに瓦の色（濃淡）を変える
   if (self && T.map) { const r = T.map.clone(); r.rotation = Math.PI / 2; r.repeat.set(T.map.repeat.y, T.map.repeat.x); r.needsUpdate = true; own.push(r); cap.map = r; } if (self && T.bump) { cap.bumpMap = T.bump; cap.bumpScale = T.bumpScale; }
   add('caps', cap);
-  const dark = C(color.hex).getHSL({}).l < .3, mc = b.cap === 'metal', fh = mc ? (color.cap || color.hex) : dark ? 0x33363a : 0x4d5054;
+  const dark = C(color.hex).getHSL({}).l < .3, mc = b.cap === 'metal' || b.cap === 'sashi', fh = mc ? (color.cap || color.hex) : dark ? 0x33363a : 0x4d5054;
   const fl = mat(C(fh).multiplyScalar(.95), { roughness: .42, metalness: .3, side: THREE.DoubleSide }); add('valleys', fl, false); add('flash', fl);
   add('drip', mat(C(fh).multiplyScalar(.92), { roughness: .45, metalness: .3, side: THREE.DoubleSide }));
   if (G.solar && T.panel) add('solar', mat(0xffffff, { map: T.panel, roughness: color.glassRough ?? .1, metalness: color.glassMetal ?? .1, envMapIntensity: 1.3 }));

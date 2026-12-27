@@ -416,7 +416,7 @@ export const BUILD = {
   // オメガ10：働き幅245×働き長さ400mm（日本の割付図の寸法）。棟は半丸の冠瓦 Réf.702（幅245mm・働き400mm）
   omega: { prof: () => omegaProf({ W: 0.245, g: 0.4, A: 0.05 }), tex: c => texOmega(c, { W: 0.245, g: 0.4 }), mat: { roughness: 0.86, metalness: 0 }, cap: 'round', capR: 0.1225, capSeg: 0.4 },
   // ウッドピース タフロン30：有効 220×1075mm・段差15mm・木目の型押し
-  tafron: { prof: () => lapProf({ g: 0.22, t: 0.015 }), tex: c => Object.assign(texMetalLap(c.hex, { g: 0.22, span: 2.15, joints: { L: 1.075 }, shadow: 0.4 }), { bumpFile: fileTex('wood_bump.jpg', 1 / 1.952, 1 / 0.464, false), bumpScale: 0.45 }), mat: { roughness: 0.52, metalness: 0.22 }, cap: 'metal', piece: 1.075, stagger: 1 },
+  tafron: { prof: () => lapProf({ g: 0.22, t: 0.015 }), tex: c => Object.assign(texMetalLap(c.hex, { g: 0.22, span: 2.15, joints: { L: 1.075 }, shadow: 0.4 }), { bumpFile: fileTex('wood_bump.jpg', 1 / 1.952, 1 / 0.464, false), bumpScale: 0.45 }), mat: { roughness: 0.52, metalness: 0.22 }, cap: 'sashi', piece: 1.075, stagger: 1 },
   // 横暖ルーフ：働き幅260mm・ちぢみ塗装
   yokodan: { prof: () => lapProf({ g: 0.26, t: 0.015 }), tex: c => texChijimi(c.hex, { g: 0.26, span: 2.96, joints: { L: 2.96 } }), mat: { roughness: 0.6, metalness: 0.18 }, cap: 'metal', piece: 2.96, stagger: 1 },
   // スーパートライ110 タイプⅠ：働き幅306×働き長さ280mm・千鳥。棟は三角冠（F1冠瓦：外形 幅270×高さ117mm・頂上の平ら 約18mm・すその立ち下がり 約47mm・働き302mm）
@@ -462,6 +462,35 @@ function ridgeBands(out, a, b, plA, inA, plB, inB, { w = 0.14, lift = 0.01, rise
     if (lip) { const f0 = a2.clone().addScaledVector(s.d, w).addScaledVector(s.n, lift + 0.004 - lipH), f1 = b2.clone().addScaledVector(s.d, w).addScaledVector(s.n, lift + 0.004 - lipH); out.push(fixUp(Q(e0, e1, f1, f0), s.d)); }
   }
 }
+// 三角1枚
+const T3 = (a, b, c) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([...a.toArray(), ...b.toArray(), ...c.toArray()], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 0, 1], 2)); g.computeVertexNormals(); return g; };
+// 箱形の棟包み・換気棟：貫板にかぶせた板金。線 a→b、片側の幅 w、立ち上がり hgt。両端は板金でふさぐ
+function ridgeBox(out, a, b, plA, inA, plB, inB, { w = 0.11, lift = 0.01, hgt = 0.02, rise = 0.035, ext = 0, ends = [1, 1] }) {
+  ridgeBands(out, a, b, plA, inA, plB, inB, { w, lift: lift + hgt, rise, lip: true, lipH: hgt + 0.004 + lift * .5, ext });
+  const A = inPlaneDir(plA, a, b, inA), Bd = inPlaneDir(plB, a, b, inB), up = A.n.clone().add(Bd.n).normalize(), dir = b.clone().sub(a).normalize();
+  [[a.clone().addScaledVector(dir, -ext), -1], [b.clone().addScaledVector(dir, ext), 1]].forEach(([p, sg], i) => {
+    if (!ends[i]) return; const want = dir.clone().multiplyScalar(sg), c = p.clone().addScaledVector(up, lift + hgt + rise);
+    for (const s of [A, Bd]) { const e = p.clone().addScaledVector(s.d, w).addScaledVector(s.n, lift + hgt + 0.004), f = p.clone().addScaledVector(s.d, w).addScaledVector(s.n, 0); out.push(fixUp(T3(c, e, f), want)); out.push(fixUp(T3(c, f, p.clone()), want)); }
+  });
+}
+// 差し棟（捨板＋剣先）：隅棟に棟包みをかぶせず、屋根材の段ごとに、山折りの板金（剣先・差し舟）を1枚ずつ差し込む
+// 以前に作ったタフロン30の3D（施工の動画）と同じ納め。a＝軒先側、b＝棟側。g＝葺き足、t＝段差
+function hipKensaki(out, a, b, plA, inA, plB, inB, { g, t, lift, w = 0.062, tip = 0.04, back = 0.028 }) {
+  const A = inPlaneDir(plA, a, b, inA), Bd = inPlaneDir(plB, a, b, inB), up = A.n.clone().add(Bd.n).normalize();
+  const dir = b.clone().sub(a), L = dir.length(); dir.normalize();
+  const sl = Math.hypot(plA.bx, plA.bz), ds = g * (sl / Math.hypot(1, sl)) / dir.y;          // 隅棟の線の上での、1段の長さ
+  const e = 0.006, P = s => a.clone().addScaledVector(dir, Math.min(s, L));
+  for (let k = 0; k * ds < L - 0.02; k++) {
+    const s0 = k * ds, s1 = Math.min(L, s0 + ds), h0 = lift + e, h1 = lift - t + e;        // 軒側は屋根材の段の上、棟側は次の段の下へもぐる
+    for (const sd of [A, Bd]) {
+      const cu = up.dot(sd.n), C0 = P(s0 - tip).addScaledVector(up, (h0 + 0.004) / cu), C1 = P(s1).addScaledVector(up, (h1 + 0.004) / cu);
+      const E0 = P(s0 + back).addScaledVector(sd.d, w).addScaledVector(sd.n, h0), E1 = P(s1 + back).addScaledVector(sd.d, w).addScaledVector(sd.n, h1);
+      out.push(fixUp(Q(C0, C1, E1, E0), sd.n));
+      out.push(fixUp(Q(E0, E1, E1.clone().addScaledVector(sd.n, -e - 0.004), E0.clone().addScaledVector(sd.n, -e - 0.004)), sd.d));            // 外の端の折り下げ
+      out.push(fixUp(Q(C0, E0, E0.clone().addScaledVector(sd.n, -t - e), C0.clone().addScaledVector(up, -(t + e) / cu)), dir.clone().negate())); // 剣先の小口（段差）
+    }
+  }
+}
 // 面の向きを want の向きにそろえる
 function fixUp(g, want) {
   const p = g.attributes.position.array; const a = new THREE.Vector3(p[0], p[1], p[2]), b = new THREE.Vector3(p[3], p[4], p[5]), c = new THREE.Vector3(p[6], p[7], p[8]);
@@ -475,14 +504,14 @@ function ridgeRound(out, a, b, plA, inA, plB, inB, { r = 0.095, lift = 0.05, seg
   const up = A.n.clone().add(Bd.n).normalize();
   const dir = b.clone().sub(a); const L = dir.length(); dir.normalize();
   const side = new THREE.Vector3().crossVectors(dir, up).normalize();
-  const n = Math.max(1, Math.round(L / seg)), sl = L / n, K = 9;
+  const n = Math.max(1, Math.round(L / seg)), sl = L / n, K = 9, off = Math.floor(Math.abs(a.x * 7 + a.z * 13 + b.x * 3)) % 97; // off：棟ごとに色の並びをずらす
   const pos = [], nor = [], uv = [];
   const ring = (t, rr) => { const c = a.clone().addScaledVector(dir, t).addScaledVector(up, lift - sink); const pts = []; for (let i = 0; i <= K; i++) { const th = -0.25 + (Math.PI + 0.5) * i / K; const cs = Math.cos(th), sn = Math.sin(th); pts.push([c.clone().addScaledVector(side, cs * rr).addScaledVector(up, sn * rr), side.clone().multiplyScalar(cs).addScaledVector(up, sn)]); } return pts; };
   for (let s = 0; s < n; s++) {
     const r0 = ring(s * sl, r * 1.07), r1 = ring((s + 1) * sl + 0.012, r * 0.95);
     for (let i = 0; i < K; i++) {
       const v = [[r0[i], 0, i / K], [r1[i], 1, i / K], [r1[i + 1], 1, (i + 1) / K], [r0[i], 0, i / K], [r1[i + 1], 1, (i + 1) / K], [r0[i + 1], 0, (i + 1) / K]];
-      for (const [[p, nn], uu, vv] of v) { pos.push(p.x, p.y, p.z); nor.push(nn.x, nn.y, nn.z); uv.push(uu * sl + s * sl, vv * 0.3); }
+      for (const [[p, nn], uu, vv] of v) { pos.push(p.x, p.y, p.z); nor.push(nn.x, nn.y, nn.z); uv.push((off + s + uu * 0.996 + 0.002) * seg, vv * 0.3); }
     }
     // 重なりの小口
     for (let i = 0; i < K; i++) { const c0 = a.clone().addScaledVector(dir, s * sl).addScaledVector(up, lift - sink); const v = [r0[i][0], r0[i + 1][0], c0]; for (const p of v) { pos.push(p.x, p.y, p.z); nor.push(-dir.x, -dir.y, -dir.z); uv.push(0, 0); } }
@@ -593,7 +622,7 @@ function solarModules(fr, prof, { len = 1.88, half = 0.985, gw = 0.35, e0 = 0.02
 
 // ---------------- 葺く順番（0＝最初、1＝最後） ----------------
 // 段ぶき・瓦＝軒先から棟へ1段ずつ、段の中は左から右へ1枚ずつ。縦葺き＝左の端から1枚ずつ。どれも実際の葺き方と同じ向き
-const SPAN = 4.5; // いちばん長い流れ（m）
+const SPAN = 4.4; // いちばん長い流れ（m）
 export function orderOf(id, prof) {
   const b = BUILD[id];
   if (prof.p) return (u, v, fr) => { const n = Math.floor((u - prof.org(fr)) / prof.p); return Math.min(1, Math.max(0, ((n + 1) * prof.p + prof.org(fr) - fr.umin) / (fr.umax - fr.umin + prof.p))); };
@@ -621,7 +650,13 @@ export function makeGeo(id) {
     else if (b.cap === 'kanmuri') ridgeBands(caps, a, c, plA, inA, plB, inB, { w: kind === 'dormer' ? 0.11 : 0.135, lift: lift + 0.047, rise: 0.06, lip: true, lipH: 0.047, flat: 0.018 });
     else if (b.cap === 'shingle') ridgeBands(caps, a, c, plA, inA, plB, inB, { w: kind === 'dormer' ? 0.12 : 0.15, lift, rise: 0.02, lip: true });
     else if (b.cap === 'stone') ridgeBands(caps, a, c, plA, inA, plB, inB, { w: b.capW || 0.105, lift, rise: 0.045, lip: true });
-    else ridgeBands(caps, a, c, plA, inA, plB, inB, { w: kind === 'dormer' ? 0.1 : 0.135, lift, rise: kind === 'hip' ? 0.04 : 0.05, lip: true });
+    else if (b.cap === 'sashi' && kind === 'hip') hipKensaki(caps, a, c, plA, inA, plB, inB, { g: prof.g, t: prof.maxH - BASE, lift });
+    else if (b.cap === 'sashi') {   // 大棟：まん中に換気棟、その両わきから端まで棟包み
+      const dir = c.clone().sub(a), L = dir.length(), vl = Math.min(1.82, L * .5); dir.normalize(); const v0 = a.clone().addScaledVector(dir, (L - vl) / 2), v1 = a.clone().addScaledVector(dir, (L + vl) / 2);
+      ridgeBox(caps, a.clone().addScaledVector(dir, -0.09), v0.clone().addScaledVector(dir, 0.03), plA, inA, plB, inB, { w: 0.105, lift, hgt: 0.024, rise: 0.03, ends: [1, 0] }); ridgeBox(caps, v1.clone().addScaledVector(dir, -0.03), c.clone().addScaledVector(dir, 0.09), plA, inA, plB, inB, { w: 0.105, lift, hgt: 0.024, rise: 0.03, ends: [0, 1] });
+      ridgeBox(caps, v0, v1, plA, inA, plB, inB, { w: 0.15, lift, hgt: 0.058, rise: 0.03 });
+    }
+    else ridgeBox(caps, a, c, plA, inA, plB, inB, { w: kind === 'dormer' ? 0.1 : 0.118, lift, hgt: 0.02, rise: kind === 'hip' ? 0.032 : 0.04, ends: kind === 'hip' ? [1, 0] : [0, 0] });
   }
   for (const [ln, plA, inA, plB, inB] of VALLEYS) valleyOn(valleys, ln[0], ln[1], plA, inA, plB, inB, VIN + 0.03, 0.0015);
   dripEdges(drip); flashing(flash, lift);

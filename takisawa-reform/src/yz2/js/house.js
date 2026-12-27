@@ -1,12 +1,13 @@
 // 日本の邸宅ふうの2階建て（12/27 社長の指示：寄棟の大屋根＋寄棟の下屋の2段・軒の出900mm・天窓1か所・重厚な見た目）
+// 同日の追加の指示：大手ハウスメーカーの鉄骨2階建てに寄せる → ゆるい勾配・深い軒・ダークグレーの彫りの深い壁・明るい石のアクセント壁・黒い枠。軒天の木目はそのまま
 // 屋根材えらび用：屋根の表面・棟・雨押え・天窓の水切りは roof.js が屋根材ごとに作る
-// 大屋根：寄棟 4.5寸／下屋：寄棟 4.5寸（南の居間と玄関ポーチから、西へL字に回る。東と北の端も寄棟で納める）
-// 外壁：彫りの深い横ボーダーの壁（明るいグレージュ）＋玄関まわりは濃い石張り／枠・鼻隠し・雨どいは濃いブロンズ
+// 大屋根：寄棟 4寸／下屋：寄棟 4寸（南の居間と玄関ポーチから、西へL字に回る。東と北の端も寄棟で納める）
+// 外壁：彫りの深い横ボーダーの壁（ダークグレー）＋玄関まわりは明るい石張り／枠・鼻隠し・雨どいは黒に近いグレー
 // 寸法の単位は m。x：東(+)、z：南＝正面(+)、y：上
 import { THREE, Builder, planePoly, planeY, quad, concreteTexture, noiseTexture, rng, canvas, tex, stdMat, hsl } from './common.js';
 import { buildYard } from './yard.js';
 
-export const P2 = 0.45, P1 = 0.45;              // 大屋根・下屋の勾配（4.5寸）
+export const P2 = 0.4, P1 = 0.4;                // 大屋根・下屋の勾配（4寸。どの屋根材も葺ける、いちばんゆるい勾配）
 export const NOKI = 0.9;                        // 軒の出
 export const BX = 5.005, BZ = 3.185;            // 2階建ての本体の壁（外面）：x ±BX、z ±BZ
 export const WX = -6.825, WZ = 5.005;           // 1階の張り出しの壁（西・南）
@@ -14,12 +15,12 @@ export const WE = 1.82, WN = -1.365;            // 南の張り出しの東の�
 export const PORCH_X = -0.91;                   // ここから東がポーチ（壁なし）
 export const YE = 5.95;                         // 大屋根の軒先（屋根の上面）
 export const EX = BX + NOKI, EZ = BZ + NOKI;    // 大屋根の軒先の位置 5.905・4.085
-export const YR = YE + P2 * EZ;                 // 大棟の高さ 7.788
+export const YR = YE + P2 * EZ;                 // 大棟の高さ 7.584
 export const RX = EX - EZ;                      // 大棟の端 1.82
 export const Y1E = 3.05;                        // 下屋の軒先
 export const XW = WX - NOKI, ZS = WZ + NOKI, XE1 = WE + NOKI, ZN1 = WN - NOKI; // 下屋の軒先の位置 -7.725・5.905・2.72・-2.265
 const RUN = ZS - BZ;                            // 下屋の流れ（水平）2.72
-export const GEYA_TOP = Y1E + P1 * RUN;         // 下屋が壁に当たる高さ 4.274
+export const GEYA_TOP = Y1E + P1 * RUN;         // 下屋が壁に当たる高さ 4.138
 const FAS2 = 0.27, FAS1 = 0.25;                 // 鼻隠しの見付け（大屋根・下屋）
 const W2 = YE - FAS2, W1 = Y1E - FAS1;          // 壁の上端＝水平の軒天の高さ
 const G = 0.5;                                  // 基礎の上端
@@ -62,38 +63,38 @@ export const LINES = {
 
 // ---------------- 質感 ----------------
 // 彫りの深い横ボーダーの外壁：1枚の絵＝2m角。高さ100mmの帯を、出・中・引きの3段でまばらに並べる。1mごとに縦の目地
-function wallTextures(base = [37, 17, 74], seed = 7) {
+function wallTextures(base = [216, 5, 37], seed = 7) {
   const W = 1024, H = 1024, N = 20, bh = H / N; const R = rng(seed);
   const [c, g] = canvas(W, H), [cb, gb] = canvas(W, H);
   for (let i = 0; i < N; i++) {
     const y = i * bh; let x = 0;
     while (x < W) {
-      let w = 130 + R() * 300; if (W - x - w < 110) w = W - x; const lv = (R() * 3) | 0, l = base[2] - 2.4 + lv * 1.7 + (R() - .5) * 1.4;
+      let w = 130 + R() * 300; if (W - x - w < 110) w = W - x; const lv = (R() * 3) | 0, l = base[2] - 1.6 + lv * 1.5 + (R() - .5) * 1.2;
       g.fillStyle = hsl(base[0], base[1], l); g.fillRect(x, y, w + 1, bh + 1);
-      g.fillStyle = `rgba(255,252,244,${.10 + lv * .05})`; g.fillRect(x, y, w, 2.5);                       // 上の角に光
-      g.fillStyle = `rgba(52,44,34,${.20 + lv * .11})`; g.fillRect(x, y + bh - 3.5, w, 3.5);                // 下に影
-      g.fillStyle = 'rgba(52,44,34,.16)'; g.fillRect(x, y, 1.5, bh);
+      g.fillStyle = `rgba(236,240,246,${.10 + lv * .05})`; g.fillRect(x, y, w, 2.5);                       // 上の角に光
+      g.fillStyle = `rgba(6,7,9,${.40 + lv * .16})`; g.fillRect(x, y + bh - 5, w, 5);                // 下に影
+      g.fillStyle = 'rgba(6,7,9,.3)'; g.fillRect(x, y, 1.5, bh);
       gb.fillStyle = `rgb(${86 + lv * 52},${86 + lv * 52},${86 + lv * 52})`; gb.fillRect(x, y, w + 1, bh + 1);
       gb.fillStyle = '#303030'; gb.fillRect(x, y + bh - 3, w + 1, 3);
       x += w;
     }
   }
-  for (let i = 0; i < 42000; i++) { const a = R() < .5; g.fillStyle = a ? 'rgba(255,255,255,.05)' : 'rgba(40,30,20,.055)'; const s = .8 + R() * 1.6; g.fillRect(R() * W, R() * H, s, s); }
+  for (let i = 0; i < 42000; i++) { const a = R() < .5; g.fillStyle = a ? 'rgba(255,255,255,.04)' : 'rgba(0,0,0,.07)'; const s = .8 + R() * 1.6; g.fillRect(R() * W, R() * H, s, s); }
   for (let i = 0; i < 26000; i++) { gb.fillStyle = R() < .5 ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.10)'; const s = 1 + R() * 2; gb.fillRect(R() * W, R() * H, s, s); }
-  for (const x of [0, W / 2]) for (const [ctx, col] of [[g, 'rgba(70,62,52,.62)'], [gb, '#101010']]) { ctx.fillStyle = col; ctx.fillRect(x - 2.5, 0, 5, H); if (!x) ctx.fillRect(W - 2.5, 0, 2.5, H); }
+  for (const x of [0, W / 2]) for (const [ctx, col] of [[g, 'rgba(8,9,11,.78)'], [gb, '#101010']]) { ctx.fillStyle = col; ctx.fillRect(x - 2.5, 0, 5, H); if (!x) ctx.fillRect(W - 2.5, 0, 2.5, H); }
   return { map: tex(c, { rep: [1 / 2, 1 / 2] }), bump: tex(cb, { color: false, rep: [1 / 2, 1 / 2] }) };
 }
-// 濃い石のボーダー張り（玄関まわり・門柱）：1枚の絵＝1.2m角。高さ60mmの細長い石を、長さと色をばらして積む
+// 明るい石のボーダー張り（玄関まわり・門柱。ダークグレーの壁のアクセント）：1枚の絵＝1.2m角。高さ60mmの細長い石を、長さと色をばらして積む
 function stoneTextures(seed = 19) {
   const W = 512, H = 512, N = 20, bh = H / N; const R = rng(seed);
   const [c, g] = canvas(W, H), [cb, gb] = canvas(W, H);
-  g.fillStyle = '#231f1c'; g.fillRect(0, 0, W, H); gb.fillStyle = '#000'; gb.fillRect(0, 0, W, H);
+  g.fillStyle = '#4b4640'; g.fillRect(0, 0, W, H); gb.fillStyle = '#000'; gb.fillRect(0, 0, W, H);
   for (let i = 0; i < N; i++) {
     const y = i * bh; let x = 0;
     while (x < W) {
-      let w = 60 + R() * 150; if (W - x - w < 50) w = W - x; const lv = R(), l = 21 + R() * 17;
-      g.fillStyle = hsl(24 + R() * 14, 7 + R() * 9, l); g.fillRect(x + 1, y + 1, w - 2, bh - 2);
-      for (let k = 0; k < 9; k++) { g.fillStyle = R() < .5 ? 'rgba(255,240,220,.07)' : 'rgba(0,0,0,.10)'; g.fillRect(x + 1 + R() * (w - 8), y + 1 + R() * (bh - 4), 4 + R() * 26, 1 + R() * 2); }
+      let w = 60 + R() * 150; if (W - x - w < 50) w = W - x; const lv = R(), l = 55 + R() * 17;
+      g.fillStyle = hsl(30 + R() * 12, 8 + R() * 9, l); g.fillRect(x + 1, y + 1, w - 2, bh - 2);
+      for (let k = 0; k < 9; k++) { g.fillStyle = R() < .5 ? 'rgba(255,246,232,.10)' : 'rgba(60,46,30,.09)'; g.fillRect(x + 1 + R() * (w - 8), y + 1 + R() * (bh - 4), 4 + R() * 26, 1 + R() * 2); }
       g.fillStyle = 'rgba(255,244,228,.13)'; g.fillRect(x + 1, y + 1, w - 2, 1.5);
       const v = 110 + lv * 130; gb.fillStyle = `rgb(${v},${v},${v})`; gb.fillRect(x + 1, y + 1, w - 2, bh - 2);
       x += w;
@@ -128,16 +129,16 @@ function makeMaterials() {
   const bk = (g, w, h, R, dark, lite) => { for (let i = 0; i < 260; i++) { const x = R() * w, y = R() * h, L = 20 + R() * 60; g.strokeStyle = R() < .6 ? dark : lite; g.lineWidth = 1 + R() * 3; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + (R() - .5) * 12, y + L * .3, x + (R() - .5) * 12, y + L * .6, x + (R() - .5) * 8, y + L); g.stroke(); } };
   const bark = noiseTexture({ w: 256, h: 256, base: '#6a5a49', rep: [1, .7], seed: 61, cols: ['rgba(0,0,0,.12)', 'rgba(255,240,210,.08)'], n: 5000, draw: (g, w, h, R) => bk(g, w, h, R, 'rgba(30,22,15,.5)', 'rgba(170,150,125,.35)') });
   const barkB = noiseTexture({ w: 256, h: 256, base: '#888', rep: [1, .7], seed: 61, color: false, draw: (g, w, h, R) => bk(g, w, h, R, 'rgba(0,0,0,.6)', 'rgba(255,255,255,.4)') });
-  const BRONZE = 0x35302b;
+  const BRONZE = 0x2a2b2e; // 鼻隠し・雨どい：黒に近いグレー
   const m = {
-    wall: stdMat(0xffffff, { map: wl.map, bumpMap: wl.bump, bumpScale: 2.2, roughness: 0.94 }),
+    wall: stdMat(0xffffff, { map: wl.map, bumpMap: wl.bump, bumpScale: 2.6, roughness: 0.9 }),
     stone: stdMat(0xffffff, { map: stn.map, bumpMap: stn.bump, bumpScale: 3, roughness: 0.88 }),
     under: stdMat(0x1d1f22, { roughness: 0.9 }),
-    sash: stdMat(0x2b2724, { roughness: 0.42, metalness: 0.45 }),
+    sash: stdMat(0x1f2022, { roughness: 0.42, metalness: 0.45 }),
     fascia: stdMat(BRONZE, { roughness: 0.5, metalness: 0.25, side: THREE.DoubleSide }),
     soffit: stdMat(0xffffff, { map: woodTexture('#a98a67', 33, [1 / .9, 1 / 1.8]), roughness: 0.8, side: THREE.DoubleSide }),
     found: stdMat(0xffffff, { map: found, roughness: 0.95 }),
-    flashL: stdMat(0x3a3530, { roughness: 0.45, metalness: 0.4 }),
+    flashL: stdMat(0x2f3033, { roughness: 0.45, metalness: 0.4 }),
     gutter: stdMat(BRONZE, { roughness: 0.38, metalness: 0.25, side: THREE.DoubleSide }),
     glass: glassMat(),
     skyglass: new THREE.MeshPhysicalMaterial({ color: 0x1a2026, roughness: 0.04, metalness: 0, envMapIntensity: 1.6, ior: 1.9, clearcoat: 1, clearcoatRoughness: 0.02 }),
