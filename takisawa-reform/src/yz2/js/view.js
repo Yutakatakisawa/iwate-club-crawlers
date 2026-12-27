@@ -7,12 +7,12 @@ import { BUILD } from './roof.js';
 import { Cam } from './cam.js';
 
 export const VIEWS = {
-  over: { t: [-1.0, 3.9, 1.2], r: 25, th: 29, ph: 73.5, sh: .115 },
-  roof: { t: [-0.5, 6.35, 1.3], r: 15.5, th: 24, ph: 58 },
-  close: { t: [-2.7, 6.45, 2.7], r: 6.2, th: -20, ph: 64 },
-  top: { t: [-1.2, 3, 1.4], r: 31, th: 8, ph: 9 },
-  solar: { t: [0.2, 4.6, 0.6], r: 24, th: 62, ph: 61, sh: .03 },
-  sw: { t: [-3.1, 6.95, 1.85], r: 3.3, th: 0, ph: 42 },
+  over: { t: [-0.7, 3.3, 2.2], r: 29, th: 30, ph: 70, sh: .1 },
+  roof: { t: [-0.7, 6.3, 1.4], r: 17.5, th: 24, ph: 56 },
+  close: { t: [0.5, 6.8, 2.3], r: 6.6, th: -22, ph: 62 },
+  top: { t: [-0.9, 3, 1.2], r: 35, th: 8, ph: 9 },
+  solar: { t: [-0.4, 4.8, 1.6], r: 25, th: 14, ph: 60, sh: .03 },
+  sw: { t: [-2.6, 6.9, 2.0], r: 3.3, th: 0, ph: 42 },
 };
 // くらべる用の「葺き替え前」
 export const OLD = { oldslate: { id: 'old', hex: '#75736a', cap: '#8a5a44' }, totan: { id: 'old', hex: '#7a4d42', cap: '#6f463b' } };

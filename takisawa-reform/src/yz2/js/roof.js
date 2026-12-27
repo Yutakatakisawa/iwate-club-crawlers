@@ -1,6 +1,6 @@
 // 屋根材ごとに、屋根の表面・棟・谷・雨押えを作る
 import { THREE, planeY, quad, rng, stdMat, pointInPoly, canvas } from './common.js';
-import { FACES, PL, LINES, GEYA_TOP, YR, RX } from './house.js';
+import { FACES, PL, LINES, SKY } from './house.js';
 import { faceFrame, gridLines, reliefFace, mergeSimple, insetEdges } from './relief.js';
 
 export const FRAMES = FACES.map(faceFrame);
@@ -433,7 +433,7 @@ export const BUILD = {
   roman: { prof: () => steelSProf({ W: 0.253, g: 0.395, A: 0.026, t: 0.026, top: 0.573 }), tex: c => texStone(c.hex, { g: 0.395, tones: c.tones || [], seed: 29 }), mat: { roughness: 0.97, metalness: 0 }, cap: 'round', capR: 0.075, capSeg: 0.395, piece: 1.265 },
   // 太陽光ルーフ（Roof-1）：メーカーの仕様書・納まり図どおり。働き 386×1880mm（ハーフ 985）・縦ハゼキャップ 幅18.6×高さ30mm・発電部 350×1830mm（ハーフ 935）
   // 発電部のまわりの鋼板：左右 17.5mm、軒側 約20mm・棟側 約30mm（横の継ぎ目に約50mmの帯が通しで見える）。ガラス＋鋼板 t=3.6mm
-  solar: { prof: () => seamProf({ p: 0.386, w: 0.0186, hr: 0.03 }), tex: c => texMetalSeam(c.hex, { p: 0.386, w: 0.0186, row: 1.88 }), mat: { roughness: 0.4, metalness: 0.4, env: 1.25 }, cap: 'metal', solar: { face: 'right', len: 1.88, half: 0.985, gw: 0.35, e0: 0.02, e1: 0.03 } },
+  solar: { prof: () => seamProf({ p: 0.386, w: 0.0186, hr: 0.03 }), tex: c => texMetalSeam(c.hex, { p: 0.386, w: 0.0186, row: 1.88 }), mat: { roughness: 0.4, metalness: 0.4, env: 1.25 }, cap: 'metal', solar: { face: 'front', len: 1.88, half: 0.985, gw: 0.35, e0: 0.02, e1: 0.03 } },
 };
 
 // ---------------- 役物（棟・谷・雨押え） ----------------
@@ -499,33 +499,44 @@ function valleyOn(out, a, b, plA, inA, plB, inB, w, lift) {
 }
 const RIDGES = [ // [線, 面A, 面Aの中の点, 面B, 面Bの中の点, 種類]
   [LINES.oomune[0], PL.front, [0, 2], PL.back, [0, -2], 'main'],
-  [LINES.oomune[1], PL.bayL, [1.5, 4], PL.bayR, [3, 4], 'sub'],
-  [LINES.oomune[2], PL.dorL, [-2.1, 2.8], PL.dorR, [-1.1, 2.8], 'dormer'],
-  [LINES.sumimune[0], PL.front, [-2, 3], PL.left, [-4.5, 0], 'hip'],
-  [LINES.sumimune[1], PL.back, [-2, -3], PL.left, [-4.5, 0], 'hip'],
-  [LINES.sumimune[2], PL.back, [2, -3], PL.right, [4.5, 0], 'hip'],
-  [LINES.sumimune[3], PL.front, [3.5, 3.5], PL.right, [4.5, 0], 'hip'],
-  [LINES.sumimune[4], PL.geW, [-7, 2], PL.geS, [-3, 5.5], 'hip'],
+  [LINES.sumimune[0], PL.front, [-2, 3], PL.left, [-5, 0], 'hip'],
+  [LINES.sumimune[1], PL.back, [-2, -3], PL.left, [-5, 0], 'hip'],
+  [LINES.sumimune[2], PL.back, [2, -3], PL.right, [5, 0], 'hip'],
+  [LINES.sumimune[3], PL.front, [2, 3], PL.right, [5, 0], 'hip'],
+  [LINES.sumimune[4], PL.geW, [-7, 2], PL.geS, [-3, 5], 'hip'],
+  [LINES.sumimune[5], PL.geS, [-1, 5], PL.geE, [2.4, 4], 'hip'],
+  [LINES.sumimune[6], PL.geW, [-7, 0], PL.geN, [-5.5, -1.8], 'hip'],
 ];
-const VALLEYS = [
-  [LINES.tani[0], PL.front, [0, 3], PL.bayL, [1.5, 4], 0.2],
-  [LINES.tani[1], PL.front, [4.6, 3.6], PL.bayR, [3, 4], 0.2],
-  [LINES.tani[2], PL.front, [-2.6, 1.2], PL.dorL, [-2, 2], 0.13],
-  [LINES.tani[3], PL.front, [-0.6, 1.2], PL.dorR, [-1.2, 2], 0.13],
-];
+const VALLEYS = [];
+// 壁際の雨押え（下屋が2階の壁に当たる所）と、天窓まわりの水切り。lift＝屋根材の高さ
 function flashing(out, lift) {
-  const h = GEYA_TOP, L = lift;
-  const q = (a, b, c, d) => out.push(quad(a, b, c, d));
-  q([-4.55, h + 0.012 + L, -3.10], [-4.55, h + 0.012 + L, 3.185], [-4.71, h - 0.036 + L, 3.185], [-4.71, h - 0.036 + L, -3.10]);
-  q([-4.565, h, -3.10], [-4.565, h, 3.185], [-4.565, h + 0.2 + L, 3.185], [-4.565, h + 0.2 + L, -3.10]);
-  q([-4.55, h + 0.012 + L, 3.185], [0.55, h + 0.012 + L, 3.185], [0.55, h - 0.036 + L, 3.345], [-4.55, h - 0.036 + L, 3.345]);
-  q([-4.55, h, 3.2], [0.55, h, 3.2], [0.55, h + 0.2 + L, 3.2], [-4.55, h + 0.2 + L, 3.2]);
-  for (const [x, s] of [[-2.25, -1], [-0.95, 1]]) {
-    const a = [x, 6.341, 3.0], b = [x, 7.25, 1.485];
-    q([x, a[1] + 0.012 + L, a[2]], [x, b[1] + 0.012 + L, b[2]], [x + s * 0.13, b[1] + 0.012 + L, b[2]], [x + s * 0.13, a[1] + 0.012 + L, a[2]]);
-    q([x + s * 0.012, a[1], a[2]], [x + s * 0.012, b[1], b[2]], [x + s * 0.012, b[1] + 0.13 + L, b[2]], [x + s * 0.012, a[1] + 0.13 + L, a[2]]);
+  const L = lift, q = (a, b, c, d) => out.push(quad(a, b, c, d));
+  for (const f of FACES) {
+    const cx = f.poly.reduce((s, p) => s + p[0], 0) / f.poly.length, cz = f.poly.reduce((s, p) => s + p[1], 0) / f.poly.length;
+    for (const [i, type] of f.edges) {
+      if (type !== 'wall') continue;
+      const a = f.poly[i], b = f.poly[(i + 1) % f.poly.length];
+      let ix = b[1] - a[1], iz = -(b[0] - a[0]); const len = Math.hypot(ix, iz); ix /= len; iz /= len;   // 面の内側（壁から離れる向き）
+      if (ix * (cx - (a[0] + b[0]) / 2) + iz * (cz - (a[1] + b[1]) / 2) < 0) { ix = -ix; iz = -iz; }
+      const Y = (p, o) => planeY(f.pl, p[0] + ix * o, p[1] + iz * o) + L + 0.012, w = 0.17, o = 0.014;
+      q([a[0], Y(a, 0), a[1]], [b[0], Y(b, 0), b[1]], [b[0] + ix * w, Y(b, w), b[1] + iz * w], [a[0] + ix * w, Y(a, w), a[1] + iz * w]);
+      q([a[0] + ix * w, Y(a, w), a[1] + iz * w], [b[0] + ix * w, Y(b, w), b[1] + iz * w], [b[0] + ix * w, Y(b, w) - 0.012 - L * .5, b[1] + iz * w], [a[0] + ix * w, Y(a, w) - 0.012 - L * .5, a[1] + iz * w]);
+      const ya = planeY(f.pl, a[0], a[1]), yb = planeY(f.pl, b[0], b[1]);
+      q([a[0] + ix * o, ya, a[1] + iz * o], [b[0] + ix * o, yb, b[1] + iz * o], [b[0] + ix * o, yb + 0.2 + L, b[1] + iz * o], [a[0] + ix * o, ya + 0.2 + L, a[1] + iz * o]);
+    }
   }
-  const e = L > .04 ? .03 : .014, y = z => planeY(PL.front, 0, z) + e + L; q([-2.38, y(2.98), 2.98], [-0.82, y(2.98), 2.98], [-0.82, y(3.2), 3.2], [-2.38, y(3.2), 3.2]); q([-2.38, y(3.2), 3.2], [-0.82, y(3.2), 3.2], [-0.82, y(3.2) - e - L * .5, 3.203], [-2.38, y(3.2) - e - L * .5, 3.203]);
+  // 天窓：左右と上は幅110mm、軒側は幅170mmのエプロン。屋根材の上にかぶせ、外の端は屋根材の高さの半分まで折り下げる
+  const pl = PL[SKY.face], yy = (x, z, e) => planeY(pl, x, z) + L + e;
+  const x0 = SKY.x0 - SKY.gap, x1 = SKY.x1 + SKY.gap, z0 = SKY.z0 - SKY.gap, z1 = SKY.z1 + SKY.gap, s = 0.11, ap = 0.17, e = 0.014, t = 0.085;
+  const band = (ax, az, bx, bz, cx2, cz2, dx, dz) => q([ax, yy(ax, az, e), az], [bx, yy(bx, bz, e), bz], [cx2, yy(cx2, cz2, e), cz2], [dx, yy(dx, dz, e), dz]);
+  band(x0 - s, z1 + ap, x1 + s, z1 + ap, x1 + s, z1, x0 - s, z1);            // 軒側のエプロン
+  band(x0 - s, z0, x1 + s, z0, x1 + s, z0 - s, x0 - s, z0 - s);              // 棟側
+  band(x0 - s, z1, x0, z1, x0, z0, x0 - s, z0); band(x1, z1, x1 + s, z1, x1 + s, z0, x1, z0);
+  // 立ち上がり（枠に沿って屋根材より上へ）と、外の端の折り下げ
+  const up = (ax, az, bx, bz) => q([ax, yy(ax, az, 0) - L, az], [bx, yy(bx, bz, 0) - L, bz], [bx, yy(bx, bz, t), bz], [ax, yy(ax, az, t), az]);
+  up(x0, z1, x1, z1); up(x1, z1, x1, z0); up(x1, z0, x0, z0); up(x0, z0, x0, z1);
+  const dn = (ax, az, bx, bz) => q([ax, yy(ax, az, e), az], [bx, yy(bx, bz, e), bz], [bx, yy(bx, bz, e) - e - L * .5, bz], [ax, yy(ax, az, e) - e - L * .5, az]);
+  dn(x0 - s, z1 + ap, x1 + s, z1 + ap); dn(x1 + s, z1 + ap, x1 + s, z0 - s); dn(x1 + s, z0 - s, x0 - s, z0 - s); dn(x0 - s, z0 - s, x0 - s, z1 + ap);
 }
 
 // 軒先・ケラバの水切り（唐草）：鼻隠し・破風板の上にかぶせる
@@ -582,7 +593,7 @@ function solarModules(fr, prof, { len = 1.88, half = 0.985, gw = 0.35, e0 = 0.02
 
 // ---------------- 葺く順番（0＝最初、1＝最後） ----------------
 // 段ぶき・瓦＝軒先から棟へ1段ずつ、段の中は左から右へ1枚ずつ。縦葺き＝左の端から1枚ずつ。どれも実際の葺き方と同じ向き
-const SPAN = 4.45; // いちばん長い流れ（m）
+const SPAN = 4.5; // いちばん長い流れ（m）
 export function orderOf(id, prof) {
   const b = BUILD[id];
   if (prof.p) return (u, v, fr) => { const n = Math.floor((u - prof.org(fr)) / prof.p); return Math.min(1, Math.max(0, ((n + 1) * prof.p + prof.org(fr) - fr.umin) / (fr.umax - fr.umin + prof.p))); };
