@@ -7,7 +7,7 @@ import { BUILD } from './roof.js';
 import { Cam } from './cam.js';
 
 export const VIEWS = {
-  over: { t: [-0.7, 3.3, 2.2], r: 29, th: 30, ph: 70, sh: .1 },
+  over: { t: [-0.7, 3.3, 2.2], r: 18.56, th: 30, ph: 84, sh: .1 }, // 最初の画面。家の正面を、目の高さに近いところから大きく見る（4回目の指示）
   roof: { t: [-0.7, 6.3, 1.4], r: 17.5, th: 24, ph: 56 },
   close: { t: [0.5, 6.8, 2.3], r: 6.6, th: -22, ph: 62 },
   top: { t: [-0.9, 3, 1.2], r: 35, th: 8, ph: 9 },
