@@ -1,0 +1,44 @@
+<script id="y3-js">/* 3Dで見る Roof-1（2026-12-28）。3D の中身は r1y/yz2/js（屋根リフォームのページの3Dを元に、家を大きくし、Roof-1を3面にしたもの） */
+(function(W,D){
+  function $(s){return D.querySelector(s)}
+  var root=$('#y3R');if(!root)return;
+  var S=$('#y3S'),cv=$('#y3C'),P=$('#y3P'),L=$('#y3L'),B=$('#y3B'),BT=B.lastChild.innerHTML,V=null,OLD=null,ready=false,cur='black',view='home',cmp=false,cx=.5,drag=false,ca=0,booted=false;
+  var RM=W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches,SP=W.innerWidth<=700;
+  var C={black:{id:'black',name:'ブラック',hex:'#17191c',glass:'#101c34',w:110},silver:{id:'silver',name:'シルバー',hex:'#a4a8ac',glass:'#7c838b',glassRough:.3,glassMetal:.55,cell:.55,w:70}};
+  var HOME=SP?{t:[1,6,1],r:20.8,th:39,ph:71}:{t:[.6,6.1,1.4],r:16,th:39,ph:72};
+  function each(s,f){[].forEach.call(root.querySelectorAll(s),f)}
+  function mark(s,k,v){each(s,function(b){b.classList.toggle('on',b.getAttribute(k)===v)})}
+  function still(){var s=$('#y3Ps'),u='../r1y/yz2/st/roof1_'+cur;if(s)s.srcset=u+'_sp.webp';P.src=u+'.webp';P.alt='Roof-1 の'+C[cur].name+'を、寄棟の家の南・東・西の3面に葺いた3D'}
+  function color(k){if(!C[k]||k===cur)return;cur=k;
+    each('#y3K button',function(b){var o=b.getAttribute('data-c')===k;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o?'true':'false')});
+    $('#y3N').textContent=C[k].name;$('#y3W').textContent=C[k].w;$('#y3I').style.background=C[k].hex;
+    if(V)V.set('solar',k).catch(off);else still()}
+  /* くらべる：左＝色あせたコロニアル、右＝Roof-1 */
+  function pos(x){cx=Math.max(0,Math.min(1,x));$('#y3Cp').style.setProperty('--x',(cx*100).toFixed(2)+'%');L.setAttribute('aria-valuenow',Math.round(cx*100));$('.y3-cp .l').style.opacity=cx<(SP?.5:.2)?0:1;$('.y3-cp .r').style.opacity=cx>.8?0:1;if(V&&cmp&&ready)V.setSplit(cx)}
+  function sweep(){cancelAnimationFrame(ca);if(RM){pos(.5);return}var t0=0;ca=requestAnimationFrame(function go(n){if(drag||!cmp)return;t0=t0||n;var k=Math.min(1,(n-t0)/1300),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;pos(.04+.46*e);if(k<1)ca=requestAnimationFrame(go)})}
+  function cmpOff(){if(!cmp)return;cmp=false;cancelAnimationFrame(ca);root.classList.remove('cp');B.setAttribute('aria-pressed','false');B.lastChild.innerHTML=BT;if(V)V.clearOther()}
+  function cmpOn(){if(!V||cmp)return;cmp=true;ready=false;root.classList.add('cp','used');B.setAttribute('aria-pressed','true');B.lastChild.textContent=SP?'やめる':'くらべるのをやめる';pos(.04);
+    V.setOther('oldslate',OLD.oldslate).then(function(){if(!cmp)return;ready=true;sweep()}).catch(cmpOff)}
+  function mv(e){var r=S.getBoundingClientRect();pos((e.clientX-r.left)/r.width)}
+  L.addEventListener('pointerdown',function(e){drag=true;cancelAnimationFrame(ca);try{L.setPointerCapture(e.pointerId)}catch(_){}mv(e);e.preventDefault()});
+  L.addEventListener('pointermove',function(e){if(drag)mv(e)});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){L.addEventListener(n,function(){drag=false})});
+  L.addEventListener('keydown',function(e){var d=e.key==='ArrowLeft'?-.04:e.key==='ArrowRight'?.04:0;if(d){e.preventDefault();cancelAnimationFrame(ca);pos(cx+d)}});
+  B.addEventListener('click',function(){if(cmp)cmpOff();else cmpOn()});
+  $('#y3K').addEventListener('click',function(e){var b=e.target.closest('button');if(b)color(b.getAttribute('data-c'))});
+  $('#y3V').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!V)return;root.classList.add('used');view=b.getAttribute('data-v');mark('#y3V button','data-v',view);V.view(view)});
+  /* 3D が使えない端末・読めなかったときは、色ごとの止め絵にする */
+  function gl(){try{var c=D.createElement('canvas'),g=c.getContext('webgl2');if(!g)return false;var x=g.getExtension('WEBGL_debug_renderer_info'),n=x?String(g.getParameter(x.UNMASKED_RENDERER_WEBGL)||''):'',ok=!/swiftshader|llvmpipe|software/i.test(n)||/[?&]y3=1/.test(location.search),l=g.getExtension('WEBGL_lose_context');if(l)l.loseContext();return ok}catch(_){return false}}
+  function off(){cmpOff();V=null;root.classList.remove('ld','live');still()}
+  function boot(){if(booted)return;booted=true;if(!gl())return;var imp;
+    try{imp=new Function('u','return import(u)')}catch(_){return}
+    root.classList.add('ld');
+    imp(new URL('../r1y/yz2/js/view.js',D.baseURI).href).then(function(m){OLD=m.OLD;m.VIEWS.home=HOME;
+      var v=m.createViewer(cv,{colorOf:function(i,c){return C[c]},on:{user:function(){root.classList.add('used');view='';mark('#y3V button','data-v','')},lost:off,busy:function(b){root.classList.toggle('ld',b)},view:function(n){view=n;mark('#y3V button','data-v',n)}}});
+      return v.set('solar',cur,{quick:true}).then(function(){v.cam.set(HOME);return v.first()}).then(function(){V=v;V.set('solar',cur,{quick:true});root.classList.remove('ld');root.classList.add('live');V.hello('home');setTimeout(function(){if(V)V.warm()},900)})
+    }).catch(function(e){if(W.console)console.warn('3D',e);off()})}
+  /* この欄か、1つ前の欄が見えたら読み始める（Wixの枠の中では rootMargin が効かないため） */
+  var sec=$('#y3');
+  if('IntersectionObserver' in W){var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++)if(es[i].isIntersecting){io.disconnect();boot();return}},{rootMargin:'600px 0px'});io.observe(sec);if(sec.previousElementSibling)io.observe(sec.previousElementSibling)}else boot();
+})(window,document);
+</script>

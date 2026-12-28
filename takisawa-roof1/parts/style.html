@@ -1,0 +1,80 @@
+<style id="y3-css">/* 3Dで見る Roof-1（2026-12-28） */
+#y3{background:#141419;color:#fff;--line:rgba(255,255,255,.2)}
+#y3 .label{color:#fff}#y3 .label::before{background:#fff}
+#y3 .credit{color:rgba(255,255,255,.56)}
+.y3-hd{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(32px,3.6vw,52px)}
+.y3-hd .lead{margin-top:0;color:rgba(255,255,255,.82)}
+.y3 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.y3 button:focus-visible,.y3 canvas:focus-visible,#y3 a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.y3-st{position:relative;aspect-ratio:2/1;overflow:hidden;border-radius:20px;background:#b9cfe2;isolation:isolate;user-select:none;-webkit-user-select:none}
+.y3-st picture,.y3-st img,.y3-st>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.y3-st img{object-fit:cover}
+.y3-st>canvas{opacity:0;transition:opacity .7s;cursor:grab;touch-action:pan-y;-webkit-touch-callout:none}
+.y3-st>canvas:active{cursor:grabbing}
+.y3.live .y3-st>canvas{opacity:1}
+.y3-st::after{content:"";position:absolute;inset:auto 0 0 0;height:44%;background:linear-gradient(0deg,rgba(9,11,15,.78),rgba(9,11,15,.44) 38%,rgba(9,11,15,0));pointer-events:none;z-index:1}
+.y3-sg{position:absolute;top:16px;left:16px;z-index:4;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(18,20,25,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.y3-sg button{height:34px;padding:0 16px;border-radius:999px;font-size:13px;line-height:1;white-space:nowrap;transition:background-color .2s,color .2s}
+.y3-sg button.on{background:#fff;color:var(--ink)}
+.y3-hud{position:absolute;left:28px;right:28px;bottom:24px;z-index:3;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;pointer-events:none}
+.y3-hud em{font-style:normal}
+.y3-hud b{display:block;font-size:clamp(30px,3.2vw,44px);line-height:1.15}
+.y3-hud span{display:flex;align-items:center;gap:9px;margin-top:8px;font-size:14px;line-height:1.4}
+.y3-hud i{width:14px;height:14px;border-radius:50%;background:#17191c;box-shadow:0 0 0 1.5px #fff}
+.y3-hud .r{text-align:right}
+.y3-hud .r>small{display:block;font-size:13px;line-height:1.5;color:rgba(255,255,255,.86)}
+.y3-hud b small{font-size:.46em;margin-left:4px}
+.y3-ht{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:3;padding:9px 18px;border-radius:999px;background:rgba(14,16,20,.68);font-size:13px;line-height:1.4;white-space:nowrap;pointer-events:none;opacity:0}
+.y3.live:not(.used) .y3-ht{animation:y3h 5s ease 2.6s forwards}
+@keyframes y3h{0%{opacity:0}10%,76%{opacity:1}100%{opacity:0}}
+.y3-ld{position:absolute;inset:0 0 auto 0;height:2px;z-index:6;overflow:hidden;opacity:0;transition:opacity .2s}
+.y3-ld::before{content:"";position:absolute;inset:0 auto 0 0;width:34%;background:#fff;animation:y3l 1.1s linear infinite;animation-play-state:paused}
+.y3.ld .y3-ld{opacity:1}.y3.ld .y3-ld::before{animation-play-state:running}
+@keyframes y3l{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+.y3:not(.live) .y3-sg,.y3:not(.live) .y3-b{visibility:hidden}
+/* くらべる線 */
+.y3-cp{position:absolute;inset:0;z-index:2;pointer-events:none;display:none}
+.y3.cp .y3-cp{display:block}.y3.cp .y3-ht{display:none}
+.y3-cp .ln{position:absolute;top:0;bottom:0;left:var(--x,50%);width:56px;margin-left:-28px;pointer-events:auto;touch-action:none;cursor:ew-resize;outline:0}
+.y3-cp .ln::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff}
+.y3-cp .ln::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141419' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/22px no-repeat}
+.y3-cp .ln:focus-visible::after{box-shadow:0 0 0 3px var(--orange)}
+.y3-cp p{position:absolute;top:66px;padding:5px 12px;border-radius:999px;font-size:12px;line-height:1.5;white-space:nowrap;background:rgba(14,16,20,.68);transition:opacity .2s}
+.y3-cp p.l{right:calc(100% - var(--x,50%) + 14px)}.y3-cp p.r{left:calc(var(--x,50%) + 14px);background:#fff;color:var(--ink)}
+/* 色・くらべる */
+.y3-br{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.y3-cc{display:flex;gap:8px}
+.y3-cc button,.y3-b{display:flex;align-items:center;gap:10px;height:52px;border-radius:999px;font-size:14px;line-height:1;white-space:nowrap;transition:background-color .2s,color .2s,box-shadow .2s}
+.y3-cc button{padding:0 20px 0 6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.y3-cc img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.y3-cc button.on,.y3.cp .y3-b{background:#fff;color:var(--ink);box-shadow:none}
+.y3-b{padding:0 22px 0 18px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.y3-b i{font-style:normal}.y3-b svg{width:19px;height:19px;flex:none}
+@media (hover:hover){.y3-sg button:not(.on):hover,.y3-cc button:not(.on):hover,.y3:not(.cp) .y3-b:hover{background:rgba(255,255,255,.14)}}
+/* 説明 */
+.y3-ft{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,56px);margin-top:clamp(32px,3.4vw,48px)}
+.y3-ft article{border-top:1px solid var(--line);padding-top:20px}
+.y3-ft h3{font-size:clamp(17px,1.5vw,20px);line-height:1.6}
+.y3-ft p{margin-top:8px;font-size:14.5px;line-height:1.9;color:rgba(255,255,255,.8)}
+.y3-ft .link{display:inline-block;margin-top:12px;font-size:14.5px;line-height:1.7}
+#y3 .credit{margin-top:24px}
+@media (max-width:900px){.y3-hd,.y3-ft{grid-template-columns:1fr}.y3-hd{gap:18px}.y3-ft{gap:18px}}
+/* Wixの枠は高さが固定（PC 46,600px・スマホ 41,050px）。この欄が入る分だけ、各セクションの上下の余白を少しずつ詰める */
+@media (min-width:1201px){.sec{padding-top:clamp(84px,12vw,144px);padding-bottom:clamp(84px,12vw,144px)}.sec--tight{padding-top:0}}
+@media (max-width:480px){
+.sec{padding-top:40px;padding-bottom:40px}.sec--tight{padding-top:0}.sec-head{margin-bottom:28px}
+.y3-pc{display:none}
+.y3-hd{margin-bottom:20px;gap:12px}
+.y3-st{aspect-ratio:1/.92;border-radius:14px;margin:0 -10px}
+.y3-sg{top:10px;left:10px}.y3-sg button{height:32px;padding:0 13px;font-size:12px}
+.y3-hud{left:14px;right:14px;bottom:13px;gap:8px}.y3-hud b{font-size:24px}.y3-hud span{font-size:12px;margin-top:4px;gap:7px}.y3-hud i{width:12px;height:12px}.y3-hud .r>small{font-size:11px}
+.y3-ht{font-size:12px;padding:7px 14px}
+.y3-cp p{top:52px;font-size:11px;padding:4px 10px}
+.y3-br{margin:10px -10px 0;gap:6px}.y3-cc{gap:6px;flex:1}
+.y3-cc button{flex:1;justify-content:center;height:44px;font-size:12px;padding:0 10px 0 6px;gap:5px}.y3-cc img{width:26px;height:26px}
+.y3-b{height:44px;font-size:12px;padding:0 12px 0 10px!important;gap:5px}.y3-b svg{width:17px;height:17px}
+.y3-ft{margin-top:20px;gap:13px}.y3-ft article{padding-top:12px}.y3-ft h3{font-size:15px}.y3-ft p,.y3-ft .link{font-size:13px;margin-top:4px;line-height:1.75}
+#y3 .credit{margin-top:14px}
+}
+@media (prefers-reduced-motion:reduce){.y3-ht{animation:none!important}}
+</style>
