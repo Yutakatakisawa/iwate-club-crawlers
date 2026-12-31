@@ -88,11 +88,10 @@ export function wixNews(t) {
     ['display:block;padding:15px 14px 14px;border-radius:12px}', 'display:block;padding:9px 11px 10px;border-radius:9px}'],
     ['#tkny .k{font-size:12px}', '#tkny .k{font-size:9px}'],
     ['#tkny .h{font-size:19px;line-height:1.45}', '#tkny .h{font-size:12.5px;line-height:1.45}'],
-    ['#tkny .p{margin-top:6px;font-size:12.5px;line-height:1.7}', '#tkny .p{margin-top:2px;font-size:9.5px;line-height:1.6}\n#tkny .p br{display:none}#tkny .p span{display:inline}'],
+    ['#tkny .p{margin-top:6px;font-size:12.5px;line-height:1.7}', '#tkny .p{margin-top:2px;font-size:9.2px;line-height:1.6}\n#tkny .p br{display:none}#tkny .p span{display:inline}'],
     ['width:auto;gap:8px;margin-top:12px}', 'width:auto;gap:6px;margin-top:7px}'],
     ['min-width:0;height:44px;padding:0 8px;gap:7px;justify-content:center;font-size:12.5px;border-radius:9px}', 'min-width:0;height:30px;padding:0 6px;gap:5px;justify-content:center;font-size:10px;border-radius:7px}'],
     ['#tkny a svg{width:18px;height:18px}', '#tkny a svg{width:13px;height:13px}'],
-    ['公式LINEとメールで</span>', '<i style="font-style:normal;white-space:nowrap">公式LINE</i>とメールで</span>'],
   ];
   for (const [a, b] of P) t = rep(t, a, b, 'お知らせ ' + a.slice(0, 40));
   return t;
