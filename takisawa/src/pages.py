@@ -24,13 +24,15 @@ G=json.load(open(H+'/../out/gallery.json',encoding='utf-8')); BY={x['i']:x for x
 def ph(k,w,h,q=80): i,n=map(int,k.split('_')); return f'https://static.wixstatic.com/media/{BY[i]["p"][n][0]}/v1/fill/w_{w},h_{h},al_c,q_{q},enc_auto/x.jpg'
 A=json.loads(rd('assets.json')); HA=json.loads(rd('hero.json'))
 F=dict(base=put('base.css',css),pg=put('pg.css',re.sub(r'\n\s*','\n',rd('pg.css'))),sg=put('sg.css',re.sub(r'\n\s*','\n',rd('sg.css'))),kb=put('kb.css',re.sub(r'\n[ ]+','\n',rd('kb.css'))))
-sgj=rd('sg.js').replace('/*DATA*/[]',json.dumps(G,ensure_ascii=False,separators=(',',':'))); sgj=one(sgj,"if(CFG.only)DATA=DATA.filter(function(e){return e.k===CFG.only});","if(CFG.only)DATA=DATA.filter(function(e){return e.k===CFG.only});\nvar CM=R.getAttribute('data-mat');if(CM)DATA=DATA.filter(function(e){return(e.h+(e.m||'')).indexOf(CM)>=0});")
+HIDE={'77099d_be63afc0d24f4a6aa9ee46560f2ecb46~mv2.webp'}   # 合板が写っている写真（瓦棒葺きのカバーは合板を張らない）
+G2=[dict(x,p=[y for y in x['p'] if y[0] not in HIDE],**({'m':x['m'].replace('、野地板12mm','')} if x.get('m') else {})) for x in G]; assert sum(len(x['p']) for x in G)-sum(len(x['p']) for x in G2)==1 and '野地板12' not in json.dumps([x for x in G2 if x['i']==278],ensure_ascii=False)
+sgj=rd('sg.js').replace('/*DATA*/[]',json.dumps(G2,ensure_ascii=False,separators=(',',':'))); sgj=one(sgj,"if(CFG.only)DATA=DATA.filter(function(e){return e.k===CFG.only});","if(CFG.only)DATA=DATA.filter(function(e){return e.k===CFG.only});\nvar CM=R.getAttribute('data-mat');if(CM)DATA=DATA.filter(function(e){return(e.h+(e.m||'')).indexOf(CM)>=0});")
 novid='--novideo' in sys.argv
 kbh=rd('kb.html'); kbh=re.sub(r' <div class="kb-v" id="kbV">.*?\n </div>\n\n','',kbh,flags=re.S) if novid else kbh
 for k in('POSTER','HD','SD'): kbh=kbh.replace('@'+k+'@',A[k])
 J=dict(sg=put('sg.js',sgj),kb=put('kb.js',rd('kb.js').replace('/*CH*/{}',json.dumps(A['CH'])).replace("/*MB*/'kb/'",json.dumps(A['MB']))),main=put('main.js',main+'\n'+okyjs))
-def gal(first,only='',mat='',title=None,lead=None):
-    g=rd('sg.html'); g=one(g,'data-first="33"',f'data-first="{first}"'+(f' data-only="{only}"' if only else '')+(f' data-mat="{mat}"' if mat else ''))
+def gal(first,only='',mat='',title=None,lead=None,order=''):
+    g=rd('sg.html'); g=one(g,'data-first="33"',f'data-first="{first}"'+(f' data-only="{only}"' if only else '')+(f' data-mat="{mat}"' if mat else '')+(f' data-lead="{order}"' if order else ''))
     if title: g=one(g,'屋根いちめんの、<br class="sg-sp"><em>施工ギャラリー</em>。',title)
     if lead: g=one(g,'葺き替えとカバー工法の現場で撮った写真を、屋根の形に並べました。',lead)
     return g
@@ -38,7 +40,7 @@ def gal(first,only='',mat='',title=None,lead=None):
 U='https://www.takisawaroof.com/'; R=U+'サービス一覧/roof'
 def pg(p,h=''): return f'href="{R}{"?p="+p if p else ""}" target="_top" data-pg="{p}"'+(f' data-h="{h}"' if h else '')
 def ex(u): return f'href="{U}{u}" target="_top"'
-NAV=[('','屋根リフォーム'),('cover','カバー工法'),('fukikae','葺き替え'),('kawarabo','瓦棒葺き'),('colonial','コロニアル'),('*covertahuron30','タフロン30'),('oakridge','オークリッジ'),('zairyo','屋根材と料金'),('nagare','流れ・保証・お支払い')]
+NAV=[('','屋根リフォーム'),('cover','カバー工法'),('fukikae','葺き替え'),('colonial','コロニアル'),('kawarabo','瓦棒葺き'),('*covertahuron30','タフロン30'),('oakridge','オークリッジ'),('zairyo','屋根材と料金'),('nagare','流れ・保証・お支払い')]
 def nav(me): return '<nav class="pn" aria-label="屋根リフォームのページ"><div class="wrap">'+''.join(f'<a {ex(p[1:]) if p[:1]=="*" else pg(p)}{" aria-current=page" if p==me else ""}>{n}</a>' for p,n in NAV)+'</div></nav>\n'
 CHV='<em><u>くわしく見る</u><svg viewBox="0 0 12 20" width="9" height="15" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em>'
 CTA=f'<a class="btn line" href="https://lin.ee/pHT9DIb" target="_blank" rel="noopener">{LINE}<span class="bt">LINEで屋根の写真を送る<small>相談・見積り無料</small></span></a>'
@@ -78,9 +80,32 @@ OKI='<svg viewBox="0 0 20 20" fill="none" stroke="#DA0813" stroke-width="2.6" st
 def fits(t,a,ok,b,ng,p):
     li=lambda i,L:''.join(f'<li>{i}{x}</li>' for x in L); return f'<section class="ft"><div class="wrap"><h2 class="t">{t}</h2><div class="ft-g"><div><h3>{a}</h3><ul>{li(OKI,ok)}</ul></div><div class="no"><h3>{b}</h3><ul>{li(NGI,ng)}</ul><p>{p}</p></div></div></div></section>\n'
 def pager(*L): return '<nav class="pg2" aria-label="つぎに見るページ">'+''.join(f'<a {h}><img src="{i}" alt="" loading="lazy" decoding="async"><div><span>{s}</span><b>{n}</b></div></a>' for h,i,s,n in L)+'</nav>\n'
-def cases(k,t,l):   # 事例は、そのページの工事だけ
-    c=sec('cases'); a=c.index('<article'); b=c.index('</div>',c.rindex('</article>')); L=re.findall(r'<article.*?</article>',c[a:b],re.S); n=[x for x in L if f'data-k="{k}"' in x]
+def cases(k,t,l,drop=()):   # 事例は、そのページの工事だけ
+    c=sec('cases'); a=c.index('<article'); b=c.index('</div>',c.rindex('</article>')); L=re.findall(r'<article.*?</article>',c[a:b],re.S); n=[x for x in L if f'data-k="{k}"' in x and not any(d in x for d in drop)]
     c=c[:a]+''.join(n)+c[b:]; c=re.sub(r'<div class="flt".*?</div>\s*','',c,flags=re.S); c=re.sub(r'<h2 class="t">.*?</h2>',f'<h2 class="t">{t}</h2>',c,flags=re.S); return re.sub(r'<p class="lead">.*?</p>',f'<p class="lead">{l}</p>',c,count=1,flags=re.S)
+def colo():   # カバー工法の主役：コロニアルに板金の屋根を重ねる（文と金額は施工事例の記事と、料金計算の表から）
+    ST=[('279_0','いまのコロニアル','築30年超。割れが多く、雨漏りしていました。'),('279_1','軒先に水切り','コロニアルの先に、特注の板金を15mm差し込みます。強い風でも、軒先があおられにくくなります。'),('279_2','ルーフィング','紫色のシートが、防水の要です。粘着タイプなので、割れた屋根にもぴったり貼り付きます。'),('279_3','板金の屋根','日鉄鋼板のSGLユナイト。軒先から棟へ、横葺きで重ねていきます。'),('279_4','雪止め','前と同じ所に付け直して、完成です。')]
+    JB=[('279_5','279_0','盛岡市','colonial-bubun-cover-morioka','雨漏りした一面だけを重ねる','築30年超・3日','約30<small>万円（一面・目安）</small>'),('282_3','282_0','仙台市','sendai-colonial-cover-orange','オレンジの横葺きを重ねる','築35年・約90㎡','約90<small>万円（目安）</small>'),
+        ('210_3','210_0','盛岡市',BY[210]['u'].split('/post/')[1],'黒い横葺きを重ねる','30年前のコロニアル・雪止めを多めに',''),('47_5','47_0','矢巾町',BY[47]['u'].split('/post/')[1],'タフロン30を重ねる','雪止めと雨どいも同時に交換','')]
+    st=''.join(f'<li><div class="im"><img src="{ph(k,720,720) if i==0 else ph(k,560,560)}" alt="盛岡市の現場：{t}" loading="lazy" decoding="async"></div><h4><b class="num">{i+1}</b>{t}</h4><p>{d}</p></li>' for i,(k,t,d) in enumerate(ST))
+    jb=''.join(f'<article><button type="button" class="cc-p" data-sw aria-pressed="false" aria-label="{a}の現場。押すと施工前と入れ替わります"><img class="x" src="{ph(x,900,675)}" alt="{a}｜{t}（施工後）" loading="lazy" decoding="async"><img class="y" src="{ph(y,900,675)}" alt="{a}｜施工前のコロニアル" loading="lazy" decoding="async"></button><div><p class="pl"><b>{a}</b>{d}</p><h4>{t}</h4>'+(f'<p class="yn"><strong class="num">{y_}</strong></p>' if y_ else '')+f'<a class="more" {ex("post/"+u)}>{a}の記事を読む</a></div></article>' for x,y,a,u,t,d,y_ in JB)
+    v=re.search(r'<div class="vid" id="ykv">.*?</div>',body,re.S).group(0)
+    return f'''<section class="cc" id="colocover"><div class="wrap">
+ <h2 class="t">いちばん多いのは、<br>コロニアルに<br class="only-sp"><em>板金を重ねる工事。</em></h2>
+ <p class="lead">割れや色あせが出てきたコロニアルを、はがさずに残します。ルーフィング（防水シート）を貼って、その上に金属の横葺き屋根をかぶせる工事です。</p>
+ <h3>盛岡市の現場で見る、重ねる順番</h3>
+ <ol class="cc-s">{st}</ol>
+ <div class="cc-v"><div><h3>順番を、約1分の3Dで</h3><p>ルーフィング、軒先の唐草、谷の板金、横葺き、棟板金、雪止め。屋根ができあがるまでを、通しで見られます。</p></div>{v}</div>
+</div>
+<div class="cc-y"><div class="wrap"><p>同じ家で比べた目安<small>コロニアルから横葺きへ　30坪・2階建て・足場込み・税別</small></p><p class="c"><span>重ねる</span><strong class="num">99<small>〜119万円</small></strong></p><p><span>はがす</span><strong class="num">110<small>〜132万円</small></strong></p><button type="button" class="btn red" data-go="price">わが家の広さで計算する</button>
+<p class="n">2001年ごろより前のコロニアルは、石綿を含みます。はがすと、飛び散りを防ぐ手間と処分の費用が加わります。重ねる工事なら、その分がかかりません。</p></div></div>
+<div class="wrap">
+ <h3>コロニアルに重ねた現場</h3>
+ <p class="cc-l">小さい写真が施工前。押すと入れ替わります。</p>
+ <div class="cc-j">{jb}</div>
+ <a class="cc-k" {pg("colonial")}>うちのコロニアルは、まだ塗れる？<span>傷み方の見分け方を見る</span></a>
+</div></section>
+'''
 FIN=re.sub(r'[\w.+-]+@takisawaroof\.com','@@MAIL@@',sec('fin'))
 trust=body[body.index('<div class="trust">'):body.index('<nav class="toc"')]
 # ---- ページ ----
@@ -88,27 +113,27 @@ KW='<a '+pg('kawarabo')+'>'
 P={}
 P['']=('屋根リフォーム（葺き替え・カバー工法）｜瀧澤屋根工業',hero()+trust
  +panels('いまの屋根から選ぶ。','屋根の種類ごとに、傷み方と直し方をまとめています。近いものを押してください。',[
-  (pg('kawarabo'),ph('278_0',760,1000),'瓦棒葺き','縦に棒が並んだ、岩手でいちばん多い屋根'),
-  (pg('colonial'),ph('282_0',760,1000),'コロニアル','薄い板を重ねた屋根。割れや色あせに'),
+  (pg('colonial'),ph('282_0',760,1000),'コロニアル','板金の屋根を重ねるカバー工法が、いちばん多い屋根'),
+  (pg('kawarabo'),ph('278_0',760,1000),'瓦棒葺き','縦に棒が並んだ、岩手でよく見かける屋根'),
   (ex('totan-yane-fukikae'),ph('100_0',760,1000),'トタン','サビや穴が出てきた金属の屋根に'),
   (ex('kawara-kinzoku-fukikae'),'gs2/p_kawara.webp','瓦','重い瓦をおろして、軽い金属屋根に')])
  +rows('新しい屋根材から選ぶ。','どれも当社の職人が葺いています。金額はカバー工法の目安です。',[
+  (pg('cover','colocover'),ph('210_1',560,340),'横葺きの板金','コロニアルに重ねるなら、まずこれ。軽い金属の屋根を、軒先から横向きに葺いていきます。','カバー工法','99<small>〜119万円</small>'),
   (ex('covertahuron30'),ph('47_5',560,340),'タフロン30','塗膜・変退色・穴あきに30年の保証（メーカー）。木目と深い陰影のある金属屋根。','カバー工法','185<small>〜222万円</small>'),
   (pg('oakridge'),ph('205_1',560,340),'オークリッジ','石粒のアスファルトシングル。雪が落ちにくく、塗り替えもいらない。300棟以上を施工。','カバー工法','109<small>〜131万円</small>'),
   (pg('kawarabo'),ph('35_5',560,340),'立平葺き','ゆるい屋根でも葺ける縦葺きの金属屋根。瓦棒葺きに重ねるなら、まずこれ。','カバー工法','103<small>〜123万円</small>'),
   (ex('omega10'),'a/momega-480-8a5d94f3d8.webp','オメガ10','土を焼いた色のフランス瓦。社長の自宅の屋根もこれ。','葺き替え','211<small>万円〜</small>')],
   f'30坪・2階建て・足場込み・税別の目安です。ほかの屋根材は、<a {pg("zairyo")}>屋根材と料金のページ</a>で、3Dの家に着せ替えて選べます。')
  +one(sec('shindan'),'<button class="btn wh" data-go="price">',f'<a class="btn" id="dgT" hidden {pg("cover")}>くわしく見る</a><button class="btn wh" data-go="price">')+sec('genba')+sec('guide')+pager((pg('zairyo'),ph('237_0',900,420),'14種類を3Dの家で','屋根材と料金'),(pg('nagare'),ph('54_3',900,420),'ご相談から1年後の点検まで','流れ・保証・お支払い'))+FIN)
-P['cover']=('カバー工法｜屋根リフォーム｜瀧澤屋根工業',hero1('c','カバー工法','いまの屋根をはがさずに、新しい屋根を重ねる工事です。はがす手間と捨てる費用がいらないので、葺き替えより安く、早く終わります。',[('費用','99<small>万円〜</small>','y'),('工期','1週間前後',''),('工事中','住みながらできます','')])
- +fits('重ねていい屋根と、<br class="only-sp">だめな屋根。','カバー工法が合う',['割れや色あせが出てきたコロニアル','サビが出てきたトタンや瓦棒葺き','石綿を含むコロニアル（はがさずに済みます）','屋根材は傷んでも、下地はしっかりしている'],'葺き替えになる',['瓦屋根（瓦の上には重ねられません）','雨漏りで、野地板が広く傷んでいる','歩くと、ぶかぶか沈む'],f'どちらになるかは、職人が屋根に上がって確かめます。<a {pg("fukikae")}>葺き替えのページを見る</a>')
- +panels('いまの屋根と、重ねる屋根材。','屋根によって、合う重ね方が変わります。くわしい中身は、それぞれのページで。',[
-  (pg('kawarabo'),ph('278_7',760,1000),'瓦棒葺きに重ねる','岩手でいちばん多い組み合わせ。3Dと実際の金額'),
+P['cover']=('カバー工法｜屋根リフォーム｜瀧澤屋根工業',hero1('c','カバー工法','いまの屋根をはがさずに、新しい屋根を重ねる工事です。いちばん多いのは、コロニアルに板金の屋根を重ねる組み合わせ。はがす手間と捨てる費用がいらないので、葺き替えより安く、早く終わります。',[('費用','99<small>万円〜</small>','y'),('工期','1週間前後',''),('工事中','住みながらできます','')])
+ +colo()+fits('重ねていい屋根と、<br class="only-sp">だめな屋根。','カバー工法が合う',['割れや色あせが出てきたコロニアル','サビが出てきたトタンや瓦棒葺き','石綿を含むコロニアル（はがさずに済みます）','屋根材は傷んでも、下地はしっかりしている'],'葺き替えになる',['瓦屋根（瓦の上には重ねられません）','雨漏りで、野地板が広く傷んでいる','歩くと、ぶかぶか沈む'],f'どちらになるかは、職人が屋根に上がって確かめます。<a {pg("fukikae")}>葺き替えのページを見る</a>')
+ +panels('ほかの重ね方。','いまの屋根と、選ぶ屋根材で変わります。くわしい中身は、それぞれのページで。',[
+  (pg('kawarabo'),ph('278_7',760,1000),'瓦棒葺きに重ねる','ルーフィングを敷いて、新しい屋根材をかぶせるだけの工事'),
   (ex('covertahuron30'),ph('47_6',760,1000),'タフロン30を重ねる','30年保証の金属屋根'),
-  (pg('oakridge'),ph('184_3',760,1000),'オークリッジを重ねる','石粒の、雪が落ちにくい屋根'),
-  (pg('colonial'),ph('210_0',760,1000),'コロニアルに重ねる','割れの見分け方から、石綿のことまで')])
- +gal(47,'c',title='カバー工法の、<br class="sg-sp"><em>施工ギャラリー</em>。',lead='はがさずに重ねた屋根の写真を、屋根の形に並べました。')
- +cases('cover','カバー工法の、<br class="only-sp">施工事例。','写真を押すと、施工前に切り替わります。')+sec('inside')
- +pager((pg('kawarabo'),ph('99_3',900,420),'岩手でいちばん多い屋根','瓦棒葺きに重ねる'),(pg('fukikae'),ph('35_4',900,420),'下地まで傷んでいたら','葺き替え'))+FIN)
+  (pg('oakridge'),ph('184_3',760,1000),'オークリッジを重ねる','石粒の、雪が落ちにくい屋根')])
+ +gal(282,'c',order='282,279,210,47,208',title='カバー工法の、<br class="sg-sp"><em>施工ギャラリー</em>。',lead='はがさずに重ねた屋根の写真を、屋根の形に並べました。')
+ +cases('cover','ほかの、<br class="only-sp">カバー工法の事例。','オークリッジや瓦棒葺きの現場です。写真を押すと、施工前に切り替わります。',('矢巾町',))+sec('inside')
+ +pager((pg('colonial'),ph('210_0',900,420),'割れの見分け方と、石綿のこと','コロニアル'),(pg('fukikae'),ph('35_4',900,420),'下地まで傷んでいたら','葺き替え'))+FIN)
 P['fukikae']=('葺き替え｜屋根リフォーム｜瀧澤屋根工業',hero1('f','葺き替え','古い屋根をはがして、下地から新しくする工事です。屋根材も防水シートも、すべて新品になります。当社にいちばん多いご依頼です。',[('費用','110<small>万円〜</small>','y'),('雨漏り','原因の下地から直せます',''),('瓦から','軽くなって、地震に強く','')])
  +fits('はがしたほうがいい屋根。','葺き替えが合う',['雨漏りで、野地板まで傷んでいる','サビて穴があいた金属の屋根','重い瓦を、軽い金属屋根にしたい','歩くと、ぶかぶか沈む'],'カバー工法で済むことも',['割れや色あせだけで、下地はしっかりしている','費用と工期をおさえたい'],f'下地がまだ使えるなら、重ねるほうが安く済みます。<a {pg("cover")}>カバー工法のページを見る</a>')
  +panels('いまの屋根から選ぶ。','屋根の種類ごとに、はがし方も新しい屋根材も変わります。',[
@@ -122,7 +147,7 @@ P['fukikae']=('葺き替え｜屋根リフォーム｜瀧澤屋根工業',hero1(
 P['kawarabo']=('瓦棒葺きのカバー工法｜屋根リフォーム｜瀧澤屋根工業',kbh+'\n'+pager((ex('サービス一覧/kawarabo-tatehira'),ph('157_3',900,420),'下地まで傷んでいたら','はがして立平葺きへ'),(pg('zairyo'),ph('35_6',900,420),'14種類を3Dの家で','屋根材と料金'))+FIN)
 P['colonial']=('コロニアルのカバー工法｜屋根リフォーム｜瀧澤屋根工業','<section class="pt" id="top"><div class="wrap"><h1>コロニアル</h1><p>薄い板を重ねた、スレートとも呼ばれる屋根です。割れや色あせが出てきたら、まず塗れる時期かどうかを見分けます。</p></div></section>\n'+sec('colonial')
  +gal(282,'c',mat='コロニアル',title='コロニアルに重ねた、<br class="sg-sp"><em>施工ギャラリー</em>。',lead='コロニアルに新しい屋根を重ねた現場の写真を、屋根の形に並べました。')
- +pager((ex('コロニアル'),ph('184_4',900,420),'年代や種類も知りたいとき','コロニアル屋根のすべて'),(pg('zairyo'),ph('237_0',900,420),'14種類を3Dの家で','屋根材と料金'))+FIN)
+ +pager((pg('cover'),ph('282_3',900,420),'板金を重ねる順番と、実際の金額','カバー工法'),(ex('コロニアル'),ph('184_4',900,420),'年代や種類も知りたいとき','コロニアル屋根のすべて'))+FIN)
 OK=[('205_1','テラコッタ'),('237_0','シャトーグリーン'),('146_1','オニキスブラック'),('84_3','ハーバーブルー'),('39_5','ブラウンウッド'),('89_4','デザートタン')]
 P['oakridge']=('オークリッジ｜屋根リフォーム｜瀧澤屋根工業','<section class="tko" id="top"><div class="tko-g" role="group" aria-label="当社が葺いた色">'+''.join(f'<button type="button" aria-pressed="{"true" if i==0 else "false"}"><img src="{ph(k,1200,1000)}" alt="オークリッジ {n}で葺いた屋根" decoding="async"{" fetchpriority=high" if i==0 else ""}><span>{n}</span></button>' for i,(k,n) in enumerate(OK))+f'''</div><div class="wrap tko-b"><div><h1>オークリッジ</h1><p>表面に石粒をまいた、アメリカのアスファルトシングルです。石粒で雪が落ちにくく、雨音も静か。塗り替えもいりません。上の写真は、すべて当社が葺いた屋根です。</p></div>
 <dl><div><dt>カバー工法の目安</dt><dd class="num">109〜131万円<small>30坪・足場込み・税別</small></dd></div><div><dt>当社で葺いた数</dt><dd class="num">300棟以上<small>2024年時点</small></dd></div><div><dt>重さ</dt><dd class="num">約12kg/㎡</dd></div><div><dt>葺ける傾き</dt><dd class="num">2寸から</dd></div><div><dt>色</dt><dd>7色</dd></div></dl></div></section>

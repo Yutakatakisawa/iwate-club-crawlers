@@ -22,12 +22,14 @@ var pf={};function pre(p){if(pf[p]||p===me)return;pf[p]=1;var l=D.createElement(
 ['pointerenter','touchstart','focusin'].forEach(function(k){D.addEventListener(k,function(e){var a=e.target.closest&&e.target.closest('[data-pg]');if(a)pre(a.getAttribute('data-pg'))},{passive:true,capture:true})});
 /* ---- オークリッジの色 ---- */
 var ok=D.querySelector('.tko-g');if(ok)ok.addEventListener('click',function(e){var b=e.target.closest('button');if(b)[].forEach.call(ok.children,function(c){c.setAttribute('aria-pressed',c===b)})});
+/* 施工前の小さい写真：押すと入れ替わる */
+[].forEach.call(D.querySelectorAll('[data-sw]'),function(b){b.onclick=function(){var w=b.classList.toggle('sw');b.setAttribute('aria-pressed',w)}});
 /* 診断の結果に合わせて、カバー工法か葺き替えのページへ */
 var dm=D.getElementById('dgM'),dt=D.getElementById('dgT');if(dm&&dt&&W.MutationObserver)new MutationObserver(function(){var t=dm.textContent,p={'カバー工法':'cover','葺き替え':'fukikae'}[t];dt.hidden=!p;if(p){dt.setAttribute('data-pg',p);dt.href=dt.href.replace(/p=\w+/,'p='+p);dt.textContent=t+'のページを見る'}}).observe(dm,{childList:true,characterData:true,subtree:true});
 /* ---- 3Dのヒーロー ---- */
 var H=D.querySelector('.h3');if(!H)return;
 var V={},cur=H.getAttribute('data-k')||'c',one=H.classList.contains('solo'),touched=false,seen=false,
- ST={c:[['いまの屋根',0],['新しい板',.42],['防水シート',1.88],['新しい屋根',3.04],['雪止め',4.67]],f:[['屋根をはがす',0],['新しい板',2.42],['防水シート',3.67],['新しい屋根',4.58],['雪止め',5.9]]},LEN={c:5.5,f:6.5};
+ ST={c:[['いまのコロニアル',0],['ルーフィング',.52],['板金の屋根',2.0],['棟と雪止め',4.4]],f:[['屋根をはがす',0],['新しい板',2.42],['防水シート',3.67],['新しい屋根',4.58],['雪止め',5.9]]},LEN={c:5.5,f:6.5};
 [].forEach.call(H.querySelectorAll('video'),function(v){V[v.getAttribute('data-k')]=v;
  v.addEventListener('ended',function(){tick();if(!one&&!touched&&v===V.c)setTimeout(function(){if(!touched&&cur==='c')sel('f',true)},1500)});
  v.addEventListener('playing',function(){if(v===V[cur]){Object.keys(V).forEach(function(k){V[k].classList.toggle('on',V[k]===v)});run()}})});

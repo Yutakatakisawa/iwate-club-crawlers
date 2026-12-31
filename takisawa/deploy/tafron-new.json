@@ -1,6 +1,18 @@
 {
 "from": "705cfc48bb106f42668c866896cd18e90f1ed16c",
-"patch": {},
+"patch": {
+"index.html": {
+"from": "705cfc48bb106f42668c866896cd18e90f1ed16c",
+"to": "e5c5d9d5d05897477812131baf93e1bc5705b543",
+"ops": [
+[
+31625,
+169,
+"<a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=colonial\" target=\"_top\">コロニアル</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=kawarabo\" target=\"_top\">瓦棒葺き</a>"
+]
+]
+}
+},
 "files": {
 "g/sg-92d33068b2.css": "92d33068b2d1f7436c21825d953faa5f3c510214",
 "g/sg-b2b6175988.js": "b2b617598838e3f8a7393e20c0b9bc09948c4d43",

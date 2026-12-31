@@ -4,6 +4,7 @@ var W=window,D=document,R=D.querySelector('[data-sg]');if(!R||R.__sg)return;R.__
 var DATA=/*DATA*/[];
 var CFG={only:R.getAttribute('data-only')||'',first:+R.getAttribute('data-first')||0};
 if(CFG.only)DATA=DATA.filter(function(e){return e.k===CFG.only});
+var LD=(R.getAttribute('data-lead')||'').split(',').map(Number);
 var RM=W.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,SP=function(){return W.innerWidth<1000};
 var q=function(s){return R.querySelector(s)},el=function(t,c,h){var e=D.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -17,6 +18,7 @@ function photos(){
  var L=DATA.filter(function(e){return(F.k==='all'||F.k==='w'||F.k==='ba'&&e.ba||F.k===e.k)&&(!F.c||e.c===F.c)}),by={},ord=[],i,p;
  L.forEach(function(e){(by[e.c]=by[e.c]||[]).push(e)});               /* 色がかたよらないように順番に取る */
  for(i=0;ord.length<L.length;i++)CL.forEach(function(c){var a=by[c[0]];if(a&&a[i])ord.push(a[i])});
+ if(LD[0])ord.sort(function(a,b){var i=LD.indexOf(a.i),j=LD.indexOf(b.i);return(i<0?99:i)-(j<0?99:j)});   /* このページの主役の現場を先に */
  var out=[],q=ord.map(function(e){
   var a=[],w=[],m=[];e.p.forEach(function(x,n){(x[1]==='w'?w:x[1]==='a'?a:m).push({e:e,n:n})});
   if(F.k==='w')return w;if(F.k==='ba')return a.slice(0,1);
