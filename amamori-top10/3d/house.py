@@ -204,8 +204,8 @@ class Slope:
                 for a, b in zip(us, us[1:]):
                     pc = clip(clip(band, 1, 0, a+.0018), 1, 0, b-.0018, -1)
                     if len(pc) < 3: continue
-                    jr = random.uniform(-.0022, .0022); tl = random.uniform(-.0016, .0016); w = max(p[0] for p in pc)-min(p[0] for p in pc) or 1
-                    hh = lambda p: h0+.002+(step+jr+tl*(p[0]-a)/w)*(1-(p[1]-v0)/exposure)
+                    jr = random.uniform(-.0022, .0022); tl = random.uniform(-.0016, .0016); u0 = min(p[0] for p in pc); w = max(p[0] for p in pc)-u0 or 1
+                    hh = lambda p: h0+.002+(step+jr+tl*(p[0]-u0)/w)*(1-(p[1]-v0)/exposure)
                     i0 = len(V); V += [s.P(p[0], p[1], hh(p)) for p in pc]; F.append(tuple(range(i0, i0+len(pc))))
                     low = sorted([p for p in pc if abs(p[1]-v0) < 1e-5], key=lambda p: p[0])
                     if len(low) >= 2:   # 段の小口（ハゼの折り返し）
@@ -251,7 +251,7 @@ def house():
     fr.yokobuki('R_fr', [((GE0, Y0), (GC, GY), g)]); fr2.yokobuki('R_fr2', [((GE1, Y0), (GC, GY), g)])
     lf.yokobuki('R_lf'); rt.yokobuki('R_rt'); bk.yokobuki('R_bk')
     wl.yokobuki('R_wl', [((GE0, Y0), (GC, GY), g)]); wr.yokobuki('R_wr', [((GE1, Y0), (GC, GY), g)]); lo.yokobuki('R_lo', exposure=.255)
-    for s in (fr, lf, rt, wl, wr): s.guards([.62, 1.66])
+    for s in (fr, lf, rt, wl): s.guards([.62, 1.66])
     fr2.guards([.62], margin=.3); lo.guards([.62])
     # 谷板金
     for ex in (GE0, GE1):
@@ -259,7 +259,7 @@ def house():
         for s in (sA, sB):
             q = s.n.cross(d).normalized(); c = Vector((sum(p[0] for p in s.plan)/len(s.plan), sum(p[1] for p in s.plan)/len(s.plan), 0))
             mid = (a+b)/2; w = Vector((c.x-mid.x, c.y-mid.y, 0)); q = q if q.dot(w) > 0 else -q
-            mesh('valley', [a+s.n*.004, b+s.n*.004, b+q*.16+s.n*.004, a+q*.16+s.n*.004], [(0, 1, 2, 3)], VAL)
+            mesh('valley', [a+s.n*.004, b+s.n*.004, b+q*.086-s.n*.001, a+q*.086-s.n*.001], [(0, 1, 2, 3)], VAL)
             mesh('valleyrib', [a+q*.012+s.n*.003, b+q*.012+s.n*.003, (b+Vector((0, 0, .026))), (a+Vector((0, 0, .026)))], [(0, 1, 2, 3)], VAL)
     # 隅棟：昔の横葺きの「つかみ」（細く立った折り合わせ）
     for a, b in (((X0, Y0), (RX0, RY)), ((X1, Y0), (RX1, RY)), ((X0, Y1), (RX0, RY)), ((X1, Y1), (RX1, RY))):
@@ -273,7 +273,7 @@ def house():
     for x in (vx0, vx1): mesh('kankiend', [(x, RY-.17, RZ-.02), (x, RY-.17, RZ+.03), (x, RY, RZ+.105), (x, RY+.17, RZ+.03), (x, RY+.17, RZ-.02)], [(0, 1, 2, 3, 4)], ROOF2)
     box('kankislit', (vx0+.03, RY-.165, RZ-.03), (vx1-.03, RY+.165, RZ+.012), BRZ)
     capg = lambda w, h: [(-w, -w*PT+.012), (-w, -w*PT+.012+h), (0, h+.02), (w, -w*PT+.012+h), (w, -w*PT+.012)]
-    sweep('muneg', (GC, GR-.03, GZ), (GC, GY+.05, GZ), capg(.12, .032), ROOF2)
+    sweep('muneg', (GC, GR-.03, GZ), (GC, GY+.3, GZ), capg(.12, .032), ROOF2)
     mesh('munegend', [(GC-.12, GR-.03, GZ-.055+.012), (GC-.12, GR-.03, GZ-.055+.044), (GC, GR-.03, GZ+.052), (GC+.12, GR-.03, GZ-.055+.044), (GC+.12, GR-.03, GZ-.055+.012)], [(0, 1, 2, 3, 4)], ROOF2)
     # ケラバ（板金の端）と破風板
     for ex in (GE0, GE1):
@@ -399,8 +399,8 @@ def garden():
         if (-1.2 < x < 11.2 and -3.4 < y < D+1.2) or (5.1 < x < 12.5 and -16 < y < -3): continue
         P.append(((x, y, 0), (0, 0, 1)))
     far = []
-    while len(far) < 130000:
-        x, y = random.uniform(-32, 52), random.uniform(-12, 62)
+    while len(far) < 190000:
+        x, y = random.uniform(-32, 66), random.uniform(-12, 88)
         if y < 21.5 and x < 16.7: continue
         far.append(((x, y, 0), (0, 0, 1)))
     c = scatter('lawnfar', far, tuft, (.16, .34), .12); c.children[0].hide_render = False
@@ -493,7 +493,7 @@ if A.snow: snow()
 w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; nt = w.node_tree; bg = nt.nodes['Background']; sk = nt.nodes.new('ShaderNodeTexSky'); sk.sky_type = 'MULTIPLE_SCATTERING'
 sk.sun_elevation = math.radians(41); sk.sun_rotation = math.radians(212); sk.sun_disc = False; sk.air_density = 1.0; sk.aerosol_density = .8
 nt.links.new(sk.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .15
-sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 5.2; sun.angle = math.radians(.9); sun.color = (1, .945, .86); so = bpy.data.objects.new('sun', sun); COL.objects.link(so)
+sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 5.6; sun.angle = math.radians(.9); sun.color = (1, .945, .86); so = bpy.data.objects.new('sun', sun); COL.objects.link(so)
 so.rotation_euler = (Vector((.74, .42, -.70))).to_track_quat('-Z', 'Y').to_euler()     # 左手前の上から
 
 SHOTS = {  # 名前: (カメラ位置, 見る点, レンズmm)
@@ -516,7 +516,7 @@ for vt in ('AgX', 'Filmic'):
 for lk in ('AgX - Medium High Contrast', 'Medium High Contrast'):
     try: S.view_settings.look = lk; break
     except Exception: pass
-S.view_settings.exposure = -.22 if A.snow else .12
+S.view_settings.exposure = -.2 if A.snow else .27
 
 # ---------- 10か所の位置（画面の割合 0〜1） ----------
 bpy.context.view_layer.update()
