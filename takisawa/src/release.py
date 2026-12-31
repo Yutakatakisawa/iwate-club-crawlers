@@ -32,6 +32,7 @@ def patch(b,ins):
     o=''.join(cs).encode(); return {'from':sha(b),'to':sha(o),'ops':ops},o
 def once(b,mark): return mark not in b.decode()
 k=live(R+'kawarabo-tatehira.html'); X,o=patch(k,[('<body>\n<main>\n',menu('瓦棒葺き'))]) if once(k,'class="pn"') else (None,k); open(tmp+'/kawarabo-tatehira.html','wb').write(o)
+L=json.load(open(T+'/deploy/reform-files.json',encoding='utf-8')); L['files']['kawarabo-tatehira.html']=sha(k); json.dump(L,open(T+'/deploy/reform-files.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)   # 公開中の版に合わせる
 json.dump({'from':sha(base.encode()),'pages':P,'patch':{'kawarabo-tatehira.html':X} if X else {},'files':files},open(T+'/deploy/reform-new.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
 t=live(F); X,o=patch(t,[('<body>\n',menu('タフロン30','.localnav{position:sticky!important;top:0!important;margin-bottom:-48px}@media (max-width:480px){.localnav{margin-bottom:-39.4px}}'))]) if once(t,'class="pn"') else (None,t); open(W+'/rel-tafron.html','wb').write(o)
 old=json.load(open(T+'/deploy/tafron-new.json',encoding='utf-8')); json.dump({'from':sha(t),'patch':{'index.html':X} if X else {},'files':old['files']},open(T+'/deploy/tafron-new.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
