@@ -1,32 +1,21 @@
 {
-"from": "4611b044b8bcdfb4c6b770bbfa7f52051f4732f7",
+"from": "99f118790fbae8c487e885196870e1d9ca129a06",
 "pages": {
-"colonial.html": "eabbb690901c51fa8ee9c50214c694edde14d8f3",
-"cover.html": "baee9d4c4c74199c02fe1299b7b27a8e8e3bf041",
-"fukikae.html": "99e822776c8295c66b970a37a67e21a8c3da85a0",
-"index.html": "99f118790fbae8c487e885196870e1d9ca129a06",
-"kawarabo.html": "fd429786bc64b620c8a69572bf193feb05cde61a",
-"nagare.html": "1df83f45050e899fd92dcac6aa9580149f95c913",
-"oakridge.html": "1a57272897f37cfd3b55f416b1cee61d2e691c8c",
-"zairyo.html": "0ea52ce10b291c03c529005caad9c371f6f85f59"
+"colonial.html": "147f17ef245f8d3be93c4c1dcd1d138cee94d67a",
+"cover.html": "48ff87aad13f23959f6badfe0032ca378b6cf5d8",
+"fukikae.html": "5a4459dfc0bac1e6aeaf49afa804b90996a33396",
+"index.html": "c4ca08fe274c514d0330fad511aae52e3a5b9828",
+"kawarabo.html": "eedd7dab706b3e01b0fed2aa4000522ecf02b086",
+"nagare.html": "231c9ba969ac5b2f1c2d553df2bd128bc115f44a",
+"oakridge.html": "9b751f722efc718a4b2bca3d68a9537d6f987398",
+"zairyo.html": "06a390da2f5d6e4baba0926849c8fac3e8e868b1"
 },
-"patch": {
-"kawarabo-tatehira.html": {
-"from": "f39f5c81f091617f93b855f71d95341faba7e13f",
-"to": "b87f1a370a4ab333a9dcbc60dcfd28e652202475",
-"ops": [
-[
-39475,
-0,
-"<style>.pn{background:#fff;border-bottom:1px solid #e4e7ee;position:relative;z-index:3}.pn .wrap{display:flex;gap:30px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pn .wrap::-webkit-scrollbar{display:none}.pn a{flex:none;font-size:14px;font-weight:700;color:#5c6571;line-height:1;padding:20px 0 18px;border-bottom:3px solid transparent;white-space:nowrap}.pn a:first-child{color:#141414}.pn a:hover{color:#141414}.pn a[aria-current]{color:#141414;border-color:#DA0813}.pn .wrap{width:1080px;margin:0 auto;box-sizing:border-box}.pn a{text-decoration:none}@media (max-width:999px){.pn .wrap{gap:22px;width:auto;margin:0;padding:0 16px}.pn a{font-size:13px;padding:16px 0 13px}}</style>\n<nav class=\"pn\" aria-label=\"屋根リフォームのページ\"><div class=\"wrap\"><a href=\"https://www.takisawaroof.com/サービス一覧/roof\" target=\"_top\">屋根リフォーム</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=cover\" target=\"_top\">カバー工法</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=fukikae\" target=\"_top\">葺き替え</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=kawarabo\" target=\"_top\" aria-current=\"page\">瓦棒葺き</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=colonial\" target=\"_top\">コロニアル</a><a href=\"https://www.takisawaroof.com/covertahuron30\" target=\"_top\">タフロン30</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=oakridge\" target=\"_top\">オークリッジ</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=zairyo\" target=\"_top\">屋根材と料金</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=nagare\" target=\"_top\">流れ・保証・お支払い</a></div></nav>\n<script>(function(){var c=document.querySelector('.pn [aria-current]'),b=c.parentNode;b.scrollLeft=Math.max(0,c.offsetLeft-b.offsetLeft-40)})()</script>\n"
-]
-]
-}
-},
+"patch": {},
 "files": {
 "g/sg-87f14000a3.js": "87f14000a3fd87111d1f1b48a70a794a9cb91ed0",
 "g/sg-b2b6175988.js": "b2b617598838e3f8a7393e20c0b9bc09948c4d43",
 "g/go-78bb407742.js": "78bb407742ffbedd97517a5f60f2d018a4a614df",
+"g/pg-5b20328202.js": "5b20328202c3837cefd3402ec28aea5145e2dbbd",
 "g/kb-19654bfa2e.css": "19654bfa2ee6bbfce3388d4e7963713b0c1ffff9",
 "g/base-a1d8e00683.css": "a1d8e006836c9a85745ff856fffbec33fc6532ff",
 "g/kb-ce9dbc413b.js": "ce9dbc413bfb6f3d8a2ce8c4b4343140185f9eb3",

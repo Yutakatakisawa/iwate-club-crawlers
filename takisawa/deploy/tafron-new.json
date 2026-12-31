@@ -1,18 +1,6 @@
 {
-"from": "34ec304a6e866f1397d101c7bca9baee12b6fd50",
-"patch": {
-"index.html": {
-"from": "34ec304a6e866f1397d101c7bca9baee12b6fd50",
-"to": "705cfc48bb106f42668c866896cd18e90f1ed16c",
-"ops": [
-[
-30485,
-0,
-"<style>.pn{background:#fff;border-bottom:1px solid #e4e7ee;position:relative;z-index:3}.pn .wrap{display:flex;gap:30px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pn .wrap::-webkit-scrollbar{display:none}.pn a{flex:none;font-size:14px;font-weight:700;color:#5c6571;line-height:1;padding:20px 0 18px;border-bottom:3px solid transparent;white-space:nowrap}.pn a:first-child{color:#141414}.pn a:hover{color:#141414}.pn a[aria-current]{color:#141414;border-color:#DA0813}.pn .wrap{width:1080px;margin:0 auto;box-sizing:border-box}.pn a{text-decoration:none}@media (max-width:999px){.pn .wrap{gap:22px;width:auto;margin:0;padding:0 16px}.pn a{font-size:13px;padding:16px 0 13px}}.localnav{position:sticky!important;top:0!important;margin-bottom:-48px}@media (max-width:480px){.localnav{margin-bottom:-39.4px}}</style>\n<nav class=\"pn\" aria-label=\"屋根リフォームのページ\"><div class=\"wrap\"><a href=\"https://www.takisawaroof.com/サービス一覧/roof\" target=\"_top\">屋根リフォーム</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=cover\" target=\"_top\">カバー工法</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=fukikae\" target=\"_top\">葺き替え</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=kawarabo\" target=\"_top\">瓦棒葺き</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=colonial\" target=\"_top\">コロニアル</a><a href=\"https://www.takisawaroof.com/covertahuron30\" target=\"_top\" aria-current=\"page\">タフロン30</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=oakridge\" target=\"_top\">オークリッジ</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=zairyo\" target=\"_top\">屋根材と料金</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=nagare\" target=\"_top\">流れ・保証・お支払い</a></div></nav>\n<script>(function(){var c=document.querySelector('.pn [aria-current]'),b=c.parentNode;b.scrollLeft=Math.max(0,c.offsetLeft-b.offsetLeft-40)})()</script>\n"
-]
-]
-}
-},
+"from": "705cfc48bb106f42668c866896cd18e90f1ed16c",
+"patch": {},
 "files": {
 "g/sg-92d33068b2.css": "92d33068b2d1f7436c21825d953faa5f3c510214",
 "g/sg-b2b6175988.js": "b2b617598838e3f8a7393e20c0b9bc09948c4d43",
