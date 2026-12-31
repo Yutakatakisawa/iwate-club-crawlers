@@ -1,28 +1,16 @@
 {
-"from": "c4ca08fe274c514d0330fad511aae52e3a5b9828",
+"from": "3cdb6a63bb3b4ae7281e0f9405a54fa8c43b1777",
 "pages": {
-"colonial.html": "6b52ea19c2fecf454cb3f947f81a02a191f6d336",
-"cover.html": "89e60d571d21dd676a820ab2cb149aaf38995d73",
-"fukikae.html": "b22786d799cf04254cc3af1fd90b0776ad9f8ceb",
-"index.html": "3cdb6a63bb3b4ae7281e0f9405a54fa8c43b1777",
-"kawarabo.html": "258663f1444eba20f0b913c7a6b3617942db95f8",
-"nagare.html": "c76df51024840c3f2e61dd6c55481fafd4ae72ae",
-"oakridge.html": "b37844ad92d6d1da112244de0148f4776e87e569",
-"zairyo.html": "22a391368de3a6a08976693e232fead86708725c"
+"colonial.html": "be2a516af6be83089e029f2872e9c9692ccb1239",
+"cover.html": "a0d785d7613e24b928f83977ab31743211a24b5a",
+"fukikae.html": "5518c22e45533e23e40ad345a0208afbc7f5a3a8",
+"index.html": "4800fe3269ae9369b36f721eebd1905419a63d84",
+"kawarabo.html": "abfff439b48e36ae7a7c7906ae52f4bf41e0a9d8",
+"nagare.html": "f71c2a5eb87e52966dd88c6a51729930a662f2e5",
+"oakridge.html": "833234ed9189cf067dc8de704c995790fcb63439",
+"zairyo.html": "7ce28c22711b7f5453857bf18d2d48f423bad173"
 },
-"patch": {
-"kawarabo-tatehira.html": {
-"from": "b87f1a370a4ab333a9dcbc60dcfd28e652202475",
-"to": "ecee74511a98487cdd604325e741dcc98f5e70ae",
-"ops": [
-[
-40485,
-189,
-"<a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=colonial\" target=\"_top\">コロニアル</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=kawarabo\" target=\"_top\" aria-current=\"page\">瓦棒葺き</a>"
-]
-]
-}
-},
+"patch": {},
 "files": {
 "g/sg-87f14000a3.js": "87f14000a3fd87111d1f1b48a70a794a9cb91ed0",
 "g/sg-b2b6175988.js": "b2b617598838e3f8a7393e20c0b9bc09948c4d43",
@@ -31,6 +19,7 @@
 "g/pg-5b20328202.js": "5b20328202c3837cefd3402ec28aea5145e2dbbd",
 "g/sg-c8abb0ad25.js": "c8abb0ad259cf8c2fb454a7ca43920edaf7ab503",
 "g/pg-5b32d1d22d.js": "5b32d1d22d020cb9735b4490fad373160f1fecac",
+"g/pg-5847072f9a.css": "5847072f9a72a41011897222239a7b19af7090ab",
 "g/kb-19654bfa2e.css": "19654bfa2ee6bbfce3388d4e7963713b0c1ffff9",
 "g/kb-f662bbe267.js": "f662bbe2675e7dbe814339f632f0294e5b86fecf",
 "g/pg-19e755ab79.css": "19e755ab79e4d776fac9f8bf6939f103e5f225e5",
@@ -44,10 +33,13 @@
 "kb/h-c-pc-fe770f97.webp": "fe770f97ce88c89f77cbd5d2ac7fa437e9fc405d",
 "kb/h-c-pc-e26b7997.mp4": "e26b79978e3632bcfb08af220cb266af2fdc7a20",
 "kb/h-c-sp-8e341115.mp4": "8e341115db49ee2a8b2c6c31b92e0544018e5791",
+"kb/film-poster-96df82d4.webp": "96df82d46b3d1f9dc2646397f6e4cbe1f132171f",
 "kb/h-c-pc-56917637.webp": "5691763775cb1e48e6cb34f325c12d7edc5090b4",
 "kb/h-c-sp-732589dd.mp4": "732589dd0045d5eae21350768dde2ac5464d1db1",
 "kb/h-f-pc-36423831.mp4": "36423831d8ddd4fde1caf04cc4863558a8e06a20",
 "kb/h-c-sp-1252547e.webp": "1252547e20f3047e52627afcbccc6149fc6a8ef3",
+"kb/film-sd-0e94a490.mp4": "0e94a49033d73973742e9778b1127edace9bd98b",
+"kb/film-hd-7c1493a5.mp4": "7c1493a582460fb3d8bed05ba74b018bb50ab2dc",
 "kb/h-c-pc-24cea2f7.mp4": "24cea2f7cfb1ef24454ffb3543147a194123e95f",
 "kb/poster.webp": "ffeb5f1c38db87a8a45727b47b227ab681aa144d",
 "kb/h-c-sp-502afd78.webp": "502afd78f902dc565db9357d6c9d8ff4b4868512",

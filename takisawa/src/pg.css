@@ -167,6 +167,7 @@
 .cc :focus-visible{outline:3px solid #1a66ff;outline-offset:3px}
 @media (max-width:999px){
 .cc{padding:60px 0}
+.cc .wrap,.s.kb .wrap{padding-left:16px;padding-right:16px}
 .cc h3{font-size:19px}
 .cc .wrap>h3{margin-top:34px}
 .cc-s{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:22px 12px;margin-top:14px}
