@@ -6,6 +6,11 @@ def U(n,w,h,q=82):
 def im(n,alt,w,h,cls='',sw=None):
     c=f' class="{cls}"' if cls else ''
     return f'<img{c} src="{U(n,w,h)}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async">'
+# 記事に「瓦棒」と書いてある岩手の現場（点検だけの記事と、場所の書いていない記事は数えない）
+TOWN={'盛岡市':[278,284,42,69,78,54,35,15,63,49,58,102,170,168,166,157],'花巻市':[9,198],'紫波町':[147,186],'奥州市':[182,111],'滝沢市':[8],'遠野市':[99],'北上市':[176]}
+for t,L in TOWN.items():
+    for i in L: assert '瓦棒' in json.dumps(D[i],ensure_ascii=False) and t[:2] in D[i]['a']+D[i]['t'],(t,i)
+NA=len(TOWN['盛岡市']); NB=sum(map(len,TOWN.values()))-NA
 HD='<div class="hd"><i><svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><path d="M7 1 1 7l6 6M17 1l6 6-6 6" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>'
 def ba(a,b,pl,w,h): return f'<div class="ba" data-ba>{im(a,pl+"｜工事のあと",w,h)}{im(b,pl+"｜工事の前",w,h,"bb")}<span class="lb l">施工前</span><span class="lb r">施工後</span>{HD}</div>'
 u=lambda i:D[i]['u']
@@ -19,7 +24,7 @@ ROW=[('c','遠野市','平屋の小屋・約70㎡・瓦棒葺きを重ねる・�
 ('f','盛岡市','築40年・立平葺きへ・約1週間',1500,1800,'150万〜180万円','税別',49),('f','盛岡市','築50年・約150㎡・外壁の修理も含む・16日',1800,2500,'180万〜250万円','税込',35)]
 def bar(r):
     k,p,t,a,b,y,z,i=r; mx=2500
-    return f'<li class="{k}"><div class="tx"><b>{p}</b><span>{t}</span></div><div class="br"><i style="--a:{a/mx*100:.1f}%;--b:{b/mx*100:.1f}%"></i></div><a href="{u(i)}" target="_top"><strong class="num">{y}</strong>{f"<small>（{z}）</small>" if z else ""}</a></li>'
+    return f'<li class="{k}"><div class="tx"><b>{p}</b><span>{t}</span></div><div class="br"><i style="--b:{b/mx*100:.1f}%;--q:{a/b*100:.1f}%"></i></div><a href="{u(i)}" target="_top"><strong class="num">{y}</strong>{f"<small>（{z}）</small>" if z else ""}</a></li>'
 AFTER=[(49,9,0,'盛岡市','葺き替え','150万〜180万円（税別）'),(35,26,0,'盛岡市','葺き替え','180万〜250万円（税込・外壁の修理も含む）'),(157,6,0,'盛岡市','葺き替え',''),(166,1,0,'盛岡市','葺き替え',''),(182,1,0,'奥州市','葺き替え',''),(54,11,10,'盛岡市','葺き替え','1面だけ'),(15,1,0,'盛岡市','葺き替え',''),(176,1,0,'北上市','葺き替え','')]
 def af(r):
     i,a,b,p,k,y=r
@@ -32,6 +37,13 @@ html=f'''<!-- ============ 瓦棒葺き × カバー工法 ============ -->
  <div class="kb-v" id="kbV">
   <div class="kb-vp"><video id="kbVid" muted playsinline loop preload="none" poster="@POSTER@" data-hd="@HD@" data-sd="@SD@" aria-label="瓦棒葺きに新しい屋根を重ねる工事の3Dアニメーション（字幕つき・音声なし）"></video><button type="button" class="kb-pl" id="kbPl"><span>3Dで見る、瓦棒葺きのカバー工法</span></button></div>
   <div class="kb-ch" id="kbCh" aria-label="見たい工程へ進む">{''.join(f'<button type="button" data-s="{s}"><i></i>{n}</button>' for n,s in CH)}</div>
+ </div>
+
+ <div class="kb-n">
+  <h3 class="kb-h">瓦棒葺きの工事は、<br class="only-sp">載せているだけで{NA+NB}件。</h3>
+  <p>棒1本が、1つの現場です。</p>
+  <div class="rf" aria-hidden="true"><i class="a" style="--n:{NA}"></i><i class="b" style="--n:{NB}"></i></div>
+  <div class="ct"><p style="flex:{NA} 1 0"><b>盛岡市 <span class="num">{NA}</span>件</b></p><p style="flex:{NB} 1 0"><b>ほか{len(TOWN)-1}市町 <span class="num">{NB}</span>件</b>{'・'.join(t[:-1] for t in TOWN if t!='盛岡市')}</p></div>
  </div>
 
  <div class="kb-2 kb-id">
@@ -67,7 +79,7 @@ html=f'''<!-- ============ 瓦棒葺き × カバー工法 ============ -->
 <div class="wrap">
  <h3 class="kb-h kb-c">瓦棒葺きに重ねた、3つの現場。</h3>
  <div class="kb-cs">
-  <article class="big">{ba('278_10','278_2','盛岡市',1000,750)}<div class="bd"><p class="pl"><b>盛岡市</b>築40年ごろの平屋・約60㎡・4日</p><h4>雨漏りしていた2面だけに、立平葺きを重ねる</h4><p>4つある面のうち、雨漏りしていた2面だけの工事です。瓦棒の上に12mmの板を張り、防水シートを敷いて、レッドブラウンの立平葺きをかぶせました。</p><p class="yn"><strong class="num">約65<small>万円</small></strong></p><a class="more" href="{u(278)}" target="_top">盛岡市の記事を読む</a></div></article>
+  <article class="big">{ba('278_10','278_2','盛岡市',1000,750)}<div class="bd"><p class="pl"><b>盛岡市</b>築40年ごろの平屋・約60㎡・4日</p><h4>雨漏りしていた2面だけに、<br>立平葺きを重ねる</h4><p>4つある面のうち、雨漏りしていた2面だけの工事です。瓦棒の上に12mmの板を張り、防水シートを敷いて、レッドブラウンの立平葺きをかぶせました。</p><p class="yn"><strong class="num">約65<small>万円</small></strong></p><a class="more" href="{u(278)}" target="_top">盛岡市の記事を読む</a></div></article>
   <article>{ba('99_5','99_2','遠野市',800,600)}<div class="bd"><p class="pl"><b>遠野市</b>平屋の小屋・約70㎡</p><h4>瓦棒葺きに、新しい瓦棒葺きを重ねる</h4><p>傷んでいた軒先の角材を取り替えてから、穴あき25年保証の鋼板を重ねました。</p><p class="yn"><strong class="num">60<small>万円（税別）</small></strong></p><a class="more" href="{u(99)}" target="_top">遠野市の記事を読む</a></div></article>
   <article>{ba('111_1','111_0','奥州市',800,600)}<div class="bd"><p class="pl"><b>奥州市</b>屋根の1面だけ</p><h4>落雪でへこんだ1面に、重ねて直す</h4><p>落ちてきた雪でへこんだ面だけを、パールブラウンの鋼板で直しました。壁ぎわの板金は、外壁の中へ差し込んでいます。</p><a class="more" href="{u(111)}" target="_top">奥州市の記事を読む</a></div></article>
  </div>

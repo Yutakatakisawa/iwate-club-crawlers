@@ -16,6 +16,7 @@ def main(kind,src,out):
     sec=rd('sg.html'); links=f'<link rel="stylesheet" href="{css}">'; scr=f'<script src="{jsf}" defer></script>'
     if kind=='reform':
         kb=rd('kb.html') if '--nokb' not in sys.argv else ''; A=json.loads(rd('assets.json'))
+        if '--novideo' in sys.argv: kb=re.sub(r' <div class="kb-v" id="kbV">.*?\n </div>\n\n','',kb,flags=re.S)
         for k in ('POSTER','HD','SD'): kb=kb.replace('@'+k+'@',A[k])
         if kb: links+=f'\n<link rel="stylesheet" href="{put(out,"kb.css",re.sub(chr(10)+r"[ ]+",chr(10),rd("kb.css")))}">'; scr+=f'\n<script src="{put(out,"kb.js",rd("kb.js").replace("/*CH*/{}",json.dumps(A["CH"])).replace("/*MB*/'kb/'",json.dumps(A["MB"])))}" defer></script>'
         m=re.search(r'<!-- =+ 屋根材を3Dで選ぶ',s)

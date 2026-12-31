@@ -1,0 +1,54 @@
+# ---------- カットモデル（断面が見える模型） ----------
+RC=D.objects.new('RC',None); G['cut'].objects.link(RC); RC.location=(0,-.95,.62); RC.rotation_euler=(TH,0,0); bpy.context.view_layer.update()
+CW=1.5*BAY; CL=1.95; mo_=m_old(RC,'old_cut',2.4,.05); mn_=m_new(RC,'new_cut'); ms_=m_sheet(RC); CUT={}
+Y=dict(raf=0,noj=.14,felt=.30,pan=.47,core=.40,cap=.62,ply=.82,sheet=1.00,new=1.18)
+EDGE=simple('edge',(.80,.82,.84),.35,.0); EDGEO=simple('edgeo',(.62,.36,.26),.6)
+def rim(o,m):
+    o.data.materials.append(m)
+    for d in o.modifiers:
+        if d.type=='SOLIDIFY': d.material_offset_rim=1; d.thickness=.0011
+    return o
+def cutmodel():
+    b0=[]
+    for i in range(4):
+        u=-CW+i*BAY; b0.append(box('raf',.045,CL,.060,M['lum'],RC,(u,CL/2,-.015-.030),.0015))
+    n=int((CL-Y['noj'])/.12)
+    for k in range(n): b0.append(box('noj',2*CW+.05,.1185,.012,M['core'],RC,(0,Y['noj']+.06+k*.12,-.0085),.0012))
+    b0.append(box('felt',2*CW+.048,CL-Y['felt'],.0016,M['felt'],RC,(0,(CL+Y['felt'])/2,-.0014)))
+    vs=[];fs=[]; ys=[Y['pan'],1.10-.012,1.10-.0118,1.10+.012,1.1002+.012,CL]; hs=[0,0,.0032,.0032,0,0]
+    for i in range(3):
+        a=-CW+i*BAY+.0225; b=a+BAY-.045; o=len(vs)
+        for y,h in zip(ys,hs): vs+=[(a,y,h+.0165),(a+.0005,y,h),(b-.0005,y,h),(b,y,h+.0165)]
+        for k in range(len(ys)-1):
+            for q in range(3): j=o+k*4+q; fs.append((j,j+1,j+5,j+4))
+    b0.append(mesh('cpan',vs,fs,mo_,RC,(0,0,.0004),0,.0011))
+    for i in range(4):
+        u=-CW+i*BAY; b0.append(box('ccore',.036,CL-Y['core'],.034,M['core'],RC,(u,(CL+Y['core'])/2,.0182),.0012)); b0.append(extr('ccap',CAP,Y['cap'],CL,mo_,RC,(u,0,0),.0012))
+    CUT['old']=b0
+    p=[]
+    # 新しい野地板（桟の上）
+    e=D.objects.new('ePly',None); e.parent=RC; C.objects.link(e); CUT['ply']=e
+    for a,bb in ((-CW-.024,-.2275-.0015),(-.2275+.0015,CW+.024)): box('cply',bb-a,CL-Y['ply'],PLY,M['ply'],e,((a+bb)/2,(CL+Y['ply'])/2,Z_PLY+PLY/2),.0008)
+    vs=[];fs=[]
+    for i in range(4):
+        u=-CW+i*BAY
+        for du in ((-.011,.011) if i==1 else (0,)):
+            for k in range(4):
+                v=Y['ply']+.03+k*.34; o=len(vs); vs+=[(u+du+.005*math.cos(q*math.pi/4),v+.005*math.sin(q*math.pi/4),Z_PLY+PLY+.0009) for q in range(8)]; fs.append(tuple(range(o,o+8)))
+    mesh('cscr',vs,fs,M['screw'],e)
+    e=D.objects.new('eSh',None); e.parent=RC; C.objects.link(e); CUT['sheet']=e
+    mesh('csh',[(-CW-.024,Y['sheet'],0),(CW+.024,Y['sheet'],0),(CW+.024,CL,0),(-CW-.024,CL,0)],[(0,1,2,3)],ms_,e,(0,0,Z_SH),0,.0012)
+    mesh('cshl',[(-CW-.024,Y['sheet']+.095,.0012),(CW+.024,Y['sheet']+.095,.0012),(CW+.024,Y['sheet']+.101,.0012),(-CW-.024,Y['sheet']+.101,.0012)],[(0,1,2,3)],M['white'],e,(0,0,Z_SH))
+    e=D.objects.new('ePan',None); e.parent=RC; C.objects.link(e); CUT['new']=e; CUT['pans']=[]
+    for i in range(3):
+        o=rim(extr('cpn',PAN,Y['new'],CL,mn_,e,(-CW+i*BAY,0,Z_NEW),.0009),EDGE); CUT['pans'].append(o)
+        if i<2: box('hot',.0065,CL-Y['new'],.0040,M['hot'],o,(BAY+.0072,(CL+Y['new'])/2,SEAM-.0026),.001)
+into(G['cut'],cutmodel)
+PCL=list(PAN); PCL[-3]=(BAY+.0150,SEAM); PCL[-2]=(BAY+.0150,.0163); PCL[-1]=(BAY+.0052,.0163)
+def fold(k):
+    for o in CUT['pans']:
+        v=o.data.vertices; n=len(PAN)
+        for j in range(n-3,n):
+            u=lerp(PAN[j][0],PCL[j][0],k); w=lerp(PAN[j][1],PCL[j][1],k)
+            for s_ in (0,1): v[s_*n+j].co.x=u; v[s_*n+j].co.z=w
+        o.data.update()

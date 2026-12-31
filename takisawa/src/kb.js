@@ -3,6 +3,8 @@
 var W=window,D=document,$=function(i){return D.getElementById(i)},RM=W.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,SP=W.innerWidth<1000;
 var root=$('kawarabo');if(!root)return;
 /* 動画 */
+(function(){
+if(!$('kbVid'))return;
 var CH=/*CH*/{},v=$('kbVid'),box=$('kbV'),cb=[].slice.call($('kbCh').children),pl=$('kbPl'),user=false,inv=false;
 function load(){if(!v.src){v.src=v.getAttribute(SP?'data-sd':'data-hd');v.load()}}
 function play(){load();var p=v.play();if(p&&p.catch)p.catch(function(){})}
@@ -12,6 +14,8 @@ var T=cb.map(function(b){return CH[b.getAttribute('data-s')]||0});T.push(CH.end|
 cb.forEach(function(b,i){b.onclick=function(){load();user=false;var go=function(){v.currentTime=T[i]+.04;play()};if(v.readyState>0)go();else v.addEventListener('loadedmetadata',go,{once:true})}});
 var vr=0;function vt(){vr=0;var t=v.currentTime;cb.forEach(function(b,i){var p=Math.max(0,Math.min(1,(t-T[i])/(T[i+1]-T[i])));b.firstChild.style.setProperty('--p',p.toFixed(3));b.classList.toggle('on',p>0&&p<1)});if(!v.paused&&inv)vr=requestAnimationFrame(vt)}
 v.addEventListener('playing',function(){if(!vr)vr=requestAnimationFrame(vt)});v.addEventListener('seeked',vt);
+if(W.IntersectionObserver)new IntersectionObserver(function(a){inv=a[0].isIntersecting&&a[0].intersectionRatio>.45;if(inv){if(!user&&!RM)play();else if(!v.paused&&!vr)vr=requestAnimationFrame(vt)}else if(!v.paused){v.pause()}},{threshold:[0,.45,.6]}).observe(v);
+})();
 /* 模型 */
 var c=$('kbC'),x=c.getContext('2d'),NA=25,F={},st=1,ang=9,prev=null,fade=1,touched=false,cr=0,MB=/*MB*/'kb/',box3=c.parentNode;
 if(SP){c.width=560;c.height=402}
@@ -37,6 +41,5 @@ c.addEventListener('keydown',function(e){var d={ArrowLeft:-1,ArrowRight:1}[e.key
 if(W.IntersectionObserver){
  new IntersectionObserver(function(a,o){if(a[0].isIntersecting){want(1);o.disconnect()}},{rootMargin:'900px 0px'}).observe(box3);
  new IntersectionObserver(function(a,o){if(a[0].intersectionRatio>.6){o.disconnect();[2,3,4,5].forEach(function(s,i){setTimeout(function(){want(s)},900*(i+1))});if(!touched&&!RM)anim(2600,function(k){if(touched)return;var e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;ang=9+Math.sin(e*Math.PI*2)*5;draw()})}},{threshold:[0,.6,1]}).observe(box3);
- new IntersectionObserver(function(a){inv=a[0].isIntersecting&&a[0].intersectionRatio>.45;if(inv){if(!user&&!RM)play();else if(!v.paused&&!vr)vr=requestAnimationFrame(vt)}else if(!v.paused){v.pause()}},{threshold:[0,.45,.6]}).observe(v);
 }else want(1);
 })();
