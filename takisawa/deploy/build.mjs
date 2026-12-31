@@ -11,7 +11,9 @@ async function each(list,fn,n=48){let i=0;await Promise.all(Array.from({length:n
 const M=JSON.parse(await get(`${RAW}deploy/${kind}-files.json`)),N=JSON.parse(await get(`${RAW}deploy/${kind}-new.json`));
 const live=await get(M.from+'?b='+Date.now()),X=N.index;
 if(sha1(live)!==X.from)throw new Error(`公開中の index.html が想定と違う（ほかで更新された可能性）: ${sha1(live)}`);
-let html=live.toString('utf8');for(const [p,d,t] of [...X.ops].reverse())html=html.slice(0,p)+t+html.slice(p+d);
+let cs=Array.from(live.toString('utf8'));   // 位置は文字数（絵文字も1文字）で数える
+for(const [p,d,t] of [...X.ops].reverse())cs=cs.slice(0,p).concat(t,cs.slice(p+d));
+const html=cs.join('');
 if(sha1(Buffer.from(html))!==X.to)throw new Error('差し込み後の index.html が想定と違う');
 await put('index.html',Buffer.from(html));
 let ok=0;
