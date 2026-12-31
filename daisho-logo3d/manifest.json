@@ -1,0 +1,28 @@
+{
+ "base": {
+  "header-logo.html": "196b81a1042a1fc73ac84f0f4f04ba207509424c",
+  "ts3d.js": "c7540315a6fd30760ddd5b377811c7de57385501"
+ },
+ "live": {
+  "daisho-ts-240.webp": "8266a6940037994530ce75a5b1b5bf8520369f08",
+  "daisho-ts-512.png": "ee3bb3ef9401ec7eff530a53380da974477df851",
+  "daisho-ts-96.png": "8250483f9062d884277739626516342b26ff7e57",
+  "daisho-ts-full.png": "5b7525ba6a39ef6cb613fd4d8f818f77b67ecd68",
+  "daisho-ts.svg": "0644d72b3ebea7a59e931682a6a6688a835fcc8c",
+  "favicon-48.png": "24808e3676f02a261318eec6f697eb5cd4fa998f",
+  "favicon-512.png": "d7d847554d2b502ef0d883a41d1f6611a50f49c3",
+  "footer-logo.html": "196b81a1042a1fc73ac84f0f4f04ba207509424c",
+  "index.html": "7f734f30f192640debf43e3e4e96e9b745ee16e7",
+  "taisho-kogyo-logo-dark.png": "4691160afebd895d7a349c49e946ac002c84dfa6",
+  "wix/footer-new.html": "3f96e997db07b186ada5a271e2dbee734f3fddc6",
+  "wix/home-new.html": "cbd34c4512579e522dfd946ac5a52ae10486037b",
+  "wix/qual-new.html": "33dacc0627bb2463b24e8a746d30187f689c3201"
+ },
+ "repo": {
+  "dm-plus.js": "09eedd99d40a64275c78550c90714a4f086a6ae6",
+  "header-logo.html": "0180b188b2b4be66279e85998bd0701178f43fb7",
+  "ts-still-dark.webp": "c6f82b88ac32289e62b4141d8b7431892f90b7ff",
+  "ts-still-light.webp": "508163489edce1bb2bdcb4fc72eb3eda147644b8",
+  "ts3d.js": "4b7b7d95e7b789ce598917696edf3c68343e2447"
+ }
+}
