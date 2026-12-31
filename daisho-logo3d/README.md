@@ -25,7 +25,9 @@ taishoukougyou.com のヘッダー・フッター・各ページに出る、回�
 
 ## 公開
 
-`python3 tools/manifest.py <公開中のファイル>` → コミット・プッシュ → `build.mjs` と `vercel.json` だけを daisho-logo3d に出す（環境変数 `LOGO_COMMIT` と `LOGO_SUM`）。変えていないファイルは公開中のものを指紋で確かめて引き継ぐ。
+`python3 tools/manifest.py <公開中のファイル>` → コミット・プッシュ → `build.mjs` の先頭の COMMIT（コミット番号）と SUM（manifest.json の SHA-256）を書き込んで、`vercel.json` と2つだけを daisho-logo3d に出す。変えていないファイルは公開中のものを指紋で確かめて引き継ぐ。
+
+2026-12-31 に公開した版：`dpl_3uhAxwgRn2WfQnGbZJZqjYrjWZM5`（コミット e9a6405）
 
 ## 戻し方
 
