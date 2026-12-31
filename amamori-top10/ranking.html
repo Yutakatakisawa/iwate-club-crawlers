@@ -1,0 +1,264 @@
+<section class="am-sec am-sec--dark" id="ranking">
+<style>.t10{--r:#DA0813;background:#fff;color:#232526;border-radius:12px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);text-align:left}
+.t10 *{box-sizing:border-box}
+.t10 button{font-family:inherit;-webkit-tap-highlight-color:transparent;cursor:pointer;color:inherit}
+.t10 button:focus-visible,.t10 a:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+/* 絵 */
+.t10-map{--z:1;position:relative;overflow:hidden;aspect-ratio:6/5;background:#59684a;touch-action:pan-y}
+.t10-cam{position:absolute;inset:0;transform-origin:0 0;transition:transform .8s cubic-bezier(.3,.05,.15,1);will-change:transform}
+.t10-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;max-width:none}
+.t10-fuyu{opacity:0;transition:opacity .6s}
+.t10-map.is-fuyu .t10-fuyu{opacity:1}
+.t10-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.t10-hl{opacity:0;transition:opacity .3s;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.t10-hl.is-on{opacity:1}
+.t10-hl .a{stroke:#ff2a35;stroke-opacity:.38;stroke-width:calc(var(--w)*3.6/var(--z))}
+.t10-hl .b{stroke:#fff;stroke-width:calc(var(--w)*1.75/var(--z))}
+.t10-hl .c{stroke:var(--r);stroke-width:calc(var(--w)/var(--z))}
+.t10-hl .f{fill:#ff1f2c;fill-opacity:.4;stroke:var(--r);stroke-width:calc(var(--w)*.8/var(--z))}
+.t10-hl .r{fill:#ff2a35;fill-opacity:.35;stroke:var(--r);stroke-width:calc(var(--w)*.8/var(--z))}
+.t10-map{--w:9}
+.t10-hl .a,.t10-hl .b,.t10-hl .c{stroke-dasharray:100 100}
+.t10-hl.is-on .a,.t10-hl.is-on .b,.t10-hl.is-on .c{animation:t10d .9s .25s cubic-bezier(.4,0,.2,1) both}
+.t10-hl.is-on .f,.t10-hl.is-on .r{animation:t10p 1.8s ease-in-out infinite}
+@keyframes t10d{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes t10p{50%{fill-opacity:.16}}
+.t10-pin{position:absolute;width:0;height:0;padding:0;border:0;background:none;z-index:2;transform:scale(calc(1/var(--z)));transition:transform .8s cubic-bezier(.3,.05,.15,1),opacity .3s}
+.t10-pin::before{content:"";position:absolute;left:-19px;top:-19px;width:38px;height:38px;border-radius:50%}
+.t10-pin b{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#232526;border:2px solid #232526;font:800 15px/1 Inter,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .25s,background .25s,color .25s}
+.t10-pin span{position:absolute;top:-14px;height:28px;padding:0 11px;display:flex;align-items:center;background:var(--r);color:#fff;font-size:14px;font-weight:800;line-height:1;white-space:nowrap;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .25s}
+.t10-pin--r span{left:0;padding-left:23px}
+.t10-pin--l span{right:0;padding-right:23px}
+.t10-pin.is-off{opacity:0;pointer-events:none}
+.t10-pin.is-on{z-index:4}
+.t10-pin.is-on b{background:var(--r);color:#fff;border-color:#fff;transform:scale(1.18);z-index:1}
+.t10-pin.is-on span{opacity:1}
+.t10-pin.is-on::after{content:"";position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:3px solid #ff2a35;pointer-events:none;animation:t10r 1.8s ease-out infinite}
+@keyframes t10r{from{transform:scale(1);opacity:.9}to{transform:scale(2.3);opacity:0}}
+.t10-zm{position:absolute;right:10px;bottom:10px;z-index:5;min-height:38px;padding:0 15px;border:0;border-radius:19px;background:rgba(30,32,33,.88);color:#fff!important;font-size:14px;font-weight:700}
+.t10-zm .b,.t10-map.is-z .t10-zm .a{display:none}
+.t10-map.is-z .t10-zm .b{display:inline}
+/* 説明 */
+.t10-ps{position:relative;display:grid;min-width:0}
+.t10-p{grid-area:1/1;visibility:hidden;opacity:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(110px,1fr) auto;padding:16px 20px 15px}
+.t10-p.is-on{visibility:visible;opacity:1;transition:opacity .35s}
+.t10-p h3{grid-column:1/-1;display:flex;align-items:center;gap:11px;font-size:18px;font-weight:900;line-height:1.35;min-height:42px;padding-right:92px;margin-bottom:10px}
+.t10-p h3 i{font-style:normal;font-size:14px;font-weight:700}
+.t10-p h3 em{flex:none;font:900 18px/1 Inter,sans-serif;background:#232526;color:#fff;border-radius:6px;padding:7px 7px 7px 9px;white-space:nowrap}
+.t10-p h3 em.top{background:var(--r)}
+.t10-p h3 em small{font-size:12px;margin-left:2px;font-family:"Noto Sans JP",sans-serif}
+.t10-p figure{position:relative;margin:0;border-radius:8px;overflow:hidden;background:#e6e8e8;min-height:0}
+.t10-p figure img,.t10-p figure svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.t10-p figcaption{position:absolute;left:0;bottom:0;background:rgba(30,32,33,.82);color:#fff;font-size:12.5px;line-height:1.5;padding:3px 10px;border-radius:0 8px 0 0}
+.t10-ring{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border:5px solid #ff4b4b;border-radius:50%}
+.t10-wh{font-size:13.5px;line-height:1.55;color:#55595B;margin:9px 0 7px}
+.t10-wh b{display:none}
+.t10-p dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;margin:0;font-size:14px;line-height:1.55}
+.t10-p dt{font-size:12.5px;font-weight:700;line-height:1.5;background:#F2F3F3;color:#55595B;border-radius:4px;padding:2px 0;width:52px;text-align:center;height:fit-content;margin-top:1px}
+.t10-p dd,.t10-row small,.t10-p h3 span{word-break:keep-all;overflow-wrap:anywhere}
+.t10-p dd{margin:0}
+.t10-p h3 span{text-wrap:balance}
+.t10-p figure.zu{background:#eef1f4}
+.t10-p figure.zu svg{object-fit:contain}
+.t10-p dd:nth-of-type(3),.t10-p dd.y{font-weight:700}
+.t10-p dd.y{color:var(--r)}
+.t10-more{display:block;width:fit-content;margin-top:8px;font-size:13.5px;font-weight:700;line-height:1.55;color:var(--r)!important;text-decoration:underline;text-underline-offset:3px}
+.t10-more+.t10-more{margin-top:2px}
+.t10-nv{position:absolute;top:16px;width:40px;height:40px;border:2px solid #232526;background:#fff;border-radius:50%;font:700 24px/1 Inter,sans-serif;display:grid;place-items:center;padding:0 0 4px}
+.t10-nv--p{right:66px}.t10-nv--n{right:18px}
+.t10-nv:hover{background:#232526;color:#fff}
+/* 次の行動 */
+.t10-cta{background:#F2F3F3;padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;align-items:center}
+.t10-cta-t{padding-right:14px}
+.t10-cta-h{font-size:17px;font-weight:900;line-height:1.5;margin:0 0 2px}
+.t10-ask{display:grid;grid-template-columns:auto 1fr;gap:0 8px;font-size:14px;line-height:1.6;margin:0}
+.t10-ask b{font-size:12.5px;line-height:1.8;color:#55595B}
+.t10-ask span{grid-area:1/2;visibility:hidden}
+.t10-ask span.is-on{visibility:visible}
+.t10-cta .am-btn{min-width:0;padding-left:20px;padding-right:20px;font-size:15px;white-space:nowrap}
+.t10-cta .am-btn--tel{background:#232526!important;color:#fff!important}
+.t10-sm{grid-column:1/-1;font-size:12.5px;line-height:1.6;color:#55595B;margin:8px 0 0}
+/* 症状の一覧 */
+.t10-lh{font-size:15px;font-weight:900;line-height:1.4;padding:10px 14px 7px;margin:0}
+.t10-l ol{list-style:none;margin:0;padding:0}
+.t10-l li{margin:0;padding:0;border-top:1px solid #D5D8D8}
+.t10-row{width:100%;height:100%;display:flex;align-items:center;gap:11px;border:0;background:#fff;text-align:left;padding:4px 30px 4px 14px;position:relative}
+.t10-row::after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;border-top:2px solid #8b8f91;border-right:2px solid #8b8f91;transform:translateY(-50%) rotate(45deg)}
+.t10-row em{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font:800 14px/1 Inter,sans-serif;background:#232526;color:#fff}
+.t10-row em.top{background:var(--r)}
+.t10-row b{display:block;font-size:14.5px;font-weight:800;line-height:1.35}
+.t10-row small{display:block;text-wrap:balance;font-size:12.5px;line-height:1.4;color:#55595B}
+.t10-row:hover{background:#F2F3F3}
+.t10-row.is-on{background:#FDECED;box-shadow:inset 4px 0 0 var(--r)}
+.t10-ft{margin:14px 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px}
+.t10-ft small{order:-1}
+.t10-ft a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:2px solid #fff;border-radius:8px;color:#fff!important;font-size:15px;font-weight:700;text-decoration:none;text-align:center}
+.t10-ft a:hover{background:#fff;color:#232526!important}
+.t10-ft small{font-size:13px;line-height:1.7;color:#D9DBDB}
+@media (min-width:900px){
+.t10{grid-template-columns:540px minmax(0,1fr);grid-template-areas:"l l" "m p" "c c"}
+.t10-map{grid-area:m}.t10-d{display:contents}.t10-ps{grid-area:p}.t10-cta{grid-area:c}
+.t10-l{grid-area:l}
+.t10-l ol{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid #D5D8D8}
+.t10-l li:not(:nth-child(5n)){border-right:1px solid #D5D8D8}
+.t10-row{min-height:70px;padding:7px 4px 8px 10px;gap:7px;align-items:flex-start}
+.t10-lh{padding:8px 14px 5px}
+.t10-row::after{display:none}
+.t10-row b{font-size:14px;letter-spacing:-.01em}.t10-row small{margin-top:2px;letter-spacing:-.02em}
+.t10-row.is-on{box-shadow:inset 0 -4px 0 var(--r)}
+#ranking{padding-top:72px;padding-bottom:70px}
+#ranking .am-head{margin-bottom:22px}
+.t10-p h3 i{display:none}
+}
+@media (max-width:899px){
+.t10-map{--w:14}
+.t10-cta{display:block}.t10-cta-t{padding:0}
+.t10-pin b{left:-12px;top:-12px;width:24px;height:24px;font-size:13px;border-width:1.5px}
+.t10-pin::before{left:-17px;top:-17px;width:34px;height:34px}
+.t10-pin.is-on::after{left:-12px;top:-12px;width:24px;height:24px}
+.t10-pin span{top:-12px;height:24px;font-size:13px}
+.t10-pin--r span{padding:0 9px 0 19px}.t10-pin--l span{padding:0 19px 0 9px}
+.t10-zm{right:7px;bottom:7px;min-height:34px;padding:0 12px;font-size:13px}
+.t10-p{grid-template-rows:auto minmax(156px,1fr) auto;padding:9px 14px 14px}
+.t10-p h3{min-height:42px;font-size:15px;line-height:1.3;gap:8px;padding:0 84px 0 0;margin-bottom:9px}
+.t10-p h3 i{display:none}
+.t10-p h3 em{font-size:15px;padding:6px 5px 6px 7px}
+.t10-p h3 em small{font-size:11px}
+.t10-nv{top:10px;width:39px;height:39px;font-size:21px}
+.t10-nv--p{right:57px}.t10-nv--n{right:12px}
+.t10-p figcaption{font-size:12px;padding:2px 8px}
+.t10-wh{font-size:13px;margin:8px 0 7px}
+.t10-p dl{font-size:13px;line-height:1.6;gap:6px 8px}
+.t10-p dt{font-size:12px;width:44px;padding:1px 0}
+.t10-more{font-size:13px;margin-top:8px}
+.t10-cta{padding:14px 14px 13px}
+.t10-cta-h{font-size:15px;margin-bottom:5px}
+.t10-ask{font-size:13px;margin-bottom:9px}
+.t10-ask b{font-size:12px;line-height:1.75}
+.t10-cta .am-btn{width:100%;font-size:14px}.t10-cta .am-btn--tel{margin-top:9px}
+.t10-sm{font-size:12px;line-height:1.6;margin-top:9px}
+.t10-lh{font-size:15px;padding:12px 14px 7px}
+.t10-row{height:44px;padding:0 26px 0 13px;gap:9px}
+.t10-row em{width:24px;height:24px;font-size:13px}
+.t10-row b{font-size:13.5px}.t10-row small{font-size:12px}
+.t10-ft{margin-top:12px;gap:7px;grid-template-columns:minmax(0,1fr)}.t10-ft small{order:0}
+.t10-ft a{font-size:13px;min-height:42px;padding:0 4px}
+.t10-ft small{font-size:12px;line-height:1.6}
+#ranking .am-head{margin-bottom:15px}
+}
+@media (prefers-reduced-motion:reduce){.t10 *,.t10 *::after{animation:none!important;transition:none!important}}</style>
+ <div class="am-in">
+  <div class="am-head"><p class="am-eyebrow am-eyebrow--light">雨漏りしやすい場所ランキング</p><h2><span style="display:inline-block">岩手の屋根で、</span><span style="display:inline-block">雨漏りしやすい場所 TOP10</span></h2>
+   <p class="am-lead">番号か症状を押すと、その場所に寄って、原因・直し方・費用の目安が出ます。</p></div>
+  <div class="t10" id="t10">
+   <div class="t10-map" id="t10-map"><div class="t10-cam"><img class="t10-img" src="img/t10/house-1200.webp" srcset="img/t10/house-1200.webp 1200w, img/t10/house-2000.webp 2000w" sizes="(min-width:900px) 1180px, 200vw" width="1200" height="1000" alt="斜め上から見た家。雨漏りしやすい10か所に、1位から10位の番号が付いています" loading="lazy" decoding="async"><img class="t10-img t10-fuyu" data-src="img/t10/house-fuyu-1400.webp" width="1200" height="1000" alt="" aria-hidden="true">
+<svg class="t10-svg" viewBox="0 0 1200 1000" aria-hidden="true"><g class="t10-hl is-on" data-n="1"><polyline class="a" pathLength="100" points="407,511 478,196"/><polyline class="b" pathLength="100" points="407,511 478,196"/><polyline class="c" pathLength="100" points="407,511 478,196"/><polyline class="a" pathLength="100" points="74,317 478,196"/><polyline class="b" pathLength="100" points="74,317 478,196"/><polyline class="c" pathLength="100" points="74,317 478,196"/><polyline class="a" pathLength="100" points="1014,299 675,185"/><polyline class="b" pathLength="100" points="1014,299 675,185"/><polyline class="c" pathLength="100" points="1014,299 675,185"/></g><g class="t10-hl" data-n="2"><polyline class="a" pathLength="100" points="888,464 1013,342 1114,374"/><polyline class="b" pathLength="100" points="888,464 1013,342 1114,374"/><polyline class="c" pathLength="100" points="888,464 1013,342 1114,374"/></g><g class="t10-hl" data-n="3"><polyline class="a" pathLength="100" points="732,398 741,246"/><polyline class="b" pathLength="100" points="732,398 741,246"/><polyline class="c" pathLength="100" points="732,398 741,246"/></g><g class="t10-hl" data-n="4"><polyline class="a" pathLength="100" points="433,674 521,638"/><polyline class="b" pathLength="100" points="433,674 521,638"/><polyline class="c" pathLength="100" points="433,674 521,638"/><polyline class="a" pathLength="100" points="754,578 865,678"/><polyline class="b" pathLength="100" points="754,578 865,678"/><polyline class="c" pathLength="100" points="754,578 865,678"/></g><g class="t10-hl" data-n="5"><polyline class="a" pathLength="100" points="478,194 588,168"/><polyline class="b" pathLength="100" points="478,194 588,168"/><polyline class="c" pathLength="100" points="478,194 588,168"/><polyline class="a" pathLength="100" points="1013,340 741,245"/><polyline class="b" pathLength="100" points="1013,340 741,245"/><polyline class="c" pathLength="100" points="1013,340 741,245"/></g><g class="t10-hl" data-n="6"><polyline class="a" pathLength="100" points="547,329 592,316 542,262 497,274 547,329"/><polyline class="b" pathLength="100" points="547,329 592,316 542,262 497,274 547,329"/><polyline class="c" pathLength="100" points="547,329 592,316 542,262 497,274 547,329"/></g><g class="t10-hl" data-n="7"><polyline class="a" pathLength="100" points="601,205 630,236 664,227"/><polyline class="b" pathLength="100" points="601,205 630,236 664,227"/><polyline class="c" pathLength="100" points="601,205 630,236 664,227"/><polyline class="a" pathLength="100" points="496,197 554,183"/><polyline class="b" pathLength="100" points="496,197 554,183"/><polyline class="c" pathLength="100" points="496,197 554,183"/></g><g class="t10-hl" data-n="8"><polygon class="f" points="408,512 733,399 741,247 683,189 613,165 478,197"/><polygon class="f" points="74,318 407,512 478,197"/></g><g class="t10-hl" data-n="9"><polyline class="a" pathLength="100" points="75,319 407,513 732,400 888,467"/><polyline class="b" pathLength="100" points="75,319 407,513 732,400 888,467"/><polyline class="c" pathLength="100" points="75,319 407,513 732,400 888,467"/><polyline class="a" pathLength="100" points="554,834 867,680"/><polyline class="b" pathLength="100" points="554,834 867,680"/><polyline class="c" pathLength="100" points="554,834 867,680"/></g><g class="t10-hl" data-n="10"><polyline class="a" pathLength="100" points="571,726 570,675"/><polyline class="b" pathLength="100" points="571,726 570,675"/><polyline class="c" pathLength="100" points="571,726 570,675"/><polyline class="a" pathLength="100" points="659,686 660,636"/><polyline class="b" pathLength="100" points="659,686 660,636"/><polyline class="c" pathLength="100" points="659,686 660,636"/><polyline class="a" pathLength="100" points="742,649 743,600"/><polyline class="b" pathLength="100" points="742,649 743,600"/><polyline class="c" pathLength="100" points="742,649 743,600"/><ellipse class="r" cx="571" cy="727" rx="24" ry="17"/><ellipse class="r" cx="659" cy="687" rx="24" ry="17"/><ellipse class="r" cx="742" cy="650" rx="24" ry="17"/></g></svg><button type="button" class="t10-pin t10-pin--r is-on" data-n="1" style="left:35.2%;top:43.7%" aria-label="1位 隅棟" aria-pressed="true"><b>1</b><span>隅棟</span></button><button type="button" class="t10-pin t10-pin--l" data-n="2" style="left:79.2%;top:40.5%" aria-label="2位 ケラバ" aria-pressed="false"><b>2</b><span>ケラバ</span></button><button type="button" class="t10-pin t10-pin--l" data-n="3" style="left:61.3%;top:32.5%" aria-label="3位 谷" aria-pressed="false"><b>3</b><span>谷</span></button><button type="button" class="t10-pin t10-pin--r" data-n="4" style="left:67.8%;top:63.2%" aria-label="4位 つなぎ目" aria-pressed="false"><b>4</b><span>つなぎ目</span></button><button type="button" class="t10-pin t10-pin--r" data-n="5" style="left:72.2%;top:24.7%" aria-label="5位 棟板金" aria-pressed="false"><b>5</b><span>棟板金</span></button><button type="button" class="t10-pin t10-pin--l" data-n="6" style="left:40.2%;top:31.2%" aria-label="6位 天窓" aria-pressed="false"><b>6</b><span>天窓</span></button><button type="button" class="t10-pin t10-pin--r" data-n="7" style="left:52.7%;top:14.0%" aria-label="7位 煙突・換気棟" aria-pressed="false"><b>7</b><span>煙突・換気棟</span></button><button type="button" class="t10-pin t10-pin--r" data-n="8" style="left:21.5%;top:30.0%" aria-label="8位 屋根の面" aria-pressed="false"><b>8</b><span>屋根の面</span></button><button type="button" class="t10-pin t10-pin--r" data-n="9" style="left:15.0%;top:38.3%" aria-label="9位 軒先" aria-pressed="false"><b>9</b><span>軒先</span></button><button type="button" class="t10-pin t10-pin--r" data-n="10" style="left:47.0%;top:77.8%" aria-label="10位 ベランダの脚" aria-pressed="false"><b>10</b><span>ベランダの脚</span></button></div>
+    <button type="button" class="t10-zm" aria-pressed="false"><span class="a">この場所に寄る</span><span class="b">家全体を見る</span></button></div>
+   <div class="t10-d" id="t10-d">
+    <div class="t10-ps" aria-live="polite"><article class="t10-p is-on" data-n="1">
+<h3><em class="top">1<small>位</small></em><span>横葺き屋根の<wbr>隅棟<i><wbr>（すみむね）</i></span></h3>
+<figure><img src="img/t10/s1.webp" alt="盛岡市の現場：隅棟" loading="lazy" decoding="async" style="object-position:45% 40%"><figcaption>盛岡市の現場</figcaption></figure>
+<div class="t10-tx"><p class="t10-wh"><b>場所</b>屋根の四隅から、斜めに上がる線</p><dl><dt>症状</dt><dd>2階の<wbr>角の<wbr>部屋の<wbr>天井に<wbr>シミが<wbr>出る</dd><dt>なぜ</dt><dd>昔の<wbr>納め方は、<wbr>折ってつかみ<wbr>合わせただけ。その<wbr>下に<wbr>防水がない</dd><dt>直し方</dt><dd>隅棟だけ<wbr>作り直して、<wbr>棟包み<wbr>板金をかぶせる。<wbr>多くは<wbr>1日</dd><dt>費用</dt><dd class="y">80,000円〜<wbr>（税別）</dd></dl><a class="t10-more" href="https://www.takisawaroof.com/post/morioka-sumimune-amamori-munetsutsumi" target="_top">隅棟の修理事例を見る →</a></div></article><article class="t10-p" data-n="2">
+<h3><em class="top">2<small>位</small></em><span>横葺き屋根の<wbr>ケラバ</span></h3>
+<figure><img src="img/t10/s2.webp" alt="滝沢市の現場：ケラバ" loading="lazy" decoding="async" style="object-position:70% 45%"><figcaption>滝沢市の現場</figcaption></figure>
+<div class="t10-tx"><p class="t10-wh"><b>場所</b>屋根の横の端。三角の両側の線</p><dl><dt>症状</dt><dd>軒天<wbr>（軒の<wbr>裏の<wbr>板）が<wbr>ボロボロになる</dd><dt>なぜ</dt><dd>捨て<wbr>唐草がなく、すき<wbr>間から<wbr>吸い<wbr>上げた<wbr>水が、そのまま<wbr>中へ</dd><dt>直し方</dt><dd>捨て<wbr>板金を<wbr>差し込み、<wbr>軽く<wbr>起こしてつかみ<wbr>直す</dd><dt>費用</dt><dd class="y">80,000円〜<wbr>（税別）</dd></dl><a class="t10-more" href="https://www.takisawaroof.com/post/軒天の修理-再発防止の工事-滝沢市" target="_top">ケラバの修理事例を見る →</a><a class="t10-more" href="https://www.takisawaroof.com/post/morioka-munechigai-amamori-shuri" target="_top">2位の仲間：棟違い（むねちがい）の角 →</a></div></article><article class="t10-p" data-n="3">
+<h3><em class="top">3<small>位</small></em><span>谷<i><wbr>（たに）</i></span></h3>
+<figure><img src="img/t10/s3.webp" alt="盛岡市の現場（葺き替えたあと）：谷" loading="lazy" decoding="async" style="object-position:50% 60%"><i class="t10-ring" style="left:36%;top:66%"></i><figcaption>盛岡市の現場（葺き替えたあと）</figcaption></figure>
+<div class="t10-tx"><p class="t10-wh"><b>場所</b>屋根と屋根がぶつかる、へこんだ線</p><dl><dt>症状</dt><dd>軒天が<wbr>ボロボロになる。<wbr>天井に<wbr>シミが<wbr>出る</dd><dt>なぜ</dt><dd>両側の<wbr>雨が<wbr>全部集まる<wbr>「屋根の<wbr>川」。<wbr>板金の<wbr>錆や<wbr>穴、<wbr>切った<wbr>先端から<wbr>入る</dd><dt>直し方</dt><dd>谷板金の<wbr>交換や、<wbr>先端の<wbr>納め直し</dd><dt>費用</dt><dd class="y">屋根を<wbr>見てからお見積り<wbr>（無料）</dd></dl><a class="t10-more" href="https://www.takisawaroof.com/post/【盛岡市】横葺き屋根の葺き替え工事-「塗装でいいか」と思っていた屋根に、錆の穴が開いていました" target="_top">谷に穴が開いた屋根の事例を見る →</a></div></article><article class="t10-p" data-n="4">
+<h3><em>4<small>位</small></em><span>壁と<wbr>屋根のつなぎ目</span></h3>
+<figure><img src="img/t10/s4.webp" alt="盛岡市の現場：つなぎ目" loading="lazy" decoding="async" style="object-position:40% 60%"><figcaption>盛岡市の現場</figcaption></figure>
+<div class="t10-tx"><p class="t10-wh"><b>場所</b>2階の壁と、1階の屋根がぶつかる所</p><dl><dt>症状</dt><dd>1階の<wbr>天井や、<wbr>2階の<wbr>窓の<wbr>下に<wbr>シミ</dd><dt>なぜ</dt><dd>壁を<wbr>伝った<wbr>雨が<wbr>集まる。<wbr>立ち上がりが<wbr>低いと、<wbr>雨や<wbr>雪が<wbr>越えて<wbr>入る</dd><dt>直し方</dt><dd>防水シートを<wbr>壁まで<wbr>立ち上げ<wbr>直して、<wbr>雨押えを<wbr>付け直す</dd><dt>費用</dt><dd class="y">70,000円〜<wbr>（税別）</dd></dl><a class="t10-more" href="https://www.takisawaroof.com/post/屋根からの雨漏り修理-施工事例-盛岡市" target="_top">つなぎ目の修理事例を見る →</a></div></article><article class="t10-p" data-n="5">
+<h3><em>5<small>位</small></em><span>棟板金<i><wbr>（むねばんきん）</i></span></h3>
+<figure class="zu"><svg role="img" aria-label="棟板金の断面図。釘が浮いたすき間から水が入る" xmlns="http://www.w3.org/2000/svg" viewBox="0 120 560 330" font-family="Hiragino Sans" font-weight="800">
+<rect width="560" height="470" fill="#eef1f4"/>
+<polygon points="20,400 280,268 540,400 540,440 20,440" fill="#d9c3a0" stroke="#8a6d45" stroke-width="2"/>
+<polyline points="20,392 280,260 540,392" fill="none" stroke="#2f6fb0" stroke-width="5"/>
+<g fill="#7d8792" stroke="#4b5560" stroke-width="2">
+<polygon points="20,384 252,266 252,276 20,394"/><polygon points="540,384 308,266 308,276 540,394"/>
+</g>
+<rect x="262" y="176" width="36" height="92" fill="#c7a06a" stroke="#7a5a2f" stroke-width="2"/>
+<g fill="#8a6237" opacity=".55"><rect x="266" y="230" width="28" height="34"/></g>
+<path d="M200,300 L248,276 L248,160 L312,160 L312,276 L360,300" fill="none" stroke="#3a4048" stroke-width="9" stroke-linejoin="round"/>
+<line x1="230" y1="214" x2="276" y2="214" stroke="#444" stroke-width="6" stroke-linecap="round"/>
+<rect x="222" y="206" width="8" height="16" fill="#444"/>
+<line x1="294" y1="214" x2="352" y2="214" stroke="#DA0813" stroke-width="6" stroke-linecap="round"/>
+<rect x="352" y="204" width="9" height="20" fill="#DA0813"/>
+<circle cx="328" cy="214" r="36" fill="none" stroke="#DA0813" stroke-width="5"/>
+<g fill="#2f8fe0" stroke="#fff" stroke-width="1.5">
+<path d="M318,236 c6,9 6,16 0,16 c-6,0 -6,-7 0,-16z"/><path d="M300,252 c6,9 6,16 0,16 c-6,0 -6,-7 0,-16z"/><path d="M286,240 c5,8 5,14 0,14 c-5,0 -5,-6 0,-14z"/>
+</g>
+<g font-size="24">
+<text x="318" y="140" fill="#1f1c1d" font-size="22">棟板金（金属のカバー）</text><line x1="318" y1="146" x2="300" y2="162" stroke="#1f1c1d" stroke-width="2"/>
+<text x="384" y="200" fill="#DA0813">釘が浮く</text>
+<text x="34" y="200" fill="#1f1c1d">貫板（木）が腐る</text><line x1="190" y1="206" x2="262" y2="246" stroke="#1f1c1d" stroke-width="2"/>
+<text x="40" y="350" fill="#1f1c1d">スレート</text>
+<text x="400" y="365" fill="#2f6fb0">防水紙</text>
+<text x="330" y="430" fill="#6b4f2a">屋根の下地（木）</text>
+</g></svg><figcaption>棟板金を切った図</figcaption></figure>
+<div class="t10-tx"><p class="t10-wh"><b>場所</b>屋根のてっぺんにかぶせた板金</p><dl><dt>症状</dt><dd>天井裏に<wbr>少しずつ<wbr>水が<wbr>回る。<wbr>強風で<wbr>飛ぶことも</dd><dt>なぜ</dt><dd>釘が<wbr>抜けて<wbr>板金が<wbr>浮き、<wbr>下の<wbr>木<wbr>（貫板）が<wbr>腐る</dd><dt>直し方</dt><dd>樹脂の<wbr>貫板に<wbr>替えて、<wbr>ビスで<wbr>留め直す</dd><dt>費用</dt><dd class="y">屋根を<wbr>見てからお見積り<wbr>（無料）</dd></dl><a class="t10-more" href="https://www.takisawaroof.com/amamori-ranking" target="_top">棟板金のくわしい説明を見る →</a></div></article><article class="t10-p" data-n="6">
+<h3><em>6<small>位</small></em><span>天窓のまわり</span></h3>
+<figure><img src="img/t10/s6.webp" alt="盛岡市の現場（築32年の天窓）：天窓" loading="lazy" decoding="async" style="object-position:45% 60%"><figcaption>盛岡市の現場（築32年の天窓）</figcaption></figure>
+<div class="t10-tx"><p class="t10-wh"><b>場所</b>屋根に付いた窓の、まわりの板金</p><dl><dt>症状</dt><dd>天窓のまわりの<wbr>天井や、<wbr>窓枠に<wbr>シミが<wbr>出る</dd><dt>なぜ</dt><dd>まわりの<wbr>ゴムや<wbr>コーキングが<wbr>傷む。<wbr>上側に<wbr>雪もたまりやすい</dd><dt>直し方</dt><dd>板金の<wbr>納め直し、<wbr>天窓の<wbr>交換、または<wbr>外して<wbr>塞ぐ</dd><dt>費用</dt><dd class="y">70,000円〜<wbr>（板金をかぶせる<wbr>場合・<wbr>税別）</dd></dl><a class="t10-more" href="https://www.takisawaroof.com/tenmadosyuuri" target="_top">天窓修理のページを見る →</a></div></article><article class="t10-p" data-n="7">
+<h3><em>7<small>位</small></em><span>煙突・<wbr>換気棟などの穴</span></h3>
+<figure><img src="img/t10/s7.webp" alt="仙台市の現場：煙突・換気棟" loading="lazy" decoding="async" style="object-position:50% 88%"><figcaption>仙台市の現場</figcaption></figure>
+<div class="t10-tx"><p class="t10-wh"><b>場所</b>煙突や金具が、屋根を突き抜ける所</p><dl><dt>症状</dt><dd>煙突や<wbr>金具の<wbr>近くの<wbr>天井に<wbr>シミ</dd><dt>なぜ</dt><dd>穴のまわりの<wbr>コーキングは、<wbr>年数がたつと<wbr>必ず<wbr>切れる</dd><dt>直し方</dt><dd>雪割り<wbr>板金を<wbr>付け、<wbr>立ち上がりを<wbr>高くする。<wbr>使わない<wbr>物は<wbr>外して<wbr>塞ぐ</dd><dt>費用</dt><dd class="y">屋根を<wbr>見てからお見積り<wbr>（無料）</dd></dl><a class="t10-more" href="https://www.takisawaroof.com/post/煙突廻りの納め-雪割り板金-オークリッジ屋根の場合-盛岡市" target="_top">煙突まわりの施工事例を見る →</a></div></article><article class="t10-p" data-n="8">
+<h3><em>8<small>位</small></em><span>屋根材の<wbr>割れ・<wbr>防水紙の<wbr>寿命</span></h3>
+<figure><img src="img/t10/s8.webp" alt="当社の現場：屋根の面" loading="lazy" decoding="async" style="object-position:30% 50%"><figcaption>当社の現場</figcaption></figure>
+<div class="t10-tx"><p class="t10-wh"><b>場所</b>屋根の広い面と、その下の防水紙</p><dl><dt>症状</dt><dd>あちこちから、<wbr>少しずつ<wbr>漏れる</dd><dt>なぜ</dt><dd>屋根材の<wbr>下の<wbr>防水紙は、<wbr>20⁠〜⁠30年ほどで<wbr>傷む</dd><dt>直し方</dt><dd>割れが<wbr>少しなら<wbr>差し替え。<wbr>寿命なら<wbr>カバー工法か<wbr>葺き替え</dd><dt>費用</dt><dd class="y">補修 30,000円〜<wbr>（税別）／<wbr>葺き替え 数十万円〜</dd></dl><a class="t10-more" href="https://www.takisawaroof.com/roofing" target="_top">葺き替えのページを見る →</a></div></article><article class="t10-p" data-n="9">
+<h3><em>9<small>位</small></em><span>軒先のすが漏れ</span></h3>
+<figure><img src="img/t10/s9.webp" alt="滝沢市の現場：軒先" loading="lazy" decoding="async" style="object-position:40% 12%"><figcaption>滝沢市の現場</figcaption></figure>
+<div class="t10-tx"><p class="t10-wh"><b>場所</b>屋根のいちばん下。つららが下がる所</p><dl><dt>症状</dt><dd>冬や<wbr>雪どけの<wbr>時期だけ、<wbr>軒天や<wbr>窓の<wbr>上から<wbr>漏れる</dd><dt>なぜ</dt><dd>軒先の<wbr>氷が<wbr>ダムになり、とけた<wbr>水が<wbr>屋根の<wbr>中へ<wbr>逆に<wbr>上がる</dd><dt>直し方</dt><dd>軒先の<wbr>納まりを<wbr>直し、<wbr>防水紙を<wbr>二重に。<wbr>断熱と<wbr>換気も<wbr>見直す</dd><dt>費用</dt><dd class="y">実例 13万円前後<wbr>（約20㎡の<wbr>重ね張り）</dd></dl><a class="t10-more" href="https://www.takisawaroof.com/amamori-shuri" target="_top">すが漏れの修理事例を見る →</a></div></article><article class="t10-p" data-n="10">
+<h3><em>10<small>位</small></em><span>屋根に<wbr>載った<wbr>ベランダの<wbr>脚</span></h3>
+<figure><img src="img/t10/s10.webp" alt="盛岡市の現場：ベランダの脚" loading="lazy" decoding="async" style="object-position:45% 50%"><figcaption>盛岡市の現場</figcaption></figure>
+<div class="t10-tx"><p class="t10-wh"><b>場所</b>脚が屋根に当たっている、根元の所</p><dl><dt>症状</dt><dd>ベランダの<wbr>下の<wbr>部屋の<wbr>天井に<wbr>シミ。<wbr>直しても<wbr>再発しやすい</dd><dt>なぜ</dt><dd>脚の<wbr>根元の<wbr>コーキングが<wbr>切れる。<wbr>雪や<wbr>落ち葉もたまる</dd><dt>直し方</dt><dd>脚のまわりを<wbr>葺き直し、<wbr>板金で<wbr>水が<wbr>流れる<wbr>形にする</dd><dt>費用</dt><dd class="y">屋根を<wbr>見てからお見積り<wbr>（無料）</dd></dl><a class="t10-more" href="https://www.takisawaroof.com/post/ベランダからの雨漏り-原因はこれだ-盛岡市のお客様です" target="_top">ベランダの雨漏り事例を見る →</a></div></article>
+     <button type="button" class="t10-nv t10-nv--p" aria-label="前の順位">‹</button><button type="button" class="t10-nv t10-nv--n" aria-label="次の順位">›</button></div>
+    <div class="t10-cta"><div class="t10-cta-t"><p class="t10-cta-h">ここが気になったら、写真を送るだけ</p>
+     <p class="t10-ask"><b>撮る物</b><span class="is-on" data-n="1">天井の角のシミと、外から見た屋根</span><span class="" data-n="2">傷んだ軒天と、三角の屋根の端</span><span class="" data-n="3">シミと、屋根がぶつかっている所</span><span class="" data-n="4">天井のシミと、その上の外の壁</span><span class="" data-n="5">屋根のてっぺんと、天井のシミ</span><span class="" data-n="6">部屋から見た天窓と、まわりのシミ</span><span class="" data-n="7">外から見た煙突と、近くの天井のシミ</span><span class="" data-n="8">シミのある所と、外から見た屋根</span><span class="" data-n="9">漏れている所と、軒先のつらら</span><span class="" data-n="10">下の部屋のシミと、ベランダの脚</span></p></div>
+     <a class="am-btn am-btn--line" href="https://lin.ee/pHT9DIb" target="_blank" rel="noopener">写真を送って見積り（LINE）</a>
+     <a class="am-btn am-btn--tel" href="tel:0196568345" target="_top">電話 019-656-8345</a>
+     <p class="t10-sm">調査・見積りは無料。どこか分からないときは、濡れている場所の写真だけでも大丈夫です。屋根には上がらないでください。</p></div>
+   </div>
+   <div class="t10-l"><h3 class="t10-lh">症状からさがす</h3><ol><li><button type="button" class="t10-row is-on" data-n="1" aria-pressed="true"><em class=top>1</em><span><b>横葺き屋根の隅棟</b><small>2階の<wbr>角の<wbr>部屋の<wbr>天井に<wbr>シミ</small></span></button></li><li><button type="button" class="t10-row" data-n="2" aria-pressed="false"><em class=top>2</em><span><b>横葺き屋根のケラバ</b><small>軒の<wbr>裏の<wbr>板が<wbr>ボロボロ</small></span></button></li><li><button type="button" class="t10-row" data-n="3" aria-pressed="false"><em class=top>3</em><span><b>谷</b><small>軒の<wbr>裏の<wbr>板が<wbr>傷む・<wbr>天井に<wbr>シミ</small></span></button></li><li><button type="button" class="t10-row" data-n="4" aria-pressed="false"><em>4</em><span><b>壁と屋根のつなぎ目</b><small>1階の<wbr>天井や、<wbr>2階の<wbr>窓の<wbr>下に<wbr>シミ</small></span></button></li><li><button type="button" class="t10-row" data-n="5" aria-pressed="false"><em>5</em><span><b>棟板金</b><small>天井裏に<wbr>少しずつ・<wbr>強風で<wbr>飛ぶ</small></span></button></li><li><button type="button" class="t10-row" data-n="6" aria-pressed="false"><em>6</em><span><b>天窓のまわり</b><small>天窓のまわりの<wbr>天井に<wbr>シミ</small></span></button></li><li><button type="button" class="t10-row" data-n="7" aria-pressed="false"><em>7</em><span><b>煙突・換気棟などの穴</b><small>煙突や<wbr>金具の<wbr>近くの<wbr>天井に<wbr>シミ</small></span></button></li><li><button type="button" class="t10-row" data-n="8" aria-pressed="false"><em>8</em><span><b>屋根材の割れ・寿命</b><small>あちこちから、<wbr>少しずつ<wbr>漏れる</small></span></button></li><li><button type="button" class="t10-row" data-n="9" aria-pressed="false"><em>9</em><span><b>軒先のすが漏れ</b><small>冬と、<wbr>雪どけの<wbr>時期だけ<wbr>漏れる</small></span></button></li><li><button type="button" class="t10-row" data-n="10" aria-pressed="false"><em>10</em><span><b>ベランダの脚の根元</b><small>ベランダの<wbr>下の<wbr>部屋の<wbr>天井に<wbr>シミ</small></span></button></li></ol></div>
+  </div>
+  <p class="t10-ft"><a href="https://www.takisawaroof.com/amamori-ranking" target="_top">10か所すべてを、写真と図でくわしく見る →</a><small>1〜3位は、当社が岩手の現場で多く直している場所。4〜10位は、現場の感覚に統計や全国の情報を重ねた順です。</small></p>
+ </div>
+<script>(function(){
+var R=document.getElementById('t10');if(!R)return;
+var W=window,Z={"1":[0.4,0.37,1.75],"2":[0.8,0.42,1.95],"3":[0.6,0.34,1.95],"4":[0.6,0.62,1.9],"5":[0.62,0.27,1.6],"6":[0.47,0.3,2.2],"7":[0.52,0.2,2.1],"8":[0.36,0.33,1.4],"9":[0.33,0.42,1.5],"10":[0.55,0.67,2.1]},map=R.querySelector('.t10-map'),cam=R.querySelector('.t10-cam'),fuyu=R.querySelector('.t10-fuyu'),cur=1,z=false,ok=false;
+var rd=W.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function all(s){return [].slice.call(R.querySelectorAll(s))}
+/* 枠の外（Wixのページ）を動かしてもらう */
+W.addEventListener('message',function(e){if(e.source===W.parent&&e.data&&e.data.tk==='gz-ok')ok=true});
+function say(m){if(W.parent===W)return;m.tk='gz-go';m.w=W.innerWidth;try{W.parent.postMessage(m,'*')}catch(e){}}
+function hi(){if(!ok)say({hi:1,y:0})}
+hi();W.addEventListener('load',function(){hi();setTimeout(hi,1500)});
+function go(t){say({y:Math.max(0,Math.round(t.getBoundingClientRect().top+W.pageYOffset-8)),s:!rd});if(!ok)t.scrollIntoView({behavior:rd?'auto':'smooth',block:'start'})}
+function snow(){if(fuyu.dataset.src){fuyu.src=fuyu.dataset.src;fuyu.removeAttribute('data-src')}}
+function shoot(){
+ var k=Z[cur],s=z?k[2]:1,f=function(c){return z?Math.min(0,Math.max(1-s,.5-c*s))*100:0};
+ cam.style.transform='translate('+f(k[0])+'%,'+f(k[1])+'%) scale('+s+')';
+ map.style.setProperty('--z',s);map.classList.toggle('is-z',z);
+ R.querySelector('.t10-zm').setAttribute('aria-pressed',z);
+ var tx=f(k[0])/100,ty=f(k[1])/100;   /* 画面の外・ボタンの下に来た番号は消す */
+ all('.t10-pin').forEach(function(p){var x=parseFloat(p.style.left)/100*s+tx,y=parseFloat(p.style.top)/100*s+ty;p.classList.toggle('is-off',z&&!p.classList.contains('is-on')&&(x<.05||x>.95||y<.06||y>.94||(x>.56&&y>.82)))});
+}
+function pick(n,zoom){
+ cur=(n+9)%10+1;z=zoom;
+ all('[data-n]').forEach(function(e){var on=+e.getAttribute('data-n')===cur;e.classList.toggle('is-on',on);if(e.tagName==='BUTTON')e.setAttribute('aria-pressed',on)});
+ if(cur===9)snow();map.classList.toggle('is-fuyu',cur===9);shoot();
+}
+R.addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ if(b.classList.contains('t10-zm')){z=!z;shoot();return}
+ if(b.classList.contains('t10-nv')){pick(cur+(b.classList.contains('t10-nv--n')?1:-1),true);return}
+ var n=+b.getAttribute('data-n');if(!n)return;
+ pick(n,true);if(b.classList.contains('t10-row')&&W.innerWidth<900)go(map);
+});
+/* 絵を横にはらうと、となりの順位へ */
+var x0,y0;map.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+map.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-x0;if(Math.abs(dx)>45&&Math.abs(dx)>1.6*Math.abs(t.clientY-y0))pick(cur+(dx<0?1:-1),true)},{passive:true});
+/* 冬の絵は、このセクションが近づいてから読む */
+if(W.IntersectionObserver)new IntersectionObserver(function(a,o){if(a[0].isIntersecting){o.disconnect();setTimeout(snow,2500)}}).observe(map);
+})();
+</script>
+</section>
