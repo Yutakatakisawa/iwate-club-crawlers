@@ -1,11 +1,31 @@
-<!-- 屋根リフォームのページ：枠の高さを、中のページの長さに合わせる（元: iwate-club-crawlers/takisawa/wix/roof-height.html） -->
+<!-- 屋根リフォームのページ：枠の高さを中のページの長さに合わせる。小ページ（?p=cover など）の行き来と「戻る」もここで受ける（元: iwate-club-crawlers/takisawa/wix/roof-height.html） -->
 <script>(function(w,d){
-if(w.__tkRoofH)return;w.__tkRoofH=1;var st;
+if(w.__tkRoofH)return;w.__tkRoofH=1;
+var O='https://takisawa-reform.vercel.app',V={cover:1,fukikae:1,kawarabo:1,colonial:1,oakridge:1,zairyo:1,nagare:1},st,src=null,cur=null,T0='',Y={},pend=null,until=0,tries=0;
+function on(){try{return /^\/サービス一覧\/roof\/?$/.test(decodeURIComponent(w.location.pathname))}catch(_){return false}}
+function q(){var m=/[?&]p=([a-z]+)/.exec(w.location.search);return m&&V[m[1]]?m[1]:''}
+function box(){return d.getElementById('comp-mqy3cpwc')}
+function say(m){try{src.postMessage(m,O)}catch(_){}}
+function mine(s){return [].some.call(d.querySelectorAll('iframe'),function(f){return f.contentWindow===s})}
+/* ?p= で開いたとき：先に読む枠（tkfast）を、はじめからその小ページにする */
+if(on()&&q()){var n=0,t=setInterval(function(){var f=d.querySelector('iframe.tkfast');if(f){clearInterval(t);if(q()&&f.src.indexOf(O+'/?')===0)f.src=O+'/'+q()+'.html'}else if(++n>400)clearInterval(t)},50)}
+function head(){for(var h=0,x=d.elementFromPoint(w.innerWidth/2,4);x&&x!==d.body;x=x.parentElement){var p=getComputedStyle(x).position;if((p==='fixed'||p==='sticky')&&x.getBoundingClientRect().height<200)h=x.getBoundingClientRect().bottom}return h}
+function place(){if(pend===null||Date.now()>until)return;var c=box();if(!c)return;
+if(pend==='top'){var y=Math.max(0,Math.round(c.getBoundingClientRect().top+w.pageYOffset-head()));if(w.pageYOffset>y)w.scrollTo(0,y);pend=null}
+else if(Math.abs(w.pageYOffset-pend)>2)w.scrollTo(0,pend)}
+['touchstart','wheel','keydown','mousedown'].forEach(function(k){w.addEventListener(k,function(){pend=null},{passive:true,capture:true})});
+w.addEventListener('popstate',function(){if(!on()||!src||cur===null)return;var p=q();if(p===cur)return;Y[cur]=Y[cur]||0;pend=Y[p]||0;until=Date.now()+4000;say({tk:'gz-goto',p:p})});
 w.addEventListener('message',function(e){
-var m=e.data;if(e.origin!=='https://takisawa-reform.vercel.app'||!m||m.tk!=='gz-h'||!(m.h>5000&&m.h<90000)||!(m.w>0))return;
-var c=d.getElementById('comp-mqy3cpwc');if(!c)return;
-var r=c.getBoundingClientRect();if(!r.width)return;
-var h=Math.ceil(m.h*r.width/m.w);if(Math.abs(h-r.height)<3)return;
+var m=e.data;if(e.origin!==O||!m||!on())return;
+if(m.tk==='gz-p'){if(!mine(e.source)||m.p&&!V[m.p])return;src=e.source;say({tk:'gz-p-ok'});
+ if(m.p!==q()&&tries<2){tries++;say({tk:'gz-goto',p:q()});return}
+ tries=0;cur=m.p;T0=T0||d.title;d.title=cur&&m.t?m.t:T0;if(m.h)pend=null;place();return}
+if(m.tk==='gz-nav'){if(e.source!==src||m.to&&!V[m.to])return;Y[cur]=w.pageYOffset;pend='top';until=Date.now()+6000;
+ var u=new URL(w.location.href);u.searchParams.delete('p');if(m.to)u.searchParams.set('p',m.to);u.hash='';w.history.pushState(w.history.state,'',u.href);say({tk:'gz-goto',p:m.to,h:m.h});return}
+if(m.tk!=='gz-h'||!(m.h>1500&&m.h<90000)||!(m.w>0))return;
+var c=box();if(!c)return;var r=c.getBoundingClientRect();if(!r.width)return;
+var h=Math.ceil(m.h*r.width/m.w);if(Math.abs(h-r.height)>=3){
 if(!st){st=d.createElement('style');d.head.appendChild(st)}
-st.textContent='#comp-mqy3cpwc{height:'+h+'px!important}';
+st.textContent='#comp-mqy3cpwc{height:'+h+'px!important}'}
+if(typeof pend==='number')place();
 })})(window,document);</script>
