@@ -1,0 +1,50 @@
+{
+ "cleanUrls": false,
+ "headers": [
+  {
+   "source": "/(f|c|p|a|video|f3|c3|p3|video3|video4|f4|c4|p4|c5|p5|video5|video6|video7|video8)/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    },
+    {
+     "key": "Access-Control-Allow-Origin",
+     "value": "*"
+    }
+   ]
+  },
+  {
+   "source": "/g/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/(.*)",
+   "headers": [
+    {
+     "key": "Content-Security-Policy",
+     "value": "frame-ancestors *"
+    },
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, indexifembedded"
+    }
+   ]
+  },
+  {
+   "source": "/",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=0, s-maxage=300, stale-while-revalidate=86400"
+    }
+   ]
+  }
+ ],
+ "outputDirectory": "public"
+}

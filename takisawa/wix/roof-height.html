@@ -1,0 +1,11 @@
+<!-- 屋根リフォームのページ：枠の高さを、中のページの長さに合わせる（元: iwate-club-crawlers/takisawa/wix/roof-height.html） -->
+<script>(function(w,d){
+if(w.__tkRoofH)return;w.__tkRoofH=1;var st;
+w.addEventListener('message',function(e){
+var m=e.data;if(e.origin!=='https://takisawa-reform.vercel.app'||!m||m.tk!=='gz-h'||!(m.h>5000&&m.h<90000)||!(m.w>0))return;
+var c=d.getElementById('comp-mqy3cpwc');if(!c)return;
+var r=c.getBoundingClientRect();if(!r.width)return;
+var h=Math.ceil(m.h*r.width/m.w);if(Math.abs(h-r.height)<3)return;
+if(!st){st=d.createElement('style');d.head.appendChild(st)}
+st.textContent='#comp-mqy3cpwc{height:'+h+'px!important}';
+})})(window,document);</script>

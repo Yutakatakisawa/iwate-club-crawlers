@@ -1,0 +1,42 @@
+{
+"index": {
+"from": "5e71c911ab1fb3544599f8d71e5cd3f6e48a3c95",
+"to": "9c241bcf3c6b5f49d0eed77d2d00fab5aadcac29",
+"ops": [
+[
+58505,
+0,
+"<link rel=\"stylesheet\" href=\"g/sg-c1e8c913b6.css\">\n"
+],
+[
+151983,
+0,
+"gallery\">施工ギャラリー</button><button data-go=\""
+],
+[
+157369,
+0,
+"\n<!-- ============ 施工ギャラリー（屋根の形に並ぶ写真） ============ -->\n<section class=\"sg\" id=\"gallery\" data-sg data-first=\"33\" aria-label=\"施工ギャラリー\">\n <div class=\"sg-in\">\n  <div class=\"sg-hd\">\n   <div><h2 class=\"sg-t\">屋根いちめんの、<br class=\"sg-sp\"><em>施工ギャラリー</em>。</h2>\n   <p class=\"sg-ld\">葺き替えとカバー工法の現場で撮った写真を、屋根の形に並べました。写真を押すと大きくなり、施工前とくらべられます。</p></div>\n   <p class=\"sg-n\" data-sg-n></p>\n  </div>\n  <div class=\"sg-fl\" data-sg-f></div>\n  <div class=\"sg-st\" data-sg-s>\n   <div class=\"sg-ph\" data-sg-p></div>\n   <div class=\"sg-tb\" data-sg-b></div>\n   <div class=\"sg-if\" data-sg-i aria-live=\"polite\"></div>\n  </div>\n </div>\n <div class=\"sg-rf\" data-sg-r></div>\n <div class=\"sg-in\"><p class=\"sg-nt\">写真はすべて、瀧澤屋根工業が工事した屋根です。金額は、その現場の実例か目安です。屋根の広さや傷み方で変わります。</p></div>\n</section>\n\n\n\n"
+],
+[
+218374,
+0,
+"var hT=0,h0=0;function tell(H,h){if(W.parent===W)return false;try{W.parent.postMessage({tk:\"gz-h\",h:Math.ceil(H)+4,w:W.innerWidth},\"*\")}catch(_){}if(H<=h-2)return true;if(!h0)h0=Date.now();var n=4000-(Date.now()-h0);if(n<=0)return false;clearTimeout(hT);hT=setTimeout(fit,n+50);return true}\n"
+],
+[
+218903,
+0,
+"!i&&tell(H,h))break;if("
+],
+[
+257313,
+0,
+"<script src=\"g/sg-b2b6175988.js\" defer></script>\n"
+]
+]
+},
+"files": {
+"g/sg-b2b6175988.js": "b2b617598838e3f8a7393e20c0b9bc09948c4d43",
+"g/sg-c1e8c913b6.css": "c1e8c913b686437199a36b7124cbef444c9a0228"
+}
+}
