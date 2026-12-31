@@ -1,29 +1,17 @@
 {
-"index": {
-"from": "0fee1018e1592222ad1fb928c9d46e47fde52de6",
-"to": "34ec304a6e866f1397d101c7bca9baee12b6fd50",
+"from": "34ec304a6e866f1397d101c7bca9baee12b6fd50",
+"patch": {
+"index.html": {
+"from": "34ec304a6e866f1397d101c7bca9baee12b6fd50",
+"to": "705cfc48bb106f42668c866896cd18e90f1ed16c",
 "ops": [
 [
-30212,
+30485,
 0,
-"<link rel=\"stylesheet\" href=\"g/sg-92d33068b2.css\">\n<style>.sg{scroll-margin-top:40px}.sg .sg-st{scroll-margin-top:60px}.localnav .ln{margin-left:auto;margin-right:16px;color:#f5f5f7;text-decoration:none;font-size:13px;font-weight:600;padding:12px 0}</style>\n"
-],
-[
-30344,
-0,
-"ln\" href=\"#gallery\">施工写真</a><a class=\""
-],
-[
-36309,
-0,
-"\n<!-- ============ カバー工法の施工ギャラリー ============ -->\n<section class=\"sg\" id=\"gallery\" data-sg data-first=\"47\" data-only=\"c\" aria-label=\"施工ギャラリー\">\n <div class=\"sg-in\">\n  <div class=\"sg-hd\">\n   <div><h2 class=\"sg-t\">カバー工法の、<br class=\"sg-sp\"><em>施工ギャラリー</em>。</h2>\n   <p class=\"sg-ld\">はがさずに重ねた屋根の写真を、屋根の形に並べました。タフロン30のほか、立平葺きや横葺きの現場もあります。写真を押すと大きくなり、施工前とくらべられます。</p></div>\n   <p class=\"sg-n\" data-sg-n></p>\n  </div>\n  <div class=\"sg-fl\" data-sg-f></div>\n  <div class=\"sg-st\" data-sg-s>\n   <div class=\"sg-ph\" data-sg-p></div>\n   <div class=\"sg-tb\" data-sg-b></div>\n   <div class=\"sg-if\" data-sg-i aria-live=\"polite\"></div>\n  </div>\n </div>\n <div class=\"sg-rf\" data-sg-r></div>\n <div class=\"sg-in\"><p class=\"sg-nt\">写真はすべて、瀧澤屋根工業が工事した屋根です。金額は、その現場の実例か目安です。屋根の広さや傷み方で変わります。</p></div>\n</section>\n\n"
-],
-[
-73462,
-0,
-"<script src=\"g/sg-b2b6175988.js\" defer></script>\n"
+"<style>.pn{background:#fff;border-bottom:1px solid #e4e7ee;position:relative;z-index:3}.pn .wrap{display:flex;gap:30px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pn .wrap::-webkit-scrollbar{display:none}.pn a{flex:none;font-size:14px;font-weight:700;color:#5c6571;line-height:1;padding:20px 0 18px;border-bottom:3px solid transparent;white-space:nowrap}.pn a:first-child{color:#141414}.pn a:hover{color:#141414}.pn a[aria-current]{color:#141414;border-color:#DA0813}.pn .wrap{width:1080px;margin:0 auto;box-sizing:border-box}.pn a{text-decoration:none}@media (max-width:999px){.pn .wrap{gap:22px;width:auto;margin:0;padding:0 16px}.pn a{font-size:13px;padding:16px 0 13px}}.localnav{position:sticky!important;top:0!important;margin-bottom:-48px}@media (max-width:480px){.localnav{margin-bottom:-39.4px}}</style>\n<nav class=\"pn\" aria-label=\"屋根リフォームのページ\"><div class=\"wrap\"><a href=\"https://www.takisawaroof.com/サービス一覧/roof\" target=\"_top\">屋根リフォーム</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=cover\" target=\"_top\">カバー工法</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=fukikae\" target=\"_top\">葺き替え</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=kawarabo\" target=\"_top\">瓦棒葺き</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=colonial\" target=\"_top\">コロニアル</a><a href=\"https://www.takisawaroof.com/covertahuron30\" target=\"_top\" aria-current=\"page\">タフロン30</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=oakridge\" target=\"_top\">オークリッジ</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=zairyo\" target=\"_top\">屋根材と料金</a><a href=\"https://www.takisawaroof.com/サービス一覧/roof?p=nagare\" target=\"_top\">流れ・保証・お支払い</a></div></nav>\n<script>(function(){var c=document.querySelector('.pn [aria-current]'),b=c.parentNode;b.scrollLeft=Math.max(0,c.offsetLeft-b.offsetLeft-40)})()</script>\n"
 ]
 ]
+}
 },
 "files": {
 "g/sg-92d33068b2.css": "92d33068b2d1f7436c21825d953faa5f3c510214",
