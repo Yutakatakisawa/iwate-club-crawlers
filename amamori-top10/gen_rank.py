@@ -18,7 +18,7 @@ for n in range(1, 11):
     for p in J[k].get('polys', []): o += f'<polygon points="{P(p)}" fill="#ff1f2c" fill-opacity=".42" stroke="#DA0813" stroke-width="6" stroke-linejoin="round"/>'
     for l in L[k]: o += line(P(l), 19, 8)
     if n == 10:
-        for x, y in J[k]['rings']: o += f'<ellipse cx="{X(x):.1f}" cy="{Y(y)+3:.1f}" rx="17" ry="12" fill="#ff2a35" fill-opacity=".4" stroke="#DA0813" stroke-width="5"/>'
+        for x, y in J[k]['rings']: o += f'<ellipse cx="{X(x):.1f}" cy="{Y(y)-3:.1f}" rx="19" ry="13.5" fill="#ff2a35" fill-opacity=".18" stroke="#DA0813" stroke-width="5"/>'
     hl += f'<g class="ar-hl{" on" if n == 1 else ""}" data-n="{n}">{o}</g>'
 pin = ''
 for n in range(1, 11):
@@ -30,14 +30,15 @@ mini = []
 for n in range(1, 11):
     Z = json.load(open(f'{D}/3d/s{n}.json'))[str(n)]; l = Z.get('lines', []); W, H = 1200, 974; o = ''
     if n == 1: l[2][1] = lerp(l[2][0], l[2][1], .7)
-    if n == 4: l = [l[0][1:]]
+    if n == 4: l = [[lerp(l[0][1], l[0][2], .17), l[0][2]]]
     if n == 5: l[0][1] = lerp(l[0][0], l[0][1], .72)
     if n == 9: l = l[:1]
+    if n == 10: l = []
     q = lambda l: ' '.join(f'{x*W:.0f},{y*H:.0f}' for x, y in l)
     for p in Z.get('polys', []): o += f'<polygon points="{q(p)}" fill="#ff1f2c" fill-opacity=".36" stroke="#DA0813" stroke-width="8" stroke-linejoin="round"/>'
     for i in l: o += line(q(i), 34, 14)
     if n == 10:
-        for x, y in Z['rings']: o += f'<ellipse cx="{x*W:.0f}" cy="{y*H+3:.0f}" rx="42" ry="27" fill="#ff2a35" fill-opacity=".35" stroke="#DA0813" stroke-width="8"/>'
+        for x, y in Z['rings']: o += f'<ellipse cx="{x*W:.0f}" cy="{y*H-14:.0f}" rx="84" ry="50" fill="#ff2a35" fill-opacity=".15" stroke="#DA0813" stroke-width="8"/>'
     mini.append(f'<svg viewBox="-224.1 -443.1 646.1 524.2" aria-hidden="true"></svg><svg class="tk3" role="img" aria-label="家の絵。{NAMES[n]}の場所を赤で示しています" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice"><image data-src="img/t10/z{n}.webp" width="{W}" height="{H}"/>{o}</svg>')
 css = '/* 家の絵を3Dに */.ar-loc .hs,.ar-mc-hs{position:relative;overflow:hidden;background:#cfd6d2}.hs svg.tk3,.ar-mc-hs svg.tk3{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none}.ar-map .ar-hl image{pointer-events:none}'
 js = """(function(){var D=document;function on(i){if(i.dataset.src){i.setAttribute('href',i.dataset.src);i.removeAttribute('data-src')}}

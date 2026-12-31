@@ -101,7 +101,7 @@ def tex_mat(name, d, scale, bump=.5, tint=None, rough=None, proj='OBJECT', mix=N
 
 ROOF = roof_mat('roof', '#4B4F55'); ROOF2 = roof_mat('roofcap', '#40444A'); VAL = roof_mat('valley', '#62676D')
 WALL = siding_mat('wall', '#E9E3D6'); WALL2 = siding_mat('wall2', '#D9CDBB'); TRIM = mat('trim', '#F1EFEA', .5)
-SOF = mat('soffit', '#EDEAE2', .7); BRZ = mat('bronze', '#2E2B29', .38, .5); ALU = mat('alu', '#A9A7A2', .35, .8); GUT = mat('gutter', '#34312F', .4)
+SOF = mat('soffit', '#EDEAE2', .7); BRZ = mat('bronze', '#2E2B29', .38, .5); ALB = mat('alubronze', '#5A544C', .36, .55); ALU = mat('alu', '#A9A7A2', .35, .8); GUT = mat('gutter', '#34312F', .4)
 FELT = mat('felt', '#1C1E20', .9); DECK = mat('deck', '#9A8B78', .65, 0, noise_bump(30, .2)); CONC = tex_mat('conc', 'Concrete034', .35, .3, (.5, 1, .92))
 BRICK = tex_mat('brick', 'Bricks059', 1.0, .9); DRIVE = tex_mat('drive', 'Concrete034', .22, .4, (.5, .9, .8), mix=.5)
 GRAV = tex_mat('gravel', 'Gravel022', .7, .9, (.5, .6, 1.1)); LAWN = tex_mat('lawn', 'Grass004', .42, 1, (.49, .82, .85), .95, mix=.18)
@@ -228,7 +228,7 @@ class Slope:
 OH = .6; W, D = 10.0, 7.5; ZE = 5.86; PT = .46                       # 軒の出・間口・奥行・軒高・勾配
 X0, X1, Y0, Y1 = -OH, W+OH, -OH, D+OH; HR = (Y1-Y0)/2; RY = (Y0+Y1)/2; RX0, RX1 = X0+HR, X1-HR; RZ = ZE+PT*HR
 GX0, GX1 = 5.2, 8.8; GE0, GE1 = 4.7, 9.3; GC = 7.0; GF = -3.0; GR = GF-.45; GZ = ZE+PT*(GC-GE0); GY = Y0+(GC-GE0)   # 前に出た切妻
-LX0, LX1 = -.25, GX0; LY = -2.85; LPT = .29; LZ = 2.28; LT = LZ+LPT*(0-LY)                                      # 下屋
+LX0, LX1 = -.25, GX0; LY = -2.85; LPT = .25; LZ = 2.42; LT = LZ+LPT*(0-LY)                                      # 下屋
 
 def house():
     box('found', (.03, .03, 0), (W-.03, D-.03, .42), CONC); box('found2', (GX0+.03, GF+.03, 0), (GX1-.03, .1, .42), CONC); box('found3', (.23, -2.17, 0), (GX0, .1, .42), CONC)
@@ -322,19 +322,36 @@ def house():
     for a, b in (((cx-r-.005, cy-r-.005), (cx+r+.005, cy-r-.005)), ((cx-r-.005, cy+r+.005), (cx-r-.005, cy-r-.005)), ((cx+r+.005, cy-r-.005), (cx+r+.005, cy+r+.005))):
         A3 = fr.at(*a, .0); B3 = fr.at(*b, .0); o = (Vector((cx, cy, 0))-Vector(((a[0]+b[0])/2, (a[1]+b[1])/2, 0))).normalized()
         mesh('entfl', [A3-o*.13+fr.n*.022, B3-o*.13+fr.n*.022, B3+Vector((0, 0, .03)), A3+Vector((0, 0, .03)), B3+Vector((0, 0, .17)), A3+Vector((0, 0, .17))], [(0, 1, 2, 3), (3, 2, 4, 5)], VAL)
-    # ベランダ
-    bx0, bx1, by0, by1, bz = 1.0, 4.1, -1.62, -.04, 3.42; zr = lambda y: lo.at(2, y).z
-    for x in (bx0+.05, (bx0+bx1)/2, bx1-.05):
-        for y in (by0+.05, by1-.28):
-            box('leg', (x-.035, y-.035, zr(y)), (x+.035, y+.035, bz), BRZ, .004); box('legbase', (x-.09, y-.09, zr(y)-.01), (x+.09, y+.09, zr(y)+.035), ALU, .006)
-    box('bf', (bx0, by0, bz-.02), (bx1, by1, bz+.13), BRZ, .006)
-    y = by0+.03
-    while y < by1-.1: box('dk', (bx0+.03, y, bz+.125), (bx1-.03, y+.115, bz+.15), DECK, .004); y += .124
-    zt = bz+1.2
-    for a, b in (((bx0+.03, by1), (bx0+.03, by0+.03)), ((bx0+.03, by0+.03), (bx1-.03, by0+.03)), ((bx1-.03, by0+.03), (bx1-.03, by1))):
-        A3 = Vector((*a, 0)); B3 = Vector((*b, 0)); beam('rail', A3+Vector((0, 0, zt)), B3+Vector((0, 0, zt)), .065, .045, BRZ, bv=.008); beam('rail2', A3+Vector((0, 0, bz+.2)), B3+Vector((0, 0, bz+.2)), .035, .03, BRZ); n = int((B3-A3).length/.115)
-        for i in range(n+1): p = A3+(B3-A3)*(i/n); beam('bal', p+Vector((0, 0, bz+.2)), p+Vector((0, 0, zt)), .02, .012, BRZ, up=(B3-A3).normalized())
-    for x, y in ((bx0+.03, by0+.03), (bx1-.03, by0+.03), (bx0+.03, by1-.03), (bx1-.03, by1-.03)): box('post', (x-.03, y-.03, bz), (x+.03, y+.03, zt+.03), BRZ, .004)
+    # ベランダ（盛岡の現場のつくり：白い袖壁＋ブロンズのアルミ縦格子＋太い桁＋屋根に載る短い脚）
+    bx0, bx1, by0, by1, bz = .78, 4.74, -1.3, 0, 3.32; zr = lambda y: lo.at(2, y).z; wt = .13; zt = bz+1.1   # bz=床の高さ zt=手すりの天端
+    for x in (bx0, bx1-wt):       # 袖壁（下は屋根の勾配なり）・笠木・根元の立上げ板金
+        pr = [(by0-.03, zr(by0-.03)-.02), (by1, zr(by1)-.02), (by1, zt+.06), (by0-.03, zt+.06)]
+        mesh('sode', [(xx, y, z) for xx in (x, x+wt) for y, z in pr], [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], WALL)
+        box('kasagi', (x-.025, by0-.06, zt+.055), (x+wt+.025, by1, zt+.095), ALB, .008)
+        ya, yb = by0-.045, by0-.15; U = lambda xx, y, h: (xx, y, zr(y)+h)
+        for sx, xx in ((-1, x), (1, x+wt)):   # 横の板金（前の角は斜めに合わせる）
+            mesh('sodefl', [U(xx+sx*.12, yb, .034), U(xx+sx*.12, by1, .034), U(xx+sx*.014, by1, .046), U(xx+sx*.014, ya, .046), U(xx+sx*.014, by1, .15), U(xx+sx*.014, ya, .15)], [(0, 1, 2, 3), (3, 2, 4, 5)], ROOF2)
+            mesh('sodefl', [U(xx+sx*.12, yb, .034), U(xx+sx*.12, by1, .034), U(xx+sx*.12, by1, 0), U(xx+sx*.12, yb, 0)], [(0, 1, 2, 3)], ROOF2)
+        xa, xb = x-.12, x+wt+.12; xc, xd = x-.014, x+wt+.014
+        mesh('sodefl', [U(xa, yb, .034), U(xb, yb, .034), U(xd, ya, .046), U(xc, ya, .046), U(xd, ya, .15), U(xc, ya, .15), U(xa, yb, 0), U(xb, yb, 0)], [(0, 1, 2, 3), (3, 2, 4, 5), (6, 7, 1, 0)], ROOF2)
+    ix0, ix1 = bx0+wt, bx1-wt
+    box('keta', (ix0, by0, bz-.17), (ix1, by0+.055, bz-.01), ALB, .006); box('keta2', (ix0, by1-.12, bz-.13), (ix1, by1-.07, bz-.03), ALB)      # 桁（前・壁ぎわ）
+    n = 9
+    for i in range(n): x = ix0+.06+(ix1-ix0-.12)*i/(n-1); box('neda', (x-.02, by0+.05, bz-.1), (x+.02, by1-.07, bz-.03), ALB)                    # 根太
+    y = by0+.075
+    while y < by1-.09: box('yuka', (ix0+.006, y, bz-.028), (ix1-.006, y+.108, bz), DECK, .005); y += .1165                                      # 床板（家と平行）
+    legs = [ix0+(ix1-ix0)*t for t in (.14, .5, .86)]
+    for x in legs:                # 脚2本を1枚の台に載せる
+        for d in (-.13, .13): box('ashi', (x+d-.022, by0+.004, zr(by0)), (x+d+.022, by0+.05, bz-.16), ALB, .003)
+        a, b = by0-.06, by0+.115; mesh('dai', [(xx, y, zr(y)+h) for h in (.004, .034) for xx, y in ((x-.23, a), (x+.23, a), (x+.23, b), (x-.23, b))], [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], ALU)
+    # 手すり：笠木・下桟・縦格子・支柱
+    yr = by0+.028; beam('tesuri', (ix0, yr, zt-.045), (ix1, yr, zt-.045), .075, .045, ALB, bv=.01); beam('shitazan', (ix0, yr, bz+.085), (ix1, yr, bz+.085), .036, .036, ALB, bv=.003); beam('uwazan', (ix0, yr, zt-.13), (ix1, yr, zt-.13), .03, .03, ALB, bv=.003)
+    ps = [ix0+.028, ix0+(ix1-ix0)/3, ix0+(ix1-ix0)*2/3, ix1-.028]
+    for x in ps: box('shichu', (x-.027, yr-.03, bz-.17), (x+.027, yr+.03, zt-.03), ALB, .004)
+    for a, b in zip(ps, ps[1:]):
+        m = round((b-a)/.112)
+        for i in range(1, m): x = a+(b-a)*i/m; box('koushi', (x-.011, yr-.013, bz+.1), (x+.011, yr+.013, zt-.12), ALB)
+        x = (a+b)/2; box('tsuka', (x-.018, yr-.014, bz-.02), (x+.018, yr+.014, bz+.09), ALB)
     # 窓
     def win(face, c, z0, w, h, div=2, cur=True):
         """face: 'f'=正面(-Y) 'l'=左(-X) 'r'=右(+X)。c=(横位置, 面の位置)"""
@@ -349,16 +366,16 @@ def house():
         for a0, a1, b0, b1 in ((-w/2-t, w/2+t, z0-t, z0), (-w/2-t, w/2+t, z0+h, z0+h+t), (-w/2-t, -w/2, z0, z0+h), (w/2, w/2+t, z0, z0+h)): bx('wfr', a0, 0, b0, a1, .085, b1, BRZ)
         for i in range(1, div): a = -w/2+w*i/div; bx('wmid', a-.025, .02, z0, a+.025, .07, z0+h, BRZ)
         bx('wsill', -w/2-t-.02, 0, z0-t-.02, w/2+t+.02, .11, z0-t+.005, BRZ)
-    win('f', (2.55, 0), 3.62, 1.7, 1.75); win('f', (1.6, -2.2), .95, 1.65, 1.0); win('f', (3.9, -2.2), 1.05, 1.1, .85)
+    win('f', (1.72, 0), 3.42, 1.4, 1.98); win('f', (3.8, 0), 3.42, 1.4, 1.98); win('f', (1.6, -2.2), .95, 1.65, 1.0); win('f', (3.9, -2.2), 1.05, 1.1, .85)
     win('f', (7.0, GF), 3.75, 1.65, 1.25); win('f', (7.75, GF), 1.0, 1.35, 1.15); win('l', (1.55, 0), 3.85, 1.25, 1.1); win('l', (5.4, 0), 3.85, 1.65, 1.1); win('l', (2.6, 0), 1.1, 1.65, 1.15); win('l', (5.9, 0), 1.45, .75, .8, 1, False)
-    win('l', (-1.45, GX0), 4.15, .7, .8, 1); win('f', (9.45, 0), 3.95, .6, .9, 1)
+    win('l', (-2.2, GX0), 4.15, .7, .85, 1); win('f', (9.45, 0), 3.95, .6, .9, 1)
     # 玄関
     box('door', (5.72, GF-.05, .46), (6.62, GF+.02, 2.62), DOOR, .006); box('doorfr', (5.66, GF-.035, .44), (6.68, GF+.02, 2.68), BRZ, .004); box('doorgl', (5.9, GF-.058, .8), (6.0, GF-.045, 2.3), GLASS); cyl('knob', (6.5, GF-.1, 1.2), (6.5, GF-.1, 1.75), .013, ALU, 10)
     box('porch', (5.45, GF-1.15, 0), (6.95, GF, .3), CONC, .012); box('porch2', (5.45, GF-1.5, 0), (6.95, GF-1.1, .15), CONC, .012); box('hisashi', (5.5, GF-.85, 2.86), (6.85, GF, 2.95), BRZ, .008)
     # 換気口・室外機・メーター
     for (y, z) in ((3.95, 5.2), (6.7, 5.2), (4.4, 2.55)): cyl('kanki_w', (-.06, y, z), (0, y, z), .075, ALU, 18)
     box('ac', (-.75, 3.95, .1), (-.42, 4.75, .72), TRIM, .02); cyl('acfan', (-.765, 4.28, .42), (-.745, 4.28, .42), .21, BRZ, 28)
-    return dict(fr=fr, fr2=fr2, lf=lf, rt=rt, wl=wl, wr=wr, lo=lo, sky=(su, sv, w2, h2), ent=(cx, cy, r, zc), ver=(bx0, bx1, by0, by1, bz))
+    return dict(fr=fr, fr2=fr2, lf=lf, rt=rt, wl=wl, wr=wr, lo=lo, sky=(su, sv, w2, h2), ent=(cx, cy, r, zc), ver=(bx0, bx1, by0, by1, bz), legs=legs)
 
 R = house()
 
@@ -459,9 +476,11 @@ def snow():
             if all(k in ix for k in q): F.append(tuple(ix[k] for k in q))
         o = mesh(nm, V, F, SNOW, True); m = o.modifiers.new('s', 'SMOOTH'); m.factor = .5; m.iterations = 3; k = o.modifiers.new('k', 'SOLIDIFY'); k.thickness = .09; k.offset = -1
     main = lambda x, y: ZE+PT*min(x-X0, X1-x, y-Y0, Y1-y); wing = lambda x, y: ZE+PT*min(x-GE0, GE1-x)
-    def zr(x, y): return max(main(x, y) if y > Y0-.1 else -9, wing(x, y) if GE0-.1 < x < GE1+.1 and y < GY+.3 else -9)
+    def zr(x, y): return max(main(x, y) if y > Y0-.16 else -9, wing(x, y) if GE0-.16 < x < GE1+.16 and y < GY+.3 else -9)
     o = .13; field([(X0-o, Y0-o), (GE0-o, Y0-o), (GE0-o, GR-o), (GE1+o, GR-o), (GE1+o, Y0-o), (X1+o, Y0-o), (X1+o, Y1+o), (X0-o, Y1+o)], zr, .34, .055, 'snow_up')
     field([(LX0-o, LY-o), (LX1, LY-o), (LX1, .03), (LX0-o, .03)], lambda x, y: LZ+LPT*(y-LY), .3, .055, 'snow_lo')
+    bx0, bx1, by0, by1, bz = R['ver']; field([(bx0+.13, by0+.07), (bx1-.13, by0+.07), (bx1-.13, by1-.01), (bx0+.13, by1-.01)], lambda x, y: bz-.02, .16, .04, 'snow_ver')
+    for a, b in (((bx0-.02, by0-.05), (bx0+.15, by1)), ((bx1-.15, by0-.05), (bx1+.02, by1)), ((bx0+.15, by0-.005), (bx1-.15, by0+.06))): z = bz+(1.19 if a[1] < by0-.02 else 1.095); box('snow_kasagi', (*a, z), (*b, z+.1), SNOW, .035)
     def ice(p, q, z, step=.13):
         p = Vector((*p, z)); q = Vector((*q, z)); l = (q-p).length; t = .05
         while t < l:
@@ -500,7 +519,7 @@ SHOTS = {  # 名前: (カメラ位置, 見る点, レンズmm)
     'main': ((-12.2, -18.4, 16.2), (4.45, .75, 4.02), 59),
     's1': ((-4.6, -6.8, 9.6), (1.3, 1.3, 6.7), 50), 's2': ((1.6, -10.4, 8.8), (6.2, -3.3, 6.05), 55), 's3': ((1.2, -5.0, 10.2), (5.75, .55, 6.35), 50),
     's4': ((2.3, -6.7, 6.3), (4.55, -.95, 3.05), 42), 's5': ((1.9, -7.4, 10.0), (6.9, -.6, 6.95), 46), 's6': ((.6, -3.2, 9.6), (3.35, 1.8, 6.9), 60),
-    's7': ((2.6, -2.2, 10.9), (5.75, 2.75, 8.1), 55), 's8': ((-1.6, -4.4, 9.4), (3.2, 1.0, 6.6), 55), 's9': ((-5.4, -5.6, 4.6), (.6, -.4, 5.5), 42), 's10': ((-.9, -5.4, 5.0), (2.2, -1.5, 2.95), 50)}
+    's7': ((2.6, -2.2, 10.9), (5.75, 2.75, 8.1), 55), 's8': ((-1.6, -4.4, 9.4), (3.2, 1.0, 6.6), 55), 's9': ((-5.4, -5.6, 4.6), (.6, -.4, 5.5), 42), 's10': ((-.5, -5.0, 4.55), (2.45, -1.15, 3.2), 46)}
 def cam(n):
     p, t, l = SHOTS[n]; c = bpy.data.cameras.new(n); c.lens = l; o = bpy.data.objects.new(n, c); COL.objects.link(o); o.location = p; o.rotation_euler = (Vector(t)-Vector(p)).to_track_quat('-Z', 'Y').to_euler(); return o
 C = cam(A.shot); S.camera = C
@@ -532,7 +551,7 @@ spots = {
  7: dict(lines=[[tuple(fr.at(cx-r, cy+r, .05)), tuple(fr.at(cx-r, cy-r, .05)), tuple(fr.at(cx+r, cy-r, .05))], [(3.95, RY-.17, RZ+.02), (5.0, RY-.17, RZ+.02)]]),
  8: dict(polys=[[tuple(fr.P(u, v, .02)) for u, v in fr.poly], [tuple(lf.P(u, v, .02)) for u, v in lf.poly]]),
  9: dict(lines=[[(X0, Y1, ZE), (X0, Y0, ZE), (GE0, Y0, ZE), (GE0, GR, ZE)], [(LX0, LY, LZ), (LX1, LY, LZ)]]),
- 10: dict(rings=[(x, y, lo.at(2, y).z+.05) for x in (bx0+.05, (bx0+bx1)/2, bx1-.05) for y in (by0+.05,)], lines=[[(x, y, lo.at(2, y).z), (x, y, bz)] for x in (bx0+.05, (bx0+bx1)/2, bx1-.05) for y in (by0+.05,)])}
+ 10: dict(rings=[(x, by0, lo.at(2, by0).z+.03) for x in R['legs']], lines=[[(x+d, by0, lo.at(2, by0).z+.03), (x+d, by0, bz-.17)] for x in R['legs'] for d in (-.13, .13)])}
 out = {k: {t: ([[pj(p) for p in l] for l in v] if t != 'rings' else [pj(p) for p in v]) for t, v in d.items()} for k, d in spots.items()}
 os.makedirs(A.out, exist_ok=True); nm = A.name or A.shot
 json.dump(out, open(f'{A.out}/{nm}.json', 'w'))

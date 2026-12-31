@@ -15,7 +15,7 @@
 .t10-hl .b{stroke:#fff;stroke-width:calc(var(--w)*1.75/var(--z))}
 .t10-hl .c{stroke:var(--r);stroke-width:calc(var(--w)/var(--z))}
 .t10-hl .f{fill:#ff1f2c;fill-opacity:.4;stroke:var(--r);stroke-width:calc(var(--w)*.8/var(--z))}
-.t10-hl .r{fill:#ff2a35;fill-opacity:.35;stroke:var(--r);stroke-width:calc(var(--w)*.8/var(--z))}
+.t10-hl .r{fill:#ff2a35;fill-opacity:.15;stroke:var(--r);stroke-width:calc(var(--w)*.8/var(--z))}
 .t10-map{--w:9}
 .t10-hl .a,.t10-hl .b,.t10-hl .c{stroke-dasharray:100 100}
 .t10-hl.is-on .a,.t10-hl.is-on .b,.t10-hl.is-on .c{animation:t10d .9s .25s cubic-bezier(.4,0,.2,1) both}
