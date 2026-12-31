@@ -21,7 +21,7 @@ BASE={o:o.location.copy() for o in NEW['eave']+NEW['trim']+[oRidge]+capF+coreF+B
 Z0=(Z_PLY,Z_SH,Z_NEW)
 def recol(m):
     for o in NOBJ: o.data.materials.clear(); o.data.materials.append(m)
-MODE=None
+MODE=None; ALTB=None   # ALTB: 奥の屋根だけ、新旧を入れ替えて描く（あとで順に葺き変わるよう重ねる）
 def setmode(k):
     global MODE,Z_PLY,Z_SH,Z_NEW
     if k==MODE: return
@@ -34,7 +34,7 @@ def hstage(k,f):
     setmode(k); d=CAPH if k=='f' else 0
     if k=='c': ply,sh,pan,tr,sn=ph(f,9,47),ph(f,45,73),ph(f,73,112),ph(f,110,120),ph(f,112,128); kaku=ph(f,6,24)
     else: ply,sh,pan,tr,sn=ph(f,58,90),ph(f,88,110),ph(f,110,142),ph(f,140,149),ph(f,141,153); kaku=0
-    stage(ridge_=True,kaku=kaku,ply=ply,sheet=sh,eave=pan>0,pan=pan,trim=tr>0,snow=sn,backnew=tr>0)
+    stage(ridge_=True,kaku=kaku,ply=ply,sheet=sh,eave=pan>0,pan=pan,trim=tr>0,snow=sn,backnew=(tr>0) if ALTB is None else ALTB)
     vis(oF[2],False)
     # 古い棟
     t=ph(f,2,16); oRidge.location=BASE[oRidge]+Vector((0,0,7*t*t)); vis(oRidge,t<1)
@@ -72,3 +72,10 @@ elif _A and _A[0]=='film':
         p=f'{W_}hf/{_A[1]}_{f:03d}.png'
         if os.path.exists(p) and os.path.getsize(p)>1000: continue
         t0=time.time(); hpose(_A[1],f); r.filepath=f'{W_}hf/_t{_A[1]}.png'; bpy.ops.render.render(write_still=True); os.replace(r.filepath,p); print(_A[1],f,round(time.time()-t0,1),flush=True)
+elif _A and _A[0]=='alt':
+    r.resolution_x,r.resolution_y=1440,810; T0=dict(c=111,f=141)
+    for k,a,b in (('c',98,117),('f',128,147)):
+        for f in range(a,b):
+            p=f'{W_}hf/alt_{k}_{f:03d}.png'
+            if os.path.exists(p) and os.path.getsize(p)>1000: continue
+            ALTB=f<T0[k]; t0=time.time(); hpose(k,f); r.filepath=f'{W_}hf/_talt.png'; bpy.ops.render.render(write_still=True); os.replace(r.filepath,p); print('alt',k,f,round(time.time()-t0,1),flush=True)
