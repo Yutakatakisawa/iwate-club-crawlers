@@ -26,7 +26,7 @@ def main(kind,src,out):
         sec=one(sec,'data-first="33"','data-first="47" data-only="c"')
         sec=one(sec,'屋根いちめんの、<br class="sg-sp"><em>施工ギャラリー</em>。','カバー工法の、<br class="sg-sp"><em>施工ギャラリー</em>。')
         sec=one(sec,'葺き替えとカバー工法の現場で撮った写真を、屋根の形に並べました。','はがさずに重ねた屋根の写真を、屋根の形に並べました。タフロン30のほか、立平葺きや横葺きの現場もあります。')
-        links+='\n<style>.sg{scroll-margin-top:48px}.localnav .ln{margin-left:auto;margin-right:16px;color:#f5f5f7;text-decoration:none;font-size:13px;font-weight:600;padding:12px 0}</style>'
+        links+='\n<style>.sg{scroll-margin-top:40px}.sg .sg-st{scroll-margin-top:60px}.localnav .ln{margin-left:auto;margin-right:16px;color:#f5f5f7;text-decoration:none;font-size:13px;font-weight:600;padding:12px 0}</style>'
         s=one(s,'  <!-- WORD REVEAL -->','<!-- ============ カバー工法の施工ギャラリー ============ -->\n'+sec+'\n\n  <!-- WORD REVEAL -->')
         s=one(s,'<a class="pill" href="#cta">相談する</a>','<a class="ln" href="#gallery">施工写真</a><a class="pill" href="#cta">相談する</a>')
     if kind=='reform':   # 枠（Wix）に必要な高さを知らせる。枠が伸びるのを待つあいだ（4秒）は縮めない。伸びなければ今までどおり縮めて収める

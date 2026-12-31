@@ -1,12 +1,12 @@
 {
 "index": {
 "from": "0fee1018e1592222ad1fb928c9d46e47fde52de6",
-"to": "83afba59946f130b76d1553e0f17a05b8e9389ef",
+"to": "34ec304a6e866f1397d101c7bca9baee12b6fd50",
 "ops": [
 [
 30212,
 0,
-"<link rel=\"stylesheet\" href=\"g/sg-c1e8c913b6.css\">\n<style>.sg{scroll-margin-top:48px}.localnav .ln{margin-left:auto;margin-right:16px;color:#f5f5f7;text-decoration:none;font-size:13px;font-weight:600;padding:12px 0}</style>\n"
+"<link rel=\"stylesheet\" href=\"g/sg-92d33068b2.css\">\n<style>.sg{scroll-margin-top:40px}.sg .sg-st{scroll-margin-top:60px}.localnav .ln{margin-left:auto;margin-right:16px;color:#f5f5f7;text-decoration:none;font-size:13px;font-weight:600;padding:12px 0}</style>\n"
 ],
 [
 30344,
@@ -26,6 +26,7 @@
 ]
 },
 "files": {
+"g/sg-92d33068b2.css": "92d33068b2d1f7436c21825d953faa5f3c510214",
 "g/sg-b2b6175988.js": "b2b617598838e3f8a7393e20c0b9bc09948c4d43",
 "g/sg-c1e8c913b6.css": "c1e8c913b686437199a36b7124cbef444c9a0228"
 }
