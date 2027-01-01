@@ -1,10 +1,12 @@
 """親ページと小ページを組み立てる。使い方: pages.py 元の index.html 出力先 [--novideo]
 元のページの欄（section）をそのまま使い、置き場所だけを変える。"""
 import sys,os,re,json,hashlib,shutil
+import kotoba
 H=os.path.dirname(os.path.abspath(__file__)); rd=lambda p:open(os.path.join(H,p),encoding='utf-8').read()
 SRC,OUT=sys.argv[1:3]; S=open(SRC,encoding='utf-8').read()
 _x='心木を使わないので、瓦棒葺きより'; assert S.count(_x)==2; S=S.replace(_x,'部材が少なく、瓦棒葺きより')   # 岩手の瓦棒は心木なしが普通
 def put(name,txt):
+    txt=kotoba.fix(txt)
     h=hashlib.sha1(txt.encode()).hexdigest()[:10]; b,e=name.rsplit('.',1); f=f'g/{b}-{h}.{e}'; os.makedirs(OUT+'/g',exist_ok=True); open(f'{OUT}/{f}','w',encoding='utf-8').write(txt); return f
 def one(s,a,b):
     assert s.count(a)==1,(a[:70],s.count(a)); return s.replace(a,b)
@@ -117,7 +119,7 @@ P['']=('屋根リフォーム（葺き替え・カバー工法）｜瀧澤屋根
  +panels('いまの屋根から選ぶ。','屋根の種類ごとに、傷み方と直し方をまとめています。近いものを押してください。',[
   (pg('colonial'),ph('282_0',760,1000),'コロニアル','板金の屋根を<wbr>重ねる<wbr>カバー工法が、<wbr>いちばん<wbr>多い屋根'),
   (pg('kawarabo'),ph('49_0',760,1000),'瓦棒葺き','縦に棒が<wbr>並んだ、<wbr>岩手で<wbr>よく見かける屋根'),
-  (ex('totan-yane-fukikae'),ph('100_0',760,1000),'トタン','サビや穴が<wbr>出てきた<wbr>金属の屋根に'),
+  (ex('totan-yane-fukikae'),ph('100_0',760,1000),'板金屋根','サビや穴が<wbr>出てきた<wbr>金属の屋根に'),
   (ex('yokobuki-fukikae'),ph('286_0',760,1000),'横葺き','横に段が<wbr>並んだ、<wbr>金属の屋根に'),
   (ex('kawara-kinzoku-fukikae'),'gs2/p_kawara.webp','瓦','重い瓦を<wbr>おろして、<wbr>軽い金属屋根に')])
  +rows('新しい屋根材から選ぶ。','どれも当社の職人が葺いています。金額はカバー工法の目安です。',[
@@ -129,7 +131,7 @@ P['']=('屋根リフォーム（葺き替え・カバー工法）｜瀧澤屋根
   f'30坪・2階建て・足場込み・税別の目安です。ほかの屋根材は、<a {pg("zairyo")}>屋根材と料金のページ</a>で、3Dの家に着せ替えて選べます。')
  +one(sec('shindan'),'<button class="btn wh" data-go="price">',f'<a class="btn" id="dgT" hidden {pg("cover")}>くわしく見る</a><button class="btn wh" data-go="price">')+sec('genba')+sec('guide')+pager((pg('zairyo'),ph('237_0',900,420),'14種類を3Dの家で','屋根材と料金'),(pg('nagare'),ph('54_3',900,420),'ご相談から1年後の点検まで','流れ・保証・お支払い'))+FIN)
 P['cover']=('カバー工法｜屋根リフォーム｜瀧澤屋根工業',hero1('c','カバー工法','いまの屋根をはがさずに、新しい屋根を重ねる工事です。いちばん多いのは、コロニアルに板金の屋根を重ねる組み合わせ。はがす手間と捨てる費用がいらないので、葺き替えより安く、早く終わります。',[('費用','99<small>万円〜</small>','y'),('工期','1週間前後',''),('工事中','住みながらできます','')])
- +colo()+fits('重ねていい屋根と、<br class="only-sp">だめな屋根。','カバー工法が合う',['割れや色あせが出てきたコロニアル','サビが出てきたトタンや瓦棒葺き','石綿を含むコロニアル（はがさずに済みます）','屋根材は傷んでも、下地はしっかりしている'],'葺き替えになる',['瓦屋根（瓦の上には重ねられません）','雨漏りで、野地板が広く傷んでいる','歩くと、ぶかぶか沈む'],f'どちらになるかは、職人が屋根に上がって確かめます。<a {pg("fukikae")}>葺き替えのページを見る</a>')
+ +colo()+fits('重ねていい屋根と、<br class="only-sp">だめな屋根。','カバー工法が合う',['割れや色あせが出てきたコロニアル','サビが出てきた板金屋根や瓦棒葺き','石綿を含むコロニアル（はがさずに済みます）','屋根材は傷んでも、下地はしっかりしている'],'葺き替えになる',['瓦屋根（瓦の上には重ねられません）','雨漏りで、野地板が広く傷んでいる','歩くと、ぶかぶか沈む'],f'どちらになるかは、職人が屋根に上がって確かめます。<a {pg("fukikae")}>葺き替えのページを見る</a>')
  +panels('ほかの重ね方。','いまの屋根と、選ぶ屋根材で変わります。くわしい中身は、それぞれのページで。',[
   (pg('kawarabo'),ph('99_2',760,1000),'瓦棒葺きに重ねる','ルーフィングを敷いて、新しい屋根材をかぶせるだけの工事'),
   (ex('covertahuron30'),ph('47_6',760,1000),'タフロン30を重ねる','30年保証の金属屋根'),
@@ -141,7 +143,7 @@ P['fukikae']=('葺き替え｜屋根リフォーム｜瀧澤屋根工業',hero1(
  +fits('はがしたほうがいい屋根。','葺き替えが合う',['雨漏りで、野地板まで傷んでいる','サビて穴があいた金属の屋根','重い瓦を、軽い金属屋根にしたい','歩くと、ぶかぶか沈む'],'カバー工法で済むことも',['割れや色あせだけで、下地はしっかりしている','費用と工期をおさえたい'],f'下地がまだ使えるなら、重ねるほうが安く済みます。<a {pg("cover")}>カバー工法のページを見る</a>')
  +panels('いまの屋根から選ぶ。','屋根の種類ごとに、はがし方も新しい屋根材も変わります。',[
   (ex('サービス一覧/kawarabo-tatehira'),ph('157_0',760,1000),'瓦棒葺きから<wbr>立平葺きへ','はがして<wbr>葺き替える<wbr>流れを3Dで'),
-  (ex('totan-yane-fukikae'),ph('33_0',760,1000),'トタンから','塗るか、重ねるか、替えるか'),
+  (ex('totan-yane-fukikae'),ph('33_0',760,1000),'板金屋根から','塗るか、重ねるか、替えるか'),
   (ex('yokobuki-fukikae'),ph('286_4',760,1000),'横葺きから','SGLユナイトでの<wbr>葺き替えと金額'),
   (ex('kawara-kinzoku-fukikae'),'gs2/p_kawara.webp','瓦から金属へ','屋根を軽くする<wbr>葺き替え'),
   (ex('omega10'),'a/momega-480-8a5d94f3d8.webp','フランス瓦 <wbr>オメガ10へ','土を焼いた色の屋根に')])
@@ -172,4 +174,5 @@ for p,(t,b) in P.items():
     j=[J['main'],pj]+([J['sg']] if has('data-sg') else [])+([J['kb']] if has('id="kawarabo"') else [])
     pre=f'<link rel="preload" as="image" href="{HA["p_pc"]}" media="(min-width:1000px)" fetchpriority="high"><link rel="preload" as="image" href="{HA["p_sp"]}" media="(max-width:999px)" fetchpriority="high">\n' if has('h3-v') else ''
     h=f'<!doctype html>\n<html lang="ja" data-p="{p}"><head>\n<meta charset="utf-8">\n<meta name="robots" content="noindex, indexifembedded">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{t}</title>\n{pre}'+'\n'.join(f'<link rel="stylesheet" href="{x}">' for x in c)+f'\n<script src="{tk}"></script>\n</head><body>\n<main>\n{nav(p)}{b}\n</main>\n<script>{aj}</script>\n'+'\n'.join(f'<script src="{x}"></script>' for x in j)+'\n<script src="https://takisawa-chat-assets.vercel.app/cta-track.js" defer></script>\n</body></html>\n'
+    h=kotoba.fix(h); assert not kotoba.left(h),(p,kotoba.left(h))
     open(f'{OUT}/{p or "index"}.html','w',encoding='utf-8').write(h); print((p or 'index').ljust(9),len(h.encode())//1024,'KB',[i for i in re.findall(r'<section[^>]*\bid="([\w-]+)"',b)])

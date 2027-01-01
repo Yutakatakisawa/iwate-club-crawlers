@@ -22,7 +22,7 @@
     <div class="rz-cp" id="yzCp"><p class="l" id="yzCl"></p><p class="r" id="yzCr"></p><div class="ln" id="yzCh" tabindex="0" role="slider" aria-label="くらべる線の位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div></div>
     <div class="rz-sg" id="yzV"><button type="button" class="on" data-v="over">全体</button><button type="button" data-v="roof">屋根</button><button type="button" data-v="close">近く</button><button type="button" data-v="top">真上</button></div>
     <div class="rz-sg" id="yzLt"><button type="button" class="on" data-l="sunny" aria-label="晴れ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><span>晴れ</span></button><button type="button" data-l="cloudy" aria-label="くもり"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h10.2a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.2 9.8 4.4 4.4 0 0 0 7 18.5Z"/></svg><span>くもり</span></button><button type="button" data-l="dusk" aria-label="夕方"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18.5h18M6.6 14.8a5.6 5.6 0 0 1 10.8 0M12 4v2.4M4.2 8.4l1.7 1.5M19.8 8.4l-1.7 1.5"/></svg><span>夕方</span></button></div>
-    <div class="rz-sg" id="yzCs"><button type="button" data-o="oldslate">色あせたコロニアル</button><button type="button" data-o="totan">さびたトタン</button><button type="button" data-o="prev">ひとつ前</button><button type="button" class="x" data-o="x" aria-label="くらべるのをやめる">×</button></div>
+    <div class="rz-sg" id="yzCs"><button type="button" data-o="oldslate">色あせたコロニアル</button><button type="button" data-o="totan">さびた板金屋根</button><button type="button" data-o="prev">ひとつ前</button><button type="button" class="x" data-o="x" aria-label="くらべるのをやめる">×</button></div>
     <div class="rz-zm" id="yzZ"><button type="button" data-z="0.8" aria-label="近づく">＋</button><button type="button" data-z="1.25" aria-label="離れる">−</button></div>
     <div class="rz-hud"><div class="rz-nm"><b id="yzT">タフロン30</b><span><i id="yzTi" style="background:#373634"></i><span id="yzTc" style="margin:0">パームブラック</span></span></div><div class="rz-yn"><small id="yzTl">カバー工法｜30坪・2階建て</small><b id="yzTp">185〜222<em>万円</em></b></div></div>
     <span class="rz-ht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5V5.6a1.6 1.6 0 0 1 3.2 0v5l4.9 1.1a2.6 2.6 0 0 1 2 3l-.7 3.6a3 3 0 0 1-3 2.4h-3.6a3.4 3.4 0 0 1-2.8-1.5l-3-4.5a1.5 1.5 0 0 1 2.3-1.9L9 13.6"/></svg>なぞると回る・2回押すと寄る</span>
@@ -67,7 +67,7 @@
    <div class="cg"><b>何階建て？</b><div class="seg" data-k="floors"><button data-v="1">平屋</button><button data-v="2" class="on">2階建て</button><button data-v="3">3階建て</button><button data-v="g">2階建て＋1階の屋根</button></div></div>
    <div class="cg"><b>屋根の形<small>道路から見た形で</small></b><div class="seg" data-k="shape"><button data-v="kiri" class="on">切妻（三角）</button><button data-v="yose">寄棟（4方向）</button><button data-v="kata">片流れ</button><button data-v="iri">入母屋・複雑</button></div></div>
    <div class="cg"><b>屋根の傾き</b><div class="seg" data-k="slope"><button data-v="normal" class="on">ふつう（〜6寸）</button><button data-v="steep">急（7〜9寸）</button><button data-v="vsteep">とても急（10寸〜）</button></div></div>
-   <div class="cg"><b>いまの屋根</b><div class="seg" data-k="mat"><button data-v="slate" class="on">コロニアル</button><button data-v="slateold">コロニアル（2001年ごろより前）</button><button data-v="metal">金属・トタン</button><button data-v="kawara">瓦</button></div></div>
+   <div class="cg"><b>いまの屋根</b><div class="seg" data-k="mat"><button data-v="slate" class="on">コロニアル</button><button data-v="slateold">コロニアル（2001年ごろより前）</button><button data-v="metal">金属の屋根</button><button data-v="kawara">瓦</button></div></div>
    <div class="cg"><b>新しい屋根材<small>上の3Dで選んだ屋根材と色が入ります</small></b><div class="yzsel"><img id="cMi" src="yz2/th/yoko_ginguro.webp" width="144" height="144" alt="" loading="lazy" decoding="async"><div><b id="cMn">横葺き（長尺）</b><span id="cMc">色：ギングロ</span></div><button type="button" data-go="materials">3Dで色を見る</button></div><div class="seg yzseg" data-k="cover"><button data-v="yoko" class="on">横葺き（長尺）</button><button data-v="teishaku">横葺き（定尺）</button><button data-v="tate">立平葺き</button><button data-v="kawarabo">瓦棒葺き</button><button data-v="oak">オークリッジ</button><button data-v="sky">スカイメタルルーフ</button><button data-v="troof">Tルーフ</button><button data-v="classic">クラシックタイル</button><button data-v="roman">ローマン</button><button data-v="yokodan">横暖ルーフ</button><button data-v="tafron">タフロン30</button><button data-v="tri110">スーパートライ110</button><button data-v="omega">オメガ10</button><button data-v="solar">太陽光ルーフ</button></div></div>
   </div>
   <div class="cout" aria-live="polite">
@@ -82,7 +82,7 @@
  </div>
 </div></section><section class="s g" id="hikaku"><div class="wrap">
  <h2 class="t">屋根材の種類ごとに、<br class="only-sp"><em>価格と性能</em>を本音で比較。</h2>
- <p class="lead">トタンからチタンまで14種。見出しを押すと並べ替え、行を押すと寿命・良い所・弱い所が出ます。</p>
+ <p class="lead">亜鉛めっき鋼板からチタンまで14種。見出しを押すと並べ替え、行を押すと寿命・良い所・弱い所が出ます。</p>
  <div class="rk" id="rk">
   <div class="rk-t"><div class="rk-h">並べ替え<button class="on" data-s="price">価格</button><button data-s="d">耐久</button><button data-s="ins">断熱</button><button data-s="v">汎用</button></div>
    <div class="rk-cols"><span>#</span><span></span><span>屋根材</span><span>価格</span><span>耐久</span><span>断熱</span><span class="xp">汎用</span></div>
@@ -120,7 +120,7 @@
 </div></section>
 </main>
 <script>window.__A={"ba1a": ["a/ba1a-640-216353310f.webp", "a/ba1a-1100-2e756eaddf.webp"], "ba1b": ["a/ba1b-640-2c015bb533.webp", "a/ba1b-858-d50fc59d72.webp"], "ba2a": ["a/ba2a-640-33a5d726c5.webp", "a/ba2a-1100-d03d58f555.webp"], "ba2b": ["a/ba2b-640-86952f0e14.webp", "a/ba2b-1100-b905f65968.webp"], "ba3a": ["a/ba3a-640-6c2cdcde3c.webp", "a/ba3a-1100-ac6212ee78.webp"], "ba3b": ["a/ba3b-640-9f1649f410.webp", "a/ba3b-1100-2677d1eb9a.webp"]};</script>
-<script src="g/main-d4cba55e35.js"></script>
+<script src="g/main-122642af25.js"></script>
 <script src="g/pg-5b32d1d22d.js"></script>
 <script src="https://takisawa-chat-assets.vercel.app/cta-track.js" defer></script>
 </body></html>
