@@ -9,3 +9,15 @@ export function rank(html,p){
  s=once(s,/<main class="ar">/,()=>`<style id="tk-3d">${p.css}</style>\n<main class="ar">`);
  return once(s,/<script>window\.AR_SPOTS=/,()=>`<script id="tk-3d-js">${p.js}</script>\n<script>window.AR_SPOTS=`);
 }
+// 2027-01 の追加分。a={css,'svc-ima','svc-chosa','svc-kouji'} / {css,'sen-basho','sen-chosa','sen-kouji'}
+const st=a=>`<style id="tk-add">\n${a.css}</style>\n`,bf=(s,tag,h)=>{if(s.split(tag).length!==2)throw Error('差し込む場所がない: '+tag);return s.replace(tag,()=>h+'\n'+tag)};
+export function serviceAdd(s,a){
+ let sv;s=once(s,/  <h3 class="am-sub">タキサワヤネコウギョウの雨漏り調査<\/h3>\s*(<div class="am-survey">\s*<div>[\s\S]*?<\/div>\s*<img [^>]*>\s*<\/div>)\n/,(_,b)=>(sv=b,''));
+ s=bf(s,'<section class="am-sec am-sec--snow" id="bubun">',st(a)+a['svc-ima']);
+ return bf(s,'<section class="am-sec" id="flow">',a['svc-chosa'].replace('@@SURVEY@@',()=>sv)+'\n'+a['svc-kouji']);
+}
+export function sendaiAdd(s,a){
+ if(s.includes('id="tk-add"'))return s;
+ s=bf(s,'<section class="am-sec" id="cases">',st(a)+a['sen-basho']+'\n'+a['sen-chosa']);
+ return bf(s,'<section class="am-sec am-sec--snow" id="repair">',a['sen-kouji']);
+}

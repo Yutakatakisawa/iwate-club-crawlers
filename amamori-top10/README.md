@@ -20,3 +20,12 @@
 
 ## 公開
 `deploy-build.mjs` を Vercel のビルドで動かす。元のページが `manifest.json` の `base` と違うときは止まる。
+
+## 2027-01 に足した欄
+
+- 雨漏り修理のページ（takisawa-amamori の `/a`）：`#ima`（いま漏れている方へ）、`#chosa`（調べ方・3Dの断面図）、`#kouji`（部分修理の工事のやり方）
+- 仙台の雨漏りのページ（takisawa-sendai の `/sendai-amamori`）：`#basho`（3Dの家で6か所）、`#chosa`（3Dの断面図）、`#kouji`（天窓の直し方）
+- 文章は `gen_add.py`、見た目は `add/add.css`。`python3 gen_add.py && python3 manifest.py` で書き出す。差し込みは `patch.mjs` の `serviceAdd` / `sendaiAdd`
+- 手元で見る：`node preview.mjs <いまの雨漏りページ> <いまの仙台ページ> <出力先>`
+- 断面図：`3d/cut.py`（描く）→ `3d/cut_finish.py`（影と切り抜き）→ `img/cut-*.webp`、`3d/cut.json`（番号の位置）
+- 高さが変わったら、Wix の埋め込み「雨漏りページ・仙台雨漏り 枠の高さ（1/1）」の数字も直す

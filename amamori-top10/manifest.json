@@ -5,6 +5,8 @@
  },
  "service": [
   "img/house-1200.webp",
+  "img/cut-800.webp",
+  "img/cut-1200.webp",
   "img/house-2000.webp",
   "img/house-fuyu-1400.webp",
   "img/s1.webp",
@@ -31,7 +33,35 @@
   "img/z9.webp",
   "img/z10.webp"
  ],
+ "sendai": [
+  "img/house-1200.webp",
+  "img/cut-800.webp",
+  "img/cut-1200.webp"
+ ],
+ "add": {
+  "service": [
+   "add/add.css",
+   "add/svc-ima.html",
+   "add/svc-chosa.html",
+   "add/svc-kouji.html"
+  ],
+  "sendai": [
+   "add/add.css",
+   "add/sen-basho.html",
+   "add/sen-chosa.html",
+   "add/sen-kouji.html"
+  ]
+ },
  "files": {
+  "add/add.css": "227abde16be9f9f29605fe6dee01b7c593665e1c",
+  "add/sen-basho.html": "4504d71da23ed9c8d6e00118aabec5747558d6f4",
+  "add/sen-chosa.html": "cda39649a179432a666b520cdefd99469f354d8d",
+  "add/sen-kouji.html": "12ddef4b368b429dd333cb761e2cc0a03851fa98",
+  "add/svc-chosa.html": "ed4355639e5f14ee64f48badd00476abbf6d75c6",
+  "add/svc-ima.html": "6688117e539d83f9d2b2824c213d4148f7cf807f",
+  "add/svc-kouji.html": "d11f34ecabce67a330c4c0450ed12200a853472d",
+  "img/cut-1200.webp": "2d40fc14673defc726fdbab8c4be8ffae5664b63",
+  "img/cut-800.webp": "22b1aa62471b1c089facc6fa0ba08dd2b903ac36",
   "img/house-1200.webp": "a71889000376c9195a380914c5d1ba5982560e94",
   "img/house-2000.webp": "620180c77ca6107eda5a401a88c1b081e72569c5",
   "img/house-fuyu-1200.webp": "bd247ff23011e878fa9deaf7da816d3caedb7f63",
@@ -55,7 +85,7 @@
   "img/z7.webp": "f378781fd2637fd42c988c88aaab78f98dc8e73b",
   "img/z8.webp": "0af97bfb516d92d7b730d9e11f8d4d9f961cb38d",
   "img/z9.webp": "a82ecc6fd1bc67ccf4763171392f760d864d0785",
-  "patch.mjs": "4defe04eac9afddda2291d57747d40941345f321",
+  "patch.mjs": "6c9eb3f0435a07ef368b0db41d6012704fc31211",
   "rank-parts.json": "03751515b1bd872b945f6c01280cbbea3eada6d8",
   "ranking.html": "290f2e8bcc22efd4e4634cbadc0d7baf16551e6e"
  }
