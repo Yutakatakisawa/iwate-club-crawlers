@@ -1,0 +1,13 @@
+<!-- 「板金屋根の葺き方」：枠の高さを中のページの長さに合わせる。文字の形は端末でちがい、決め打ちの高さだと下が切れたり余白が出たりするため（元: iwate-club-crawlers/takisawa/wix/bankin-height.html） -->
+<script>(function(w,d){
+if(w.__tkFitH)return;w.__tkFitH=1;
+/* ページ: 枠の部品。ほかのページでも使うときは、ここに足して、中のページから {tk:'fit-h',h,w} を送る */
+var T={'/bankin-yane':'comp-mxcixie66'},st;
+w.addEventListener('message',function(e){
+var m=e.data,c=d.getElementById(T[w.location.pathname.replace(/\/+$/,'')]||'-');
+if(e.origin!=='https://takisawa-parts.vercel.app'||!m||m.tk!=='fit-h'||!c||!(m.h>5000&&m.h<60000)||!(m.w>0))return;
+if(![].some.call(d.querySelectorAll('iframe'),function(f){return f.contentWindow===e.source}))return;
+var r=c.getBoundingClientRect(),h=Math.ceil(m.h*r.width/m.w);if(!r.width||Math.abs(h-r.height)<3)return;
+if(!st){st=d.createElement('style');d.head.appendChild(st)}
+st.textContent='#'+c.id+'{height:'+h+'px!important}';
+})})(window,document);</script>
