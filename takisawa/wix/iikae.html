@@ -1,0 +1,18 @@
+<!-- 画面に見える「トタン」を「板金屋根」などに言いかえる（全ページ・1/1）。Wixの編集画面で打った文字と、記事の題名の表示だけが対象。Googleに出る題名・説明（head の中）と、住所（URL）は変えない。編集画面で元の文字を直し終えたら、この部品は消してよい -->
+<script>(function(){
+var W=window,d=document;if(W.__tkIi)return;W.__tkIi=1;
+/* 左から順に見る。「デザートタン」は屋根材の色の名前なので残す */
+var M={'デザートタン':'デザートタン','サビやすいトタン屋根から':'サビやすい屋根から','瓦棒葺きトタン屋根':'瓦棒葺きの板金屋根','瓦棒トタンの':'瓦棒葺きの','小屋のトタンを':'小屋の板金屋根を','トタンの錆':'屋根の錆','「トタン」から':'「亜鉛めっき鋼板」から','トタン・瓦棒':'板金・瓦棒','トタン瓦':'金属瓦','トタン屋根':'板金屋根','錆びたトタン':'錆びた板金屋根','トタン':'板金'},
+X=new RegExp(Object.keys(M).join('|'),'g'),K='トタン',Q=[],t0=Date.now(),tm=0;
+/* Wixの組み立てが済む前に文字を変えると作り直しになるので、済んだ所から変える（文字の部品の中は先に変えてよい） */
+function ok(e){if(Date.now()-t0>15000||e.closest('[data-testid="richTextElement"],.tk-kl,#tkcl'))return 1;for(var k in e)if(k.indexOf('__react')===0)return 1;return 0}
+function one(n){var s=n.nodeValue,e=n.parentElement;if(!s||s.indexOf(K)<0||!e||!n.isConnected||/^(SCRIPT|STYLE|NOSCRIPT|TITLE|TEXTAREA)$/.test(e.tagName)||e.isContentEditable)return;
+if(!ok(e)){Q.push(n);if(!tm)tm=setTimeout(late,300);return}
+var r=s.replace(X,function(x){return M[x]});if(r!==s)n.nodeValue=r}
+function late(){tm=0;var q=Q;Q=[];q.forEach(one)}
+function all(r){if(r.nodeType===3)return one(r);if(r.nodeType!==1||r.nodeName==='HEAD'||r.nodeName==='SCRIPT'||r.nodeName==='STYLE')return;
+if((r.textContent||'').indexOf(K)<0)return;
+var w=d.createTreeWalker(r,4),n,a=[];while(n=w.nextNode())if(n.nodeValue.indexOf(K)>=0)a.push(n);a.forEach(one)}
+new MutationObserver(function(m){m.forEach(function(x){if(x.type==='characterData')one(x.target);else[].forEach.call(x.addedNodes,all)})}).observe(d.documentElement,{childList:true,subtree:true,characterData:true});
+if(d.body)all(d.body);
+})();</script>
