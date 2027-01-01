@@ -1,18 +1,82 @@
 {
 "from": "e995ecd0a862b06e6f97ac8172890b6e6bde90c8",
 "pages": {
-"colonial.html": "be2a516af6be83089e029f2872e9c9692ccb1239",
-"cover.html": "8f8f5558c4b93057618ad28dc06e2d38481767cb",
-"fukikae.html": "3ec46b9dd9eacdc33b65a1b887d6a39788e6a21a",
-"index.html": "e995ecd0a862b06e6f97ac8172890b6e6bde90c8",
-"kawarabo.html": "fbca0afc0435406a9a29c828dcf4e72b11532f51",
-"nagare.html": "f71c2a5eb87e52966dd88c6a51729930a662f2e5",
-"oakridge.html": "833234ed9189cf067dc8de704c995790fcb63439",
-"zairyo.html": "7ce28c22711b7f5453857bf18d2d48f423bad173"
+"colonial.html": "94426db5880cad7bb60d078fe3e2061f89848672",
+"cover.html": "126d81a94f1a8b99178bc4f10e72ba1cff604a62",
+"fukikae.html": "b2be8cc2f846396dccf42bab205c22a2b9a61428",
+"index.html": "7f2b07a17b1affeead6d8c22f805ebb7811d324c",
+"kawarabo.html": "62473a76e9ca958c39c27f4331cc1ba7eeab6bfa",
+"nagare.html": "a096bfadbcb48de6d9ad9db646d7477f4db51584",
+"oakridge.html": "4507a1e5aa1940134aab1c811359a1dcb7c5d28e",
+"zairyo.html": "2de747d61949ea32172732694165ab64d9421428"
 },
-"patch": {},
+"patch": {
+"kawarabo-tatehira.html": {
+"from": "ecee74511a98487cdd604325e741dcc98f5e70ae",
+"to": "5ad273084ef611131a5fac3d93f4ea7aa1bb00d0",
+"ops": [
+[
+41513,
+20,
+"部材の少ない立平葺きなら、瓦棒葺きより"
+],
+[
+44735,
+21,
+"岩手でよくあるのは、棒の中に木が入っていない「心木（しんぎ）なし」で、中は空洞です。"
+],
+[
+47359,
+18,
+"違うのは、棒もフタもないこと。となりの板どうしを、じかにかみ合わせます。"
+],
+[
+47440,
+18,
+"部材が少なく、費用を抑えやすい"
+],
+[
+47466,
+36,
+"棒にかぶせるフタや、中の金物（通し吊子）がいりません。そのぶん、瓦棒葺きより費用を抑えられます。"
+],
+[
+47801,
+23,
+""
+],
+[
+72798,
+20,
+"棒の高さは約30mm・幅は約45mm。"
+],
+[
+111569,
+22,
+"s: '棒 高さ約30mm・幅約45mm'"
+]
+]
+},
+"gaisan.html": {
+"from": "234ac18b6738cf5c261a556e202b9c9536ef7c5e",
+"to": "665a92bd3b0844c6737df81aa62e47f0052767f5",
+"ops": [
+[
+77103,
+24,
+"部材が少なく、瓦棒葺きより費用を抑えやすい"
+],
+[
+93886,
+24,
+"部材が少なく、瓦棒葺きより費用を抑えやすい"
+]
+]
+}
+},
 "files": {
 "g/kb-86f0d547a3.js": "86f0d547a3fc343c8184617107436dcb35ee2d86",
+"g/main-d4cba55e35.js": "d4cba55e35b99deb2a34639a723eba0100e54bef",
 "g/sg-87f14000a3.js": "87f14000a3fd87111d1f1b48a70a794a9cb91ed0",
 "g/sg-b2b6175988.js": "b2b617598838e3f8a7393e20c0b9bc09948c4d43",
 "g/kb-c9062080be.css": "c9062080becf4f246232904a1714e6b0adbc6319",
@@ -31,6 +95,7 @@
 "g/sg-92d33068b2.css": "92d33068b2d1f7436c21825d953faa5f3c510214",
 "g/main-09abb63508.js": "09abb63508386a755d5c735b20d7425d8faa2177",
 "g/pg-61003a07a4.js": "61003a07a4b7ad2ca4260af8c865c2302dfc18dc",
+"g/pg-d6b6fde1f6.css": "d6b6fde1f671cdfd505249148046fd45ee40ec5e",
 "g/pg-c0d2c87f1f.css": "c0d2c87f1f46d3469e3b4964e520f2acb5eb356a",
 "g/sg-c1e8c913b6.css": "c1e8c913b686437199a36b7124cbef444c9a0228",
 "g/kb-bb7b0759a3.css": "bb7b0759a3d47ff8a4ba16886d4bbd5ff704986c",

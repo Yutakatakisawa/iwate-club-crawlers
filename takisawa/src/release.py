@@ -35,9 +35,31 @@ def order(b):   # もうメニューがあるページは、並び（コロニ�
     if not m: return None,b
     t=m.group(3)+m.group(2)+m.group(1); o=(s[:m.start()]+t+s[m.end():]).encode(); return {'from':sha(b),'to':sha(o),'ops':[[m.start(),m.end()-m.start(),t]]},o
 def once(b,mark): return mark not in b.decode()
-k=live(R+'kawarabo-tatehira.html'); X,o=patch(k,[('<body>\n<main>\n',menu('瓦棒葺き'))]) if once(k,'class="pn"') else order(k); open(tmp+'/kawarabo-tatehira.html','wb').write(o)
-L=json.load(open(T+'/deploy/reform-files.json',encoding='utf-8')); L['files']['kawarabo-tatehira.html']=sha(k); json.dump(L,open(T+'/deploy/reform-files.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)   # 公開中の版に合わせる
-json.dump({'from':sha(base.encode()),'pages':P,'patch':{'kawarabo-tatehira.html':X} if X else {},'files':files},open(T+'/deploy/reform-new.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
+# ---- 岩手の瓦棒は「心木なし」が普通。前からあるページの説明を合わせる ----
+def rep(b,pairs):
+    s=b.decode(); ops=[]
+    for x,y in pairs:
+        i=-1
+        while (i:=s.find(x,i+1))>=0: ops.append([i,len(x),y])
+    if not ops: return None,b
+    ops.sort(); o=s
+    for q,d,t in reversed(ops): o=o[:q]+t+o[q+d:]
+    return {'from':sha(b),'to':sha(o.encode()),'ops':ops},o.encode()
+TATE=[('芯木のいらない立平葺きなら、瓦棒葺きより','部材の少ない立平葺きなら、瓦棒葺きより'),
+('棒の中には「芯木」という木が入っています。','岩手でよくあるのは、棒の中に木が入っていない「心木（しんぎ）なし」で、中は空洞です。'),
+('違うのは、棒の中に木を入れないこと。','違うのは、棒もフタもないこと。となりの板どうしを、じかにかみ合わせます。'),
+('芯木がいらないので、費用を抑えやすい','部材が少なく、費用を抑えやすい'),
+('棒の中に木を入れる手間と材料がないぶん、瓦棒葺きより費用を抑えられます。','棒にかぶせるフタや、中の金物（通し吊子）がいりません。そのぶん、瓦棒葺きより費用を抑えられます。'),
+('芯木がないので、中で木が腐る心配がありません。',''),
+('芯木の高さは約30mm・幅は約45mm。','棒の高さは約30mm・幅は約45mm。'),("s: '芯木 高さ約30mm・幅約45mm'","s: '棒 高さ約30mm・幅約45mm'")]
+GAI=[('心木を使わないので、瓦棒葺きより費用を抑えやすい','部材が少なく、瓦棒葺きより費用を抑えやすい')]
+L=json.load(open(T+'/deploy/reform-files.json',encoding='utf-8')); PT={}
+for f,pairs in(('kawarabo-tatehira.html',TATE),('gaisan.html',GAI)):
+    k=live(R+f); L['files'][f]=sha(k); X,o=rep(k,pairs); open(f'{tmp}/{f}','wb').write(o)   # 公開中の版に合わせる
+    if X: PT[f]=X
+    print(f,'直した所',len(X['ops']) if X else 0,'残り',o.decode().count('芯木'),o.decode().count('心木'))
+json.dump(L,open(T+'/deploy/reform-files.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
+json.dump({'from':sha(base.encode()),'pages':P,'patch':PT,'files':files},open(T+'/deploy/reform-new.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
 t=live(F); X,o=patch(t,[('<body>\n',menu('タフロン30','.localnav{position:sticky!important;top:0!important;margin-bottom:-48px}@media (max-width:480px){.localnav{margin-bottom:-39.4px}}'))]) if once(t,'class="pn"') else order(t); open(W+'/rel-tafron.html','wb').write(o)
 old=json.load(open(T+'/deploy/tafron-new.json',encoding='utf-8')); json.dump({'from':sha(t),'patch':{'index.html':X} if X else {},'files':old['files']},open(T+'/deploy/tafron-new.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
 print('ページ',len(P),'新規',len(files),'MB',sum(os.path.getsize(O+'/'+f) for f in files)//1048576)

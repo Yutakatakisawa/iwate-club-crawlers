@@ -56,6 +56,7 @@
 .pv-g div{position:absolute;z-index:1;left:26px;right:20px;bottom:26px}
 .pv-g h3{font-size:24px;line-height:1.3;font-weight:800;letter-spacing:-.01em;font-feature-settings:"palt"}
 .pv-g p{font-size:14px;line-height:1.7;margin-top:6px;color:#e6e9ee}
+.pv-g h3,.pv-g p{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 @media (hover:hover){.pv-g a:hover{flex-grow:1.35}}
 /* ---- 屋根材の行 ---- */
 .tkr{padding:104px 0;background:#fff}
