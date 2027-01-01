@@ -39,6 +39,8 @@ box3.addEventListener('pointerdown',function(e){if(e.button>0)return;dg={x:e.cli
 box3.addEventListener('pointermove',function(e){if(!dg)return;var d=e.clientX-dg.x;if(!dg.on){if(Math.abs(d)<5)return;dg.on=1;box3.classList.add('dr');try{box3.setPointerCapture(e.pointerId)}catch(_){}}ang=Math.max(0,Math.min(NA-1,dg.a-d/(SP?12:20)));draw()});
 ['pointerup','pointercancel'].forEach(function(t){box3.addEventListener(t,function(){dg=null;box3.classList.remove('dr')})});
 c.addEventListener('keydown',function(e){var d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();touched=true;ang=Math.max(0,Math.min(NA-1,Math.round(ang)+d));draw()}});
+/* 写真の壁：残りの現場を開く */
+(function(){var b=$('kbWb'),w=$('kbW');if(b)b.onclick=function(){w.appendChild($('kbWt').content);w.hidden=false;b.style.display='none';w.querySelector('a').focus({preventScroll:true})}})();
 /* 写真の入れ替え */
 [].forEach.call(root.querySelectorAll('[data-kb-p]'),function(b){b.onclick=function(){b.classList.toggle('sw')}});
 if(W.IntersectionObserver){

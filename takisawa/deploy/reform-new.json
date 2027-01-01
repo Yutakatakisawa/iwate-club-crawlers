@@ -1,17 +1,18 @@
 {
-"from": "4800fe3269ae9369b36f721eebd1905419a63d84",
+"from": "e995ecd0a862b06e6f97ac8172890b6e6bde90c8",
 "pages": {
 "colonial.html": "be2a516af6be83089e029f2872e9c9692ccb1239",
 "cover.html": "8f8f5558c4b93057618ad28dc06e2d38481767cb",
 "fukikae.html": "3ec46b9dd9eacdc33b65a1b887d6a39788e6a21a",
 "index.html": "e995ecd0a862b06e6f97ac8172890b6e6bde90c8",
-"kawarabo.html": "7307734459edb4dc5f0ce44430d25ac72fdbdae4",
+"kawarabo.html": "fbca0afc0435406a9a29c828dcf4e72b11532f51",
 "nagare.html": "f71c2a5eb87e52966dd88c6a51729930a662f2e5",
 "oakridge.html": "833234ed9189cf067dc8de704c995790fcb63439",
 "zairyo.html": "7ce28c22711b7f5453857bf18d2d48f423bad173"
 },
 "patch": {},
 "files": {
+"g/kb-86f0d547a3.js": "86f0d547a3fc343c8184617107436dcb35ee2d86",
 "g/sg-87f14000a3.js": "87f14000a3fd87111d1f1b48a70a794a9cb91ed0",
 "g/sg-b2b6175988.js": "b2b617598838e3f8a7393e20c0b9bc09948c4d43",
 "g/kb-c9062080be.css": "c9062080becf4f246232904a1714e6b0adbc6319",
@@ -24,6 +25,7 @@
 "g/kb-19654bfa2e.css": "19654bfa2ee6bbfce3388d4e7963713b0c1ffff9",
 "g/kb-f662bbe267.js": "f662bbe2675e7dbe814339f632f0294e5b86fecf",
 "g/pg-19e755ab79.css": "19e755ab79e4d776fac9f8bf6939f103e5f225e5",
+"g/kb-87a152dc42.css": "87a152dc42cba7ce426a92878cd92799ee2715fb",
 "g/base-a1d8e00683.css": "a1d8e006836c9a85745ff856fffbec33fc6532ff",
 "g/kb-ce9dbc413b.js": "ce9dbc413bfb6f3d8a2ce8c4b4343140185f9eb3",
 "g/sg-92d33068b2.css": "92d33068b2d1f7436c21825d953faa5f3c510214",

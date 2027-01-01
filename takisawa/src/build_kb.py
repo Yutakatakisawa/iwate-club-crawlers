@@ -28,6 +28,14 @@ AFTER=[(49,9,0,'盛岡市','葺き替え','150万〜180万円（税別）'),(35,
 def af(r):
     i,a,b,p,k,y=r
     return f'<button type="button" class="kb-p" data-kb-p aria-label="{p}の瓦棒葺き。押すと施工前と入れ替わります"><span class="pw">{im(f"{i}_{a}",f"{p}｜瓦棒葺きを{k}たあと".replace("葺き替えた","葺き替えた"),520,390,"x")}{im(f"{i}_{b}",f"{p}｜工事前の瓦棒葺き",520,390,"y")}</span><span class="cp"><b>{p}　{k}</b>{y or "&nbsp;"}</span></button>'
+# 写真の壁：1枚が1つの現場。最初の5枚だけ出して、残りは押すと開く（写真番号, 工事の種類は記事から）
+WALL=[('198_4','葺き替え'),('168_1','雨漏り修理'),('42_5','部分張り替え'),('170_2','雨漏り修理'),('186_3','部分張り替え'),
+('278_10','カバー工法'),('182_1','葺き替え'),('99_5','カバー工法'),('15_7','葺き替え'),('8_11','部分張り替え'),('63_5','部分張り替え'),('35_1','葺き替え'),('147_3','部分修理'),('54_12','1面の葺き替え'),('111_1','カバー工法'),('69_8','塗装・雨どい'),('176_1','葺き替え'),('166_5','葺き替え'),('284_4','部分張り替え'),('157_7','葺き替え'),('9_1','部分張り替え'),('49_12','葺き替え'),('78_6','部分張り替え'),('58_7','部分張り替え'),('102_4','部分張り替え')]
+TW={i:t for t,L in TOWN.items() for i in L}
+assert sorted(int(n.split('_')[0]) for n,_ in WALL)==sorted(TW)
+def wl(r,big=False):
+    n,k=r; i=int(n.split('_')[0]); w,h=(1080,720) if big else (540,360)
+    return f'<a href="{u(i)}" target="_top">{im(n,f"{TW[i]}の瓦棒葺き｜{k}",w,h)}<span><b>{TW[i]}</b>{k}</span></a>'
 html=f'''<!-- ============ 瓦棒葺き × カバー工法 ============ -->
 <section class="s kb" id="kawarabo"><div class="wrap">
  <h2 class="t">岩手でいちばん多い瓦棒葺き。<br>築50年なら、<br class="only-sp"><em>はがさず重ねる</em>。</h2>
@@ -40,9 +48,10 @@ html=f'''<!-- ============ 瓦棒葺き × カバー工法 ============ -->
 
  <div class="kb-n">
   <h3 class="kb-h">瓦棒葺きの工事は、<br class="only-sp">載せているだけで{NA+NB}件。</h3>
-  <p>棒1本が、1つの現場です。</p>
-  <div class="rf" aria-hidden="true"><i class="a" style="--n:{NA}"></i><i class="b" style="--n:{NB}"></i></div>
-  <div class="ct"><p style="flex:{NA} 1 0"><b>盛岡市 <span class="num">{NA}</span>件</b></p><p style="flex:{NB} 1 0"><b>ほか{len(TOWN)-1}市町 <span class="num">{NB}</span>件</b>{'・'.join(t[:-1] for t in TOWN if t!='盛岡市')}</p></div>
+  <p>盛岡市で{NA}件、<br class="only-sp">{'・'.join(t[:-1] for t in TOWN if t!='盛岡市')}で{NB}件。<br class="only-sp">写真を押すと、その現場の記事が開きます。</p>
+  <div class="kb-ph">{''.join(wl(r,j==0) for j,r in enumerate(WALL[:5]))}</div>
+  <div class="kb-ph al" id="kbW" hidden></div><template id="kbWt">{''.join(wl(r) for r in WALL[5:])}</template>
+  <button type="button" class="kb-nx" id="kbWb" aria-controls="kbW">{NA+NB}件ぜんぶ見る</button>
  </div>
 
  <div class="kb-2 kb-id">
