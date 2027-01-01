@@ -16,6 +16,9 @@ var vr=0;function vt(){vr=0;var t=v.currentTime;cb.forEach(function(b,i){var p=M
 v.addEventListener('playing',function(){if(!vr)vr=requestAnimationFrame(vt)});v.addEventListener('seeked',vt);
 if(W.IntersectionObserver)new IntersectionObserver(function(a){inv=a[0].isIntersecting&&a[0].intersectionRatio>.45;if(inv){if(!user&&!RM)play();else if(!v.paused&&!vr)vr=requestAnimationFrame(vt)}else if(!v.paused){v.pause()}},{threshold:[0,.45,.6]}).observe(v);
 })();
+/* いちばん下：心木ありの動画。押したときだけ読み込む */
+(function(){var o=$('kbO');if(!o)return;var v=$('kbOv');$('kbOb').onclick=function(){if(!v.src){v.src=v.getAttribute(SP?'data-sd':'data-hd');v.load()}o.classList.add('on');v.controls=true;var p=v.play();if(p&&p.catch)p.catch(function(){});v.focus({preventScroll:true})};
+if(W.IntersectionObserver)new IntersectionObserver(function(a){if(!a[0].isIntersecting&&!v.paused)v.pause()}).observe(v)})();
 /* 模型 */
 var c=$('kbC'),x=c.getContext('2d'),NA=25,F={},st=1,ang=9,prev=null,fade=1,touched=false,cr=0,MB=/*MB*/'kb/',box3=c.parentNode;
 if(SP){c.width=560;c.height=402}

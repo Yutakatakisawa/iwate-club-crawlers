@@ -14,7 +14,7 @@ NA=len(TOWN['盛岡市']); NB=sum(map(len,TOWN.values()))-NA
 HD='<div class="hd"><i><svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><path d="M7 1 1 7l6 6M17 1l6 6-6 6" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>'
 def ba(a,b,pl,w,h): return f'<div class="ba" data-ba>{im(a,pl+"｜工事のあと",w,h)}{im(b,pl+"｜工事の前",w,h,"bb")}<span class="lb l">施工前</span><span class="lb r">施工後</span>{HD}</div>'
 u=lambda i:D[i]['u']
-STEPS=[('いまの屋根','瓦棒の中には「心木」という木の棒が入っています。45cmほどの間隔で軒先から棟まで通っていて、この棒が新しい屋根の土台になります。','278_1','盛岡市、築40年ごろの瓦棒葺き。ところどころに補修のあとがあります'),
+STEPS=[('いまの屋根','岩手でよく見かけるのは、棒の中に木が入っていない「心木（しんぎ）なし」です。中は空洞で、「通し吊子（つりこ）」という長い金物が、両どなりの板をつかんでいます。','49_1','盛岡市、築40年の瓦棒葺き。塗装がはがれて、サビが出ています'),
 ('ルーフィングを敷く','いまの瓦棒葺きの上に、じかにルーフィング（防水シート）を敷きます。合板は張りません。棒のでこぼこに沿わせながら、軒先から棟へ重ねていきます。軒先の木が傷んでいれば、先に取り替えます。','99_4','瓦棒の上に、ルーフィングを敷いているところ（遠野市）'),
 ('新しい屋根をかぶせる','軒先から棟まで1枚で通した立平葺きを並べ、となりの板と折り合わせて締めます。折り目の内側には、止水材が入っています。','278_7','折り合わせたところ。灰色の線が止水材です'),
 ('雪止めを付けて完成','雪が落ちる側に、雪止めを1列。釘やビスで穴をあけず、折り目をつかんで留めています。','278_8','北側に、折り目1本ごとに付けた雪止め')]
@@ -78,9 +78,9 @@ html=f'''<!-- ============ 瓦棒葺き × カバー工法 ============ -->
 <div class="wrap">
  <h3 class="kb-h kb-c">瓦棒葺きに重ねた、<br class="only-sp">3つの現場。</h3>
  <div class="kb-cs">
-  <article class="big">{ba('278_10','278_2','盛岡市',1000,750)}<div class="bd"><p class="pl"><b>盛岡市</b>築40年ごろの平屋・約60㎡・4日</p><h4>雨漏りしていた2面だけに、<br>立平葺きを重ねる</h4><p>4つある面のうち、雨漏りしていた2面だけの工事です。防水シートを敷いて、レッドブラウンの立平葺きをかぶせました。</p><p class="yn"><strong class="num">約65<small>万円</small></strong></p><a class="more" href="{u(278)}" target="_top">盛岡市の記事を読む</a></div></article>
-  <article>{ba('99_5','99_2','遠野市',800,600)}<div class="bd"><p class="pl"><b>遠野市</b>平屋の小屋・約70㎡</p><h4>瓦棒葺きに、新しい瓦棒葺きを重ねる</h4><p>傷んでいた軒先の角材を取り替えてから、穴あき25年保証の鋼板を重ねました。</p><p class="yn"><strong class="num">60<small>万円（税別）</small></strong></p><a class="more" href="{u(99)}" target="_top">遠野市の記事を読む</a></div></article>
+  <article class="big">{ba('99_5','99_2','遠野市',1000,750)}<div class="bd"><p class="pl"><b>遠野市</b>平屋の小屋・約70㎡</p><h4>瓦棒葺きに、<br>新しい瓦棒葺きを重ねる</h4><p>傷んでいた軒先の角材を取り替えてから、いまの瓦棒葺きの上にルーフィングを敷いて、穴あき25年保証の鋼板を重ねました。茶色だった屋根は、ツヤ消しの黒に。</p><p class="yn"><strong class="num">60<small>万円（税別）</small></strong></p><a class="more" href="{u(99)}" target="_top">遠野市の記事を読む</a></div></article>
   <article>{ba('111_1','111_0','奥州市',800,600)}<div class="bd"><p class="pl"><b>奥州市</b>屋根の1面だけ</p><h4>落雪でへこんだ1面に、重ねて直す</h4><p>落ちてきた雪でへこんだ面だけを、パールブラウンの鋼板で直しました。壁ぎわの板金は、外壁の中へ差し込んでいます。</p><a class="more" href="{u(111)}" target="_top">奥州市の記事を読む</a></div></article>
+  <article>{ba('278_10','278_2','盛岡市',800,600)}<div class="bd"><p class="pl"><b>盛岡市</b>平屋・約60㎡・4日</p><h4>雨漏りしていた2面だけに、立平葺きを重ねる</h4><p>4つある面のうち、雨漏りしていた2面だけの工事です。レッドブラウンの立平葺きをかぶせました。</p><p class="yn"><strong class="num">約65<small>万円</small></strong></p><a class="more" href="{u(278)}" target="_top">盛岡市の記事を読む</a></div></article>
  </div>
 
  <h3 class="kb-h kb-c">瓦棒葺きだった屋根の、いま。</h3>
@@ -90,10 +90,15 @@ html=f'''<!-- ============ 瓦棒葺き × カバー工法 ============ -->
 
 <div class="wrap"><div class="kb-ng">
  <div><h3 class="kb-h">重ねないほうがいい<br class="only-sp">瓦棒葺きもあります。</h3>
- <p>屋根を歩くとぶかぶか沈む。野地板や心木まで腐っている。そういう屋根は、上から重ねても長持ちしません。葺き替えをおすすめします。</p>
+ <p>屋根を歩くとぶかぶか沈む。野地板や垂木まで腐っている。そういう屋根は、上から重ねても長持ちしません。葺き替えをおすすめします。</p>
  <p>どちらが合うかは、職人が屋根に上がって確かめます。傷んでいるところは、写真でお見せします。調査も見積りも無料です。</p></div>
  <div class="ac"><a class="btn line" href="https://lin.ee/pHT9DIb" target="_top">LINEで瓦棒の写真を送る</a><a class="btn wh" href="tel:0196568345" target="_top">電話　019-656-8345</a></div>
-</div></div>
+</div>
+ <div class="kb-o" id="kbO">
+  <div class="v"><video id="kbOv" playsinline muted preload="none" poster="@POSTER2@" data-hd="@HD2@" data-sd="@SD2@" aria-label="心木が入った瓦棒葺きに重ねる工事の3Dアニメーション（字幕つき・音声なし）"></video><button type="button" id="kbOb" aria-label="心木が入った瓦棒葺きの3D動画を見る（45秒）"></button></div>
+  <p><b>心木（しんぎ）ありの場合</b>棒の中に木が通っている瓦棒葺きの3D動画です。</p>
+ </div>
+</div>
 </section>
 '''
 open('kb.html','w').write(html); print(len(html))

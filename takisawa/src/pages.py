@@ -29,7 +29,8 @@ G2=[dict(x,p=[y for y in x['p'] if y[0] not in HIDE],**({'m':x['m'].replace('、
 sgj=rd('sg.js').replace('/*DATA*/[]',json.dumps(G2,ensure_ascii=False,separators=(',',':'))); sgj=one(sgj,"if(CFG.only)DATA=DATA.filter(function(e){return e.k===CFG.only});","if(CFG.only)DATA=DATA.filter(function(e){return e.k===CFG.only});\nvar CM=R.getAttribute('data-mat');if(CM)DATA=DATA.filter(function(e){return(e.h+(e.m||'')).indexOf(CM)>=0});")
 novid='--novideo' in sys.argv
 kbh=rd('kb.html'); kbh=re.sub(r' <div class="kb-v" id="kbV">.*?\n </div>\n\n','',kbh,flags=re.S) if novid else kbh
-for k in('POSTER','HD','SD'): kbh=kbh.replace('@'+k+'@',A[k])
+kbh=re.sub(r' <div class="kb-o" id="kbO">.*?\n </div>\n','',kbh,flags=re.S) if novid else kbh
+for k in('POSTER2','HD2','SD2','POSTER','HD','SD'): kbh=kbh.replace('@'+k+'@',A.get(k,''))
 J=dict(sg=put('sg.js',sgj),kb=put('kb.js',rd('kb.js').replace('/*CH*/{}',json.dumps(A['CH'])).replace("/*MB*/'kb/'",json.dumps(A['MB']))),main=put('main.js',main+'\n'+okyjs))
 def gal(first,only='',mat='',title=None,lead=None,order=''):
     g=rd('sg.html'); g=one(g,'data-first="33"',f'data-first="{first}"'+(f' data-only="{only}"' if only else '')+(f' data-mat="{mat}"' if mat else '')+(f' data-lead="{order}"' if order else ''))
@@ -114,7 +115,7 @@ P={}
 P['']=('屋根リフォーム（葺き替え・カバー工法）｜瀧澤屋根工業',hero()+trust
  +panels('いまの屋根から選ぶ。','屋根の種類ごとに、傷み方と直し方をまとめています。近いものを押してください。',[
   (pg('colonial'),ph('282_0',760,1000),'コロニアル','板金の屋根を重ねるカバー工法が、いちばん多い屋根'),
-  (pg('kawarabo'),ph('278_0',760,1000),'瓦棒葺き','縦に棒が並んだ、岩手でよく見かける屋根'),
+  (pg('kawarabo'),ph('49_0',760,1000),'瓦棒葺き','縦に棒が並んだ、岩手でよく見かける屋根'),
   (ex('totan-yane-fukikae'),ph('100_0',760,1000),'トタン','サビや穴が出てきた金属の屋根に'),
   (ex('kawara-kinzoku-fukikae'),'gs2/p_kawara.webp','瓦','重い瓦をおろして、軽い金属屋根に')])
  +rows('新しい屋根材から選ぶ。','どれも当社の職人が葺いています。金額はカバー工法の目安です。',[
@@ -128,7 +129,7 @@ P['']=('屋根リフォーム（葺き替え・カバー工法）｜瀧澤屋根
 P['cover']=('カバー工法｜屋根リフォーム｜瀧澤屋根工業',hero1('c','カバー工法','いまの屋根をはがさずに、新しい屋根を重ねる工事です。いちばん多いのは、コロニアルに板金の屋根を重ねる組み合わせ。はがす手間と捨てる費用がいらないので、葺き替えより安く、早く終わります。',[('費用','99<small>万円〜</small>','y'),('工期','1週間前後',''),('工事中','住みながらできます','')])
  +colo()+fits('重ねていい屋根と、<br class="only-sp">だめな屋根。','カバー工法が合う',['割れや色あせが出てきたコロニアル','サビが出てきたトタンや瓦棒葺き','石綿を含むコロニアル（はがさずに済みます）','屋根材は傷んでも、下地はしっかりしている'],'葺き替えになる',['瓦屋根（瓦の上には重ねられません）','雨漏りで、野地板が広く傷んでいる','歩くと、ぶかぶか沈む'],f'どちらになるかは、職人が屋根に上がって確かめます。<a {pg("fukikae")}>葺き替えのページを見る</a>')
  +panels('ほかの重ね方。','いまの屋根と、選ぶ屋根材で変わります。くわしい中身は、それぞれのページで。',[
-  (pg('kawarabo'),ph('278_7',760,1000),'瓦棒葺きに重ねる','ルーフィングを敷いて、新しい屋根材をかぶせるだけの工事'),
+  (pg('kawarabo'),ph('99_2',760,1000),'瓦棒葺きに重ねる','ルーフィングを敷いて、新しい屋根材をかぶせるだけの工事'),
   (ex('covertahuron30'),ph('47_6',760,1000),'タフロン30を重ねる','30年保証の金属屋根'),
   (pg('oakridge'),ph('184_3',760,1000),'オークリッジを重ねる','石粒の、雪が落ちにくい屋根')])
  +gal(282,'c',order='282,279,210,47,208',title='カバー工法の、<br class="sg-sp"><em>施工ギャラリー</em>。',lead='はがさずに重ねた屋根の写真を、屋根の形に並べました。')
